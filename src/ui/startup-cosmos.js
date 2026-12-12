@@ -32,9 +32,9 @@
    const radius=(100+gather*45)*(1-collapse*.98)+returning*74;
    ctx.save();ctx.translate(cx,cy);ctx.rotate(-.2);ctx.globalCompositeOperation=light?'source-over':'screen';
    // Light wraps above and below the dark center, then folds into the collapse.
-   for(let lane=0;lane<4;lane++){
-    ctx.strokeStyle=lane%2?palette.cool:palette.accent;ctx.globalAlpha=presence*(.5-lane*.07);ctx.lineWidth=lane===0?2.5:1;ctx.beginPath();
-    for(let i=0;i<=84;i++){const angle=i/84*Math.PI*2,r=radius+lane*19+Math.sin(angle*3+p*9)*3,x=Math.cos(angle)*r,y=Math.sin(angle)*r*(.32+Math.sin(angle)**2*.5);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+   for(let lane=0;lane<6;lane++){
+    ctx.strokeStyle=lane%3===0?palette.warm:lane%2?palette.cool:palette.accent;ctx.globalAlpha=presence*(.58-lane*.06);ctx.lineWidth=lane===0?2.8:1.2;ctx.beginPath();
+    for(let i=0;i<=84;i++){const angle=i/84*Math.PI*2,r=radius+lane*17+Math.sin(angle*3+p*11)*3.6,x=Math.cos(angle)*r,y=Math.sin(angle)*r*(.32+Math.sin(angle)**2*.5);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
    }
    for(let i=0;i<12;i++){const star=stars[i*7],angle=star.angle+p*(2+gather*5),r=radius+20+star.phase*65,x=Math.cos(angle)*r,y=Math.sin(angle)*r*.42;glow(x,y,6+star.size*4,i%2?palette.cool:palette.accent,presence*.45);}
    ctx.restore();
@@ -53,16 +53,19 @@
    const grow=smooth(p/.5),charge=smooth(p/.18)*(1-smooth((p-.51)/.09)),blast=smooth((p-.55)/.38);
    ctx.globalCompositeOperation=light?'source-over':'screen';
    // Rounded magnetic loops climb off the stellar surface before it gives way.
-   for(let i=0;i<12;i++){
-    const angle=i*Math.PI/6+p*.6,r=32+grow*25,tip=r+18+grow*(24+Math.sin(i*2+p*4)*12),spread=.19;
-    ctx.globalAlpha=charge*(.35+(i%3)*.12);ctx.strokeStyle=i%3?palette.warm:palette.accent;ctx.lineWidth=1.1+(i%3)*.45;ctx.beginPath();ctx.moveTo(cx+Math.cos(angle-spread)*r,cy+Math.sin(angle-spread)*r);ctx.quadraticCurveTo(cx+Math.cos(angle)*tip*1.25,cy+Math.sin(angle)*tip*1.25,cx+Math.cos(angle+spread)*r,cy+Math.sin(angle+spread)*r);ctx.stroke();
+   for(let i=0;i<16;i++){
+    const angle=i*Math.PI/8+p*.85,r=32+grow*27,tip=r+22+grow*(28+Math.sin(i*2+p*5.5)*14),spread=.2;
+    ctx.globalAlpha=charge*(.42+(i%3)*.14);ctx.strokeStyle=i%3?palette.warm:palette.accent;ctx.lineWidth=1.25+(i%3)*.45;ctx.beginPath();ctx.moveTo(cx+Math.cos(angle-spread)*r,cy+Math.sin(angle-spread)*r);ctx.quadraticCurveTo(cx+Math.cos(angle)*tip*1.28,cy+Math.sin(angle)*tip*1.28,cx+Math.cos(angle+spread)*r,cy+Math.sin(angle+spread)*r);ctx.stroke();
    }
    const remnant=smooth((p-.56)/.09)*(1-smooth((p-.87)/.13));
    if(remnant<=0)return;
-   // Uneven shells roll out in lobes, with bright knots along their edges.
-   for(let shell=0;shell<3;shell++){
-    const wave=smooth((p-.55-shell*.035)/.39),base=60+wave*reach*(.66+shell*.14);ctx.strokeStyle=shell===1?palette.cool:palette.warm;ctx.globalAlpha=remnant*(.48-shell*.1);ctx.lineWidth=1.8-shell*.35;ctx.beginPath();
-    for(let i=0;i<=100;i++){const a=i/100*Math.PI*2,r=base*(1+Math.sin(a*7+shell+p*3)*.055+Math.sin(a*13-shell)*.018),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.68;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+   // Uneven shells roll out in lobes, with bright knots and cross-flare spikes along their edges.
+   const cross=Math.min(width,height)*.24*remnant;
+   ctx.strokeStyle=palette.warm;ctx.lineWidth=2.2;ctx.globalAlpha=remnant*.55;
+   ctx.beginPath();ctx.moveTo(cx-cross,cy);ctx.lineTo(cx+cross,cy);ctx.moveTo(cx,cy-cross*.7);ctx.lineTo(cx,cy+cross*.7);ctx.stroke();
+   for(let shell=0;shell<4;shell++){
+    const wave=smooth((p-.55-shell*.03)/.4),base=60+wave*reach*(.68+shell*.13);ctx.strokeStyle=shell%2?palette.cool:palette.warm;ctx.globalAlpha=remnant*(.54-shell*.09);ctx.lineWidth=2-shell*.3;ctx.beginPath();
+    for(let i=0;i<=100;i++){const a=i/100*Math.PI*2,r=base*(1+Math.sin(a*7+shell+p*3.5)*.06+Math.sin(a*13-shell)*.02),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.68;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
    }
    for(let i=0;i<14;i++){
     const a=i*Math.PI/7+.14,r=65+blast*reach*(.4+(i%4)*.1),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.68;
@@ -117,7 +120,7 @@
     glow(cx,cy,65+blast*reach*.8,palette.warm,impact*.34);
     for(let i=0;i<3;i++){const wave=smooth((p-.65-i*.025)/.27);if(wave<=0||wave>=1)continue;ctx.globalAlpha=(1-wave)*.65;ctx.strokeStyle=i===1?palette.accent:palette.warm;ctx.lineWidth=2.6-i*.65;ctx.beginPath();ctx.ellipse(cx,cy,Math.max(1,wave*reach*1.25),Math.max(1,wave*reach*.72),i*.12,0,Math.PI*2);ctx.stroke();}
     // Rounded sparks echo the opening bubbles without allocating another particle field.
-    for(let i=0;i<18;i++){const star=stars[i],radius=45+blast*reach*(.45+star.radius*.6);ctx.globalAlpha=impact*.65;ctx.fillStyle=i%2?palette.warm:palette.cool;ctx.beginPath();ctx.arc(cx+Math.cos(star.angle)*radius,cy+Math.sin(star.angle)*radius*.72,1.5+star.size*1.7,0,Math.PI*2);ctx.fill();}
+    for(let i=0;i<28;i++){const star=stars[i],radius=45+blast*reach*(.42+star.radius*.65);ctx.globalAlpha=impact*.75;ctx.fillStyle=i%2?palette.warm:palette.cool;ctx.beginPath();ctx.arc(cx+Math.cos(star.angle)*radius,cy+Math.sin(star.angle)*radius*.72,1.6+star.size*1.8,0,Math.PI*2);ctx.fill();}
    }
    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   }

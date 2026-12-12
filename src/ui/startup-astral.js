@@ -51,7 +51,7 @@
    ctx.globalAlpha=style==='void'?resolve:Math.max(.6*intro*motion,resolve);ctx.fillStyle=style==='void'?'#030408':accent;ctx.beginPath();ctx.arc(cx,cy,Math.max(.1,core),0,Math.PI*2);ctx.fill();
    if(style==='void'&&resolve>0)ellipse(core,core,0,accent,resolve*.75,1.4);
    if(resolve>0){ellipse(unit*.107,unit*.034,-.42,cool,resolve,Math.max(1.8,unit*.004));ctx.globalAlpha=resolve;ctx.fillStyle=warm;ctx.beginPath();ctx.arc(cx+unit*.045,cy-unit*.076,unit*.009,0,Math.PI*2);ctx.fill();}
-   if(!controller&&resolve>0){ctx.globalAlpha=resolve*.9;ctx.fillStyle='#e9edf5';ctx.font='600 '+Math.max(22,unit*.04)+'px "Nunito", "Trebuchet MS", sans-serif';ctx.textAlign='center';ctx.fillText('Orbit',cx,cy+unit*.19);}
+   if(!controller&&resolve>0){const activeFont=getComputedStyle(canvas).fontFamily||"'Orbit Rounded', 'Segoe UI', sans-serif";ctx.globalAlpha=resolve*.9;ctx.fillStyle='#e9edf5';ctx.font='600 '+Math.max(22,unit*.04)+'px '+activeFont;ctx.textAlign='center';ctx.fillText('Orbit',cx,cy+unit*.19);}
    ctx.globalAlpha=1;frames++;total+=performance.now()-began;
   }
   const hide=()=>{if(document.hidden)stop();};

@@ -1,0 +1,16 @@
+/* Shared component dimensions. Theme colors remain owned by the theme engine. */
+:root{
+ --orbit-space-sm:8px;
+ --orbit-space-md:12px;
+ --orbit-space-lg:20px;
+ --orbit-radius-control:14px;
+ --orbit-radius-menu:18px;
+ --orbit-control-height:42px;
+ --orbit-focus-width:2px;
+ --orbit-focus-gap:3px;
+ --orbit-motion-feedback:120ms;
+ --orbit-motion-content:140ms;
+ --orbit-motion-menu:160ms;
+ --orbit-motion-dialog:200ms;
+ --orbit-motion-ease:cubic-bezier(.22,1,.36,1);
+}

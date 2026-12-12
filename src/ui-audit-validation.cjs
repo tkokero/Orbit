@@ -43,7 +43,13 @@ module.exports=async({window,target})=>{
  await run(`closeModal();showSettings();document.querySelector('#tab-privacy').click()`);
  check('privacy groups activity and accounts while local-data actions start folded',await run(`document.querySelectorAll('#panel-privacy>.settings-group').length===2&&!document.querySelector('[data-settings-fold=local-data]').open&&document.querySelectorAll('[data-clear-private]').length===4`));
  await run(`closeModal();showSettings();document.querySelector('#tab-appearance').click()`);
- check('narrow Settings retains useful scrolling room and all six section tabs',await run(`(()=>{const p=document.querySelector('#panel-appearance'),nav=document.querySelector('.settings-tabs');return p.clientHeight>=180&&nav.scrollWidth<=nav.clientWidth+2&&[...nav.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=34);})()`));
+ // A hidden renderer sets activeElement on focus(), but Windows does not emit focusin for it.
+ check('narrow Settings retains useful scrolling room and every tab can be brought into view',await run(`(()=>{
+   const p=document.querySelector('#panel-appearance'),nav=document.querySelector('.settings-tabs'),viewport=nav.getBoundingClientRect(),tabs=[...nav.querySelectorAll('[role=tab]')];
+   const focus=tab=>{tab.focus({preventScroll:true});tab.dispatchEvent(new FocusEvent('focusin',{bubbles:true}));};
+   const visible=tabs.every(tab=>{focus(tab);const r=tab.getBoundingClientRect();return r.height>=34&&r.left>=viewport.left-2&&r.right<=viewport.right+2;});
+   focus(nav.querySelector('[aria-selected=true]'));return p.clientHeight>=180&&tabs.length===7&&visible;
+ })()`));
  check('theme labels remain readable and app icon uses a compact preview',await run(`parseFloat(getComputedStyle(document.querySelector('.theme-option>span:last-child')).fontSize)>=14&&document.querySelector('#app-icon-settings [data-icon-preview]').getBoundingClientRect().width<=40`));
  check('quiet icons avoid the generic atom fallback on unrelated utility actions',await run(`!document.querySelector('#theme-export .desktop-action-icon')||document.querySelector('#theme-export .desktop-action-icon').innerHTML!==OrbitControllerArt.icon('relay')`));
  await run(`closeModal()`);

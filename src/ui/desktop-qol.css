@@ -1,17 +1,38 @@
 /* News, secondary actions, and Steam use Orbit's existing theme tokens. */
 :root:not(.couch-mode) .launch-mode-layout:not(:has(>.game-menu-art)){grid-template-columns:minmax(0,1fr)}
-.orbit-context-menu{position:fixed;inset:auto;margin:0;padding:8px;width:292px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 44px #0004;font:inherit;animation:context-appear 160ms cubic-bezier(.22,1,.36,1)}
+.orbit-context-menu{position:fixed;inset:auto;margin:0;padding:8px;width:292px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--orbit-radius-menu);box-shadow:0 14px 44px #0004;font:inherit}
 .orbit-context-heading{padding:8px 12px 12px;color:var(--muted);font-size:13px;font-weight:650;overflow-wrap:anywhere}
 .orbit-context-menu hr{border:0;border-top:1px solid var(--line);margin:8px 12px}
-.orbit-context-menu .orbit-context-item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--text);text-align:left;font-size:14px;line-height:1.4;font-weight:650;box-shadow:none;transform:none;white-space:normal}
+.orbit-context-menu .orbit-context-item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--text);text-align:left;font-size:14.5px;line-height:1.4;font-weight:650;box-shadow:none;transform:none;white-space:normal}
 .orbit-context-menu .orbit-context-item:is(:hover,:focus-visible){background:var(--raised);color:var(--accent)}
 .orbit-context-menu .orbit-context-item[aria-expanded=true]{background:var(--raised);color:var(--text)}
 .orbit-context-menu .orbit-context-item:disabled{opacity:.45}
 .orbit-context-symbol{display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;background:none;border-radius:0;color:var(--muted)}
 .orbit-context-symbol svg{width:18px;height:18px;stroke:currentColor;fill:none}
 .orbit-context-label{flex:1;min-width:0;overflow-wrap:anywhere}.orbit-context-arrow{font-size:18px;color:var(--muted);margin-left:4px}
+.orbit-context-menu,.desktop-select-menu{scrollbar-width:thin;overscroll-behavior:contain}
+@media(max-width:900px){
+ :root:not(.couch-mode):is(:not([data-orbit-interface=workspace]),[data-desktop-sidebar=current]) .titlebar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:46px 54px;
+ }
+ :root:not(.couch-mode) #workspace-tabs{
+  grid-column:1/-1;
+  grid-row:2;
+  min-width:0;
+  justify-content:safe center;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  app-region:no-drag;
+  -webkit-app-region:no-drag;
+ }
+ :root:not(.couch-mode) #workspace-tabs>button{flex:none;white-space:nowrap}
+ :root:not(.couch-mode) #workspace-tabs>button:focus-visible{outline-offset:-3px}
+}
 @keyframes context-appear{from{opacity:0;translate:0 4px}to{opacity:1;translate:0}}
-@media(prefers-reduced-motion:no-preference){html:not(.motion-off) .control-menu:popover-open{animation:context-appear 160ms cubic-bezier(.22,1,.36,1)}}
+@media(prefers-reduced-motion:no-preference){html:not(.motion-off) :is(.control-menu,.orbit-context-menu):popover-open{animation:context-appear var(--orbit-motion-menu) var(--orbit-motion-ease)}}
 .news-article-content a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;border-radius:3px}
 .news-article-content a:hover{color:var(--text)}
 .news-article-content figure{min-height:64px}
@@ -57,14 +78,14 @@
 #artwork-editor .settings-actions{gap:9px;flex-wrap:wrap;margin:15px 0 0}
 @container orbit-popup (max-width:620px){#artwork-editor .artwork-editors{grid-template-columns:1fr}}
 html:root dialog.steam-controls-dialog[open]{--popup-base-width:1040px}
-.steam-connection-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:var(--raised);font-size:12px;color:var(--muted)}.steam-connection-badge[data-connected=true]{color:var(--green)}.steam-connection-badge:before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%}
+.steam-connection-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:var(--raised);font-size:12.5px;color:var(--muted)}.steam-connection-badge[data-connected=true]{color:var(--green)}.steam-connection-badge:before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%}
 .steam-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:21px}.steam-tabs button{padding:9px 15px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);min-height:39px;font-weight:700}.steam-tabs button[aria-pressed=true]{background:var(--raised);border-color:var(--line);color:var(--text)}.steam-tabs [data-steam-refresh]{margin-left:auto}
-.steam-pane[hidden]{display:none}.steam-download-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:14px}.steam-download-heading h3{margin:0;font-size:17px}.steam-download-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
-.steam-queue .steam-transfer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.steam-transfer-main{min-width:0}.steam-transfer-main strong{display:block;font-size:14px}.steam-transfer-main small{display:block;color:var(--muted);margin:5px 0 9px;font-size:12px}.steam-transfer-main progress{display:block;height:5px;width:100%;accent-color:var(--accent);border:0;border-radius:6px;overflow:hidden}.steam-transfer-main progress::-webkit-progress-bar{background:var(--raised)}.steam-transfer-main progress::-webkit-progress-value{background:var(--accent)}.steam-transfer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.steam-transfer-actions button{min-height:37px}
+.steam-pane[hidden]{display:none}.steam-download-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:14px}.steam-download-heading h3{margin:0;font-size:17px}.steam-download-heading p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.steam-queue .steam-transfer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.steam-transfer-main{min-width:0}.steam-transfer-main strong{display:block;font-size:15px}.steam-transfer-main small{display:block;color:var(--muted);margin:5px 0 9px;font-size:12.5px}.steam-transfer-main progress{display:block;height:5px;width:100%;accent-color:var(--accent);border:0;border-radius:6px;overflow:hidden}.steam-transfer-main progress::-webkit-progress-bar{background:var(--raised)}.steam-transfer-main progress::-webkit-progress-value{background:var(--accent)}.steam-transfer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.steam-transfer-actions button{min-height:37px}
 .steam-empty{padding:28px 22px;background:var(--raised);border-radius:20px;display:grid;gap:10px;justify-items:start}.steam-empty>span{display:grid;place-items:center;color:var(--accent);width:44px;height:44px;border-radius:15px;background:var(--panel)}.steam-empty svg{width:26px;height:26px}.steam-empty h3{margin:0;font-size:18px}.steam-empty p{font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:52ch}.steam-empty .settings-actions{margin:7px 0 0}
 .steam-storage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.steam-storage-grid .setting-card{margin:0;padding:20px;border-radius:20px;background:var(--raised)}.steam-storage-grid .setting-card h3{margin:0 0 16px}.steam-storage-grid label{display:grid;gap:8px;margin-bottom:15px;font-size:13px}.steam-storage-grid select,.steam-storage-grid input{width:100%;min-width:0}.steam-storage-grid .desktop-select-trigger{width:100%;justify-content:space-between}
 .steam-storage-grid .steam-move-empty{align-self:start}.steam-move-empty>p.small-note{margin:0}
-.steam-library-folders{display:grid;gap:10px;margin:0 0 20px}.steam-library-folder{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;min-width:0}.steam-library-folder>span{color:var(--accent);flex:none}.steam-library-folder svg{width:24px;height:24px}.steam-library-folder strong{font-size:13px;overflow-wrap:anywhere}.steam-library-folder small{display:block;color:var(--muted);font-size:12px}
+.steam-library-folders{display:grid;gap:10px;margin:0 0 20px}.steam-library-folder{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;min-width:0}.steam-library-folder>span{color:var(--accent);flex:none}.steam-library-folder svg{width:24px;height:24px}.steam-library-folder strong{font-size:14.5px;overflow-wrap:anywhere}.steam-library-folder small{display:block;color:var(--muted);font-size:12.5px}
 .steam-connection-panel{padding:22px;border:1px solid var(--line);border-radius:20px}.steam-connection-panel h3{margin:0 0 10px;font-size:18px}.steam-connection-panel p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 13px}.steam-connection-panel details{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}.steam-connection-panel summary{font-size:13px;font-weight:700;margin-bottom:12px}.steam-connection-panel .settings-actions{margin-bottom:0}
 .steam-controls-dialog .download-banner{margin:0 0 15px}.steam-controls-dialog .download-banner-content h2{font-size:24px}
 .steam-panel-error{color:var(--muted);font-size:13px;line-height:1.6}
@@ -76,10 +97,10 @@ html:root dialog.steam-controls-dialog[open]{--popup-base-width:1040px}
 .social-platform-actions>button{min-height:38px;margin:0}
 .social-platform-heading strong{font-size:15px;font-weight:800}
 .social-platform p{font-size:13px;line-height:1.6;min-height:42px}
-.social-connection{font-size:11px;padding:5px 9px}
+.social-connection{font-size:12.5px;padding:5px 9px}
 .friend-scope{margin:10px 0;line-height:1.5}
 .friend-card .friend-source{gap:10px;flex-wrap:wrap}
-.friend-card .friend-state{font-size:11px}
+.friend-card .friend-state{font-size:12.5px}
 .social-account-picker{grid-template-columns:1fr;margin:0}
 .social-account-picker .social-platform p{min-height:0}
 @media(max-width:900px){.social-platforms{grid-template-columns:1fr}.social-platform-heading .social-connection{margin-left:auto}.friends-controls{align-items:stretch;flex-wrap:wrap}.friends-controls .search-box{max-width:none;width:auto;flex-basis:100%}.friends-controls .filters{flex-wrap:wrap;gap:10px}.friend-source .friend-state{margin-left:0}}
@@ -134,27 +155,27 @@ html:root dialog.steam-controls-dialog[open]{--popup-base-width:1040px}
 .steam-controls-dialog .steam-download-heading p{font-size:14px}
 .steam-controls-dialog .steam-queue-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-width:0}
 .steam-controls-dialog .steam-queue-status:empty{display:none}
-.steam-controls-dialog .steam-queue-status>span{font-size:12px;line-height:1.4;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
+.steam-controls-dialog .steam-queue-status>span{font-size:12.5px;line-height:1.4;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
 .steam-controls-dialog .steam-queue-status>[data-state=active]{color:var(--green);border-color:color-mix(in srgb,var(--green),transparent 65%)}
 .steam-controls-dialog .steam-queue-status>strong{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
 .steam-controls-dialog .steam-queue{display:grid;gap:11px;margin:0}
 .steam-controls-dialog .steam-queue .steam-transfer{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--panel);min-width:0}
 .steam-controls-dialog .steam-queue .steam-transfer[data-state=active]{border-color:color-mix(in srgb,var(--accent),transparent 35%);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
-.steam-controls-dialog .steam-transfer-art{width:104px;height:68px;display:grid;place-items:center;overflow:hidden;border-radius:12px}
-html #installation-dialog .steam-transfer-art>.console-artwork{width:100%;height:68px!important;max-width:none;max-height:68px!important;min-height:0!important;margin:0;aspect-ratio:auto!important;align-self:center;background:none;border:0;border-radius:12px}
-html #installation-dialog .steam-transfer-art img{width:100%!important;height:68px!important;object-fit:contain!important;border-radius:inherit}
+.steam-controls-dialog .steam-transfer-art{width:48px;height:72px;display:grid;place-items:center;overflow:hidden;border-radius:12px}
+html #installation-dialog .steam-transfer-art>.console-artwork{width:100%;height:72px!important;max-width:none;max-height:72px!important;min-height:0!important;margin:0;aspect-ratio:auto!important;align-self:center;background:none;border:0;border-radius:12px}
+html #installation-dialog .steam-transfer-art img{width:100%!important;height:72px!important;object-fit:contain!important;border-radius:inherit}
 .steam-controls-dialog .steam-transfer-main{min-width:0}
 .steam-controls-dialog .steam-transfer-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin-bottom:9px}
 .steam-controls-dialog .steam-transfer-title>strong{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
-.steam-controls-dialog .steam-transfer-state{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;line-height:1.4;font-weight:750}
+.steam-controls-dialog .steam-transfer-state{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;line-height:1.4;font-weight:750}
 .steam-controls-dialog .steam-transfer-state::before{content:'';width:5px;height:5px;flex:none;border-radius:50%;background:currentColor}
 .steam-controls-dialog [data-state=active] .steam-transfer-state{color:var(--green)}
 .steam-controls-dialog .steam-transfer-detail{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;margin-bottom:9px}
-.steam-controls-dialog .steam-transfer-detail small{margin:0;font-size:12px;line-height:1.4}
-.steam-controls-dialog .steam-transfer-detail>strong{font-size:12px;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.steam-controls-dialog .steam-transfer-detail small{margin:0;font-size:12.5px;line-height:1.4}
+.steam-controls-dialog .steam-transfer-detail>strong{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
 .steam-controls-dialog .steam-transfer-main progress{height:6px;background:var(--raised);border-radius:999px}
 .steam-controls-dialog .steam-transfer-main progress::-webkit-progress-value{border-radius:999px}
-.steam-controls-dialog .steam-transfer-main [data-queue-timing]{margin:7px 0 0;font-size:12px;color:var(--muted)}
+.steam-controls-dialog .steam-transfer-main [data-queue-timing]{margin:7px 0 0;font-size:12.5px;color:var(--muted)}
 .steam-controls-dialog .steam-transfer-actions{display:flex;flex-wrap:nowrap;gap:10px;justify-content:flex-end}
 .steam-controls-dialog .steam-transfer-actions>.subtle-button{white-space:nowrap;margin:0}
 .steam-controls-dialog :is([data-queue-app],[data-global])>svg{width:19px;height:19px;flex:none;color:var(--accent)}
@@ -167,7 +188,7 @@ html #installation-dialog .steam-transfer-art img{width:100%!important;height:68
 html #installation-dialog.steam-controls-dialog .steam-storage-grid .setting-card{border-radius:20px;padding:20px}
 html #installation-dialog.steam-controls-dialog .steam-storage-grid .setting-card h3{font-size:17px;font-weight:800;margin:0 0 16px}
 @container orbit-popup (max-width:440px){:root:not(.couch-mode) .steam-controls-dialog .steam-tabs [data-steam-refresh]{font-size:0;width:38px;min-height:38px;padding:6px}:root:not(.couch-mode) .steam-controls-dialog .steam-tabs [data-steam-refresh] .desktop-action-icon{background:none;width:24px;height:24px;flex-basis:24px}}
-@container orbit-popup (max-width:720px){.steam-controls-dialog .steam-queue .steam-transfer{grid-template-columns:88px minmax(0,1fr);gap:12px 14px}.steam-controls-dialog .steam-transfer-art{width:88px;grid-column:1;grid-row:1/3}.steam-controls-dialog .steam-transfer-main{grid-column:2;grid-row:1}.steam-controls-dialog .steam-transfer-actions{grid-column:2;grid-row:2;justify-content:flex-start}}
+@container orbit-popup (max-width:720px){.steam-controls-dialog .steam-queue .steam-transfer{grid-template-columns:88px minmax(0,1fr);gap:12px 14px}.steam-controls-dialog .steam-transfer-art{width:48px;grid-column:1;grid-row:1/3}.steam-controls-dialog .steam-transfer-main{grid-column:2;grid-row:1}.steam-controls-dialog .steam-transfer-actions{grid-column:2;grid-row:2;justify-content:flex-start}}
 @container orbit-popup (max-width:440px){.steam-controls-dialog .steam-queue .steam-transfer{grid-template-columns:64px minmax(0,1fr);padding:13px;gap:12px}.steam-controls-dialog .steam-transfer-art{width:64px;grid-row:1}.steam-controls-dialog .steam-transfer-actions{grid-column:1/-1;grid-row:2;justify-content:flex-end}.steam-controls-dialog .steam-tabs{gap:5px}.steam-controls-dialog .steam-tabs button{padding-inline:10px;font-size:13px}.steam-controls-dialog .steam-connection-badge{font-size:11px;padding:5px 8px}}
 
 @container orbit-popup (max-width:440px){:root:not(.couch-mode) .steam-controls-dialog .steam-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 38px;gap:5px}:root:not(.couch-mode) .steam-controls-dialog .steam-tabs button{min-width:0;padding-inline:7px}:root:not(.couch-mode) .steam-controls-dialog .steam-tabs [data-steam-refresh]{min-width:38px;gap:0;justify-content:center;padding:6px}:root:not(.couch-mode) .steam-controls-dialog .steam-tabs .steam-refresh-label{display:none}}

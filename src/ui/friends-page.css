@@ -8,10 +8,10 @@
 .social-provider-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:15px;background:var(--raised)}
 .social-provider-icon>.platform-logo{width:25px;height:25px;margin:0}
 .social-provider-copy{min-width:0}.social-provider-copy strong{display:block;font-size:15px;font-weight:850}.social-provider-copy small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
-#friends-panel .social-connection{grid-column:2;justify-self:start;margin:-4px 0 0;background:none;padding:0;font-size:12px;display:flex;align-items:center;gap:6px}
+#friends-panel .social-connection{grid-column:2;justify-self:start;margin:-4px 0 0;background:none;padding:0;font-size:12.5px;display:flex;align-items:center;gap:6px}
 #friends-panel .social-connection.connected:before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:var(--green)}
 #friends-panel .social-platform-actions{margin-top:0;display:flex;gap:8px;flex-wrap:nowrap}
-#friends-panel .social-platform-actions>.subtle-button{flex:1;min-width:0;padding:6px 12px;font-size:13px;box-shadow:none}
+#friends-panel .social-platform-actions>.subtle-button{flex:1;min-width:0;padding:6px 12px;font-size:14.5px;box-shadow:none}
 .social-provider-tools{position:relative;flex:none;align-self:center}
 .social-provider-tools>summary{display:grid;place-items:center;list-style:none;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font-size:13px;letter-spacing:1px;cursor:pointer;color:var(--muted)}
 .social-provider-tools>summary::-webkit-details-marker{display:none}.social-provider-tools>summary:is(:hover,:focus-visible){color:var(--text);border-color:var(--accent)}
@@ -33,9 +33,9 @@
 #friends-panel .friend-name{font-size:17px;font-weight:850;line-height:1.4;margin:2px 0 5px}
 #friends-panel .friend-activity{font-size:13px;line-height:1.5;margin:0 0 10px;white-space:normal;overflow-wrap:anywhere}
 #friends-panel .friend-activity:empty{display:none}
-#friends-panel .friend-source{font-size:12px;gap:10px;flex-wrap:wrap;margin-top:10px}
-.friend-platform-name{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.friend-platform-name>img{display:block;width:16px;height:16px}
-#friends-panel .friend-state{font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;background:var(--raised);margin-left:0;white-space:normal}
+#friends-panel .friend-source{font-size:12.5px;gap:10px;flex-wrap:wrap;margin-top:10px}
+.friend-platform-name{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}.friend-platform-name>img{display:block;width:16px;height:16px}
+#friends-panel .friend-state{font-size:12.5px;line-height:1.4;padding:3px 8px;border-radius:999px;background:var(--raised);margin-left:0;white-space:normal}
 #friends-panel .friend-state.online{color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--panel))}
 #friends-panel .friend-arrow{align-self:start;margin-top:8px}
 #friends-panel .friend-games{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
@@ -57,7 +57,7 @@
 .friend-matches-symbol{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:11px;background:var(--raised);color:var(--accent)}.friend-matches-symbol svg{width:20px;height:20px}
 .friend-link-review{padding:0 18px 8px}.friend-link-review>.friend-links-heading{padding-top:12px;border-top:1px solid var(--line);margin-bottom:8px}.friend-link-review .friend-links-heading h3{font-size:16px}.friend-link-review .friend-links-heading p{font-size:13px}
 #friends-panel .friend-matches-summary .desktop-summary-symbol{display:none}
-@media(min-width:1450px){#friends-panel .social-platform{display:flex;flex-direction:row;align-items:center;gap:12px}#friends-panel .social-platform-heading{flex:1}#friends-panel .social-platform-actions>.subtle-button{font-size:12px;padding-inline:10px}}
+@media(min-width:1450px){#friends-panel .social-platform{display:flex;flex-direction:row;align-items:center;gap:12px}#friends-panel .social-platform-heading{flex:1}#friends-panel .social-platform-actions>.subtle-button{font-size:14.5px;padding-inline:12px}}
 @media(max-width:1100px){#friends-panel .social-platforms{grid-template-columns:1fr;gap:9px}#friends-panel .social-platform{display:flex;flex-direction:row;align-items:center;gap:12px;padding:13px 16px}#friends-panel .social-platform-heading{flex:1;grid-template-columns:38px minmax(0,1fr)}#friends-panel .social-provider-icon{width:38px;height:38px;border-radius:13px}#friends-panel .social-platform-actions{flex:none}#friends-panel .social-platform-heading .social-connection{position:absolute;right:0;top:4px;margin:0}#friends-panel .social-provider-copy{padding-right:90px}#friends-panel .friends-controls>.filters{margin-left:0}#friends-panel .friends-controls .search-box{max-width:none}}
 @media(max-width:650px){#friends-panel .social-platform{flex-wrap:wrap}#friends-panel .social-platform-heading{flex-basis:100%}#friends-panel .social-platform-actions{margin-left:49px}#friends-panel .friends-heading{flex-direction:column;gap:5px!important}#friends-panel .friends-controls>.filters{width:100%;gap:8px}#friends-panel #profile-links-button{padding:7px 11px}#friends-panel .friend-card{padding:17px}.friend-matches-summary{gap:8px;padding:12px}.friend-matches-summary>strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#friends-panel .friend-card{transition:none;transform:none!important}}
@@ -104,16 +104,18 @@
 #friends-panel .friend-card:not(.linked-friend-card) .friend-source{display:flex;justify-content:flex-start;align-items:center;min-height:0;margin:5px 0 0;padding:0;border:0;gap:8px}
 #friends-panel .friend-card:not(.linked-friend-card) .friend-activity{margin:0;font-size:13px;line-height:1.5}
 #friends-panel .friend-card:not(.linked-friend-card)>.friend-arrow{top:18px;right:16px}
-#friends-panel .friend-platform-name{font-size:12px}.friend-platform-name .platform-logo{width:15px;height:15px}
-#friends-panel .friend-state{font-size:12px;padding:2px 7px}
+#friends-panel .friend-platform-name{font-size:12.5px}.friend-platform-name .platform-logo{width:15px;height:15px}
+#friends-panel .friend-state{font-size:12.5px;padding:2px 7px}
 #friends-panel .linked-friend-card .friend-name{min-height:44px;margin:0;padding-right:34px;font-size:16px}
 #friends-panel .linked-profile-actions{display:flex;flex-wrap:wrap;gap:7px;margin:0;grid-column:1/-1}
-#friends-panel .linked-profile-actions>button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:flex-start;flex:0 1 auto;gap:7px;width:auto;min-width:0;height:42px;min-height:42px;max-height:42px;border-radius:999px;padding:7px 11px;background:var(--bg);font:inherit;font-size:12px}
+#friends-panel .linked-profile-actions>button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:flex-start;flex:0 1 auto;gap:7px;width:auto;min-width:0;height:42px;min-height:42px;max-height:42px;border-radius:999px;padding:7px 11px;background:var(--bg);font:inherit;font-size:14.5px}
 #friends-panel .linked-profile-actions>button>.platform-logo{width:16px;height:16px;flex:0 0 16px}
 #friends-panel .linked-profile-actions>button>span:nth-child(2){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#friends-panel .linked-friend-card .friend-activity{margin:0;font-size:13px}
+#friends-panel .linked-friend-card .friend-activity{margin:0;font-size:13.5px}
 #friends-panel .linked-friend-unlink{top:14px;right:13px;width:30px;height:30px;min-width:30px;min-height:30px}
-#friends-panel .friends-updated{font-size:12px;color:var(--muted);margin:20px 0 0}
+#friends-panel .friends-updated{font-size:12.5px;color:var(--muted);margin:20px 0 0}
 #friends-panel .friend-link-suggestions{margin-bottom:14px}
 #friends-panel #friends-pagination{padding-top:14px;margin-top:10px}
+#friends-panel .friend-card{background:var(--orbit-surface-card,var(--panel));border-color:var(--orbit-border-subtle,var(--line))}
+#friends-panel .friend-card.is-playing{background:color-mix(in srgb,var(--green) 5%,var(--orbit-surface-card,var(--panel)));border-color:color-mix(in srgb,var(--green) 22%,var(--orbit-border-subtle,var(--line)))}
 @media(max-width:650px){#friends-panel .friends-connections>summary{gap:8px;padding-inline:12px}#friends-panel .friends-connections .social-platforms{padding:8px}}

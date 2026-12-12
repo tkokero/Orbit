@@ -69,8 +69,8 @@ html:root:not(.couch-mode).motion-off #friends-panel .friend-card{transition:non
 
 /* Shared controls across Library, Radar, Friends, Downloads, Tools and popups. */
 html:root:not(.couch-mode) :is(.subtle-button,.desktop-select-trigger,.control-menu-trigger){border-radius:var(--control-radius,14px);font-weight:650;letter-spacing:0}
-html:root:not(.couch-mode) :is(.primary-button,.hero-secondary){border-radius:14px;font-weight:750}
-html:root:not(.couch-mode) :is(.settings-actions,.detail-actions,.form-row){gap:12px;row-gap:12px}
+html:root:not(.couch-mode) :is(.primary-button,.hero-secondary){border-radius:var(--orbit-radius-control);font-weight:750}
+html:root:not(.couch-mode) :is(.settings-actions,.detail-actions,.form-row){gap:var(--orbit-space-md)}
 html:root:not(.couch-mode) .sidebar-heading{text-transform:none;letter-spacing:0;font-weight:650}
 html:root:not(.couch-mode) :is(.control-menu,.orbit-context-menu) button{font-weight:650;letter-spacing:0}
 html:root:not(.couch-mode) :is(.subtle-button,.primary-button)>.desktop-action-icon{background:none;border:0;box-shadow:none;border-radius:0;width:18px;height:18px;flex-basis:18px}
@@ -81,4 +81,56 @@ html:root:not(.couch-mode) #modal.settings-dialog .settings-group>h2{font-weight
 html:root:not(.couch-mode) :is(.stats-grid small,.card-meta,.pagination){font-variant-numeric:tabular-nums}
 /* Pinned header actions share one target size, including text-only Add game. */
 html:root:not(.couch-mode) .toolbar-right{align-items:center;gap:12px}
-html:root:not(.couch-mode) .toolbar-right>:is(#add-game,button.subtle-button){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:14px;font-size:14px;line-height:20px}
+html:root:not(.couch-mode) .toolbar-right>:is(#add-game,button.subtle-button){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:14px;font-size:14.5px;line-height:20px}
+html:root:not(.couch-mode) .toolbar-right>#add-game.primary-button{font-size:15px;font-weight:800}
+
+/* Low-strain Desktop surface system: reduce harsh wireframe noise while preserving readability. */
+html:root:not(.couch-mode):not(.high-contrast){
+ --orbit-border-subtle:color-mix(in srgb,var(--panel),var(--text) 12%);
+ --orbit-border-focus:color-mix(in srgb,var(--accent),var(--panel) 28%);
+ --orbit-surface-soft:color-mix(in srgb,var(--panel),var(--bg) 32%);
+ --orbit-surface-card:color-mix(in srgb,var(--panel),var(--bg) 10%);
+ --orbit-surface-raised:color-mix(in srgb,var(--panel),var(--text) 4%);
+ --orbit-scrim:color-mix(in srgb,var(--bg),transparent 34%);
+ --line:var(--orbit-border-subtle);
+}
+html:root:not(.couch-mode):not(.high-contrast) dialog::backdrop{background:var(--orbit-scrim)}
+html:root:not(.couch-mode):not(.high-contrast) .subtle-button,
+html:root:not(.couch-mode):not(.high-contrast) .desktop-select-trigger,
+html:root:not(.couch-mode):not(.high-contrast) .hero-secondary{
+ background:var(--panel);
+ border-color:var(--orbit-border-subtle);
+ font-weight:700;
+}
+html:root:not(.couch-mode):not(.high-contrast) .subtle-button:hover:not(:disabled),
+html:root:not(.couch-mode):not(.high-contrast) .desktop-select-trigger:hover,
+html:root:not(.couch-mode):not(.high-contrast) .hero-secondary:hover:not(:disabled){
+ background:var(--orbit-surface-raised);
+ border-color:var(--orbit-border-focus);
+}
+
+/* Downloads, Storage, and Settings calm dividers without heavy box stacks */
+html:root:not(.couch-mode):not(.high-contrast) .download-banner{
+ background:var(--orbit-surface-card);border-color:var(--orbit-border-subtle);
+}
+html:root:not(.couch-mode):not(.high-contrast) .download-telemetry-grid>div,
+html:root:not(.couch-mode):not(.high-contrast) .download-graph-panel{
+ background:var(--orbit-surface-soft);border-color:var(--orbit-border-subtle);
+}
+html:root:not(.couch-mode):not(.high-contrast) .download-telemetry-grid strong,
+html:root:not(.couch-mode):not(.high-contrast) .download-metrics strong{
+ font-weight:750;
+}
+html:root:not(.couch-mode):not(.high-contrast) .download-center-row,
+html:root:not(.couch-mode):not(.high-contrast) .completed-download{
+ border-color:var(--orbit-border-subtle);
+}
+html:root:not(.couch-mode):not(.high-contrast) .storage-drive{
+ background:var(--orbit-surface-card);border-color:var(--orbit-border-subtle);
+}
+html:root:not(.couch-mode):not(.high-contrast) .management-toolbar{
+ background:var(--orbit-surface-soft);border-color:var(--orbit-border-subtle);
+}
+html:root:not(.couch-mode):not(.high-contrast) .storage-entry{
+ border-bottom-color:var(--orbit-border-subtle);
+}

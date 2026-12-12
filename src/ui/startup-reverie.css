@@ -1,0 +1,12 @@
+[data-startup-style=reverie]>.boot-scene,[data-startup-style=reverie]>.boot-bubbles{display:none}
+.startup-reverie{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;background:#0c1328}
+.startup-reverie canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.reverie-brand{position:absolute;inset:0;padding-bottom:11vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff8ee;animation:reverie-brand var(--startup-duration,6800ms) cubic-bezier(.18,.88,.28,1.08) both}
+.reverie-mark{width:clamp(88px,14vmin,132px);height:clamp(88px,14vmin,132px);display:grid;place-items:center;border-radius:50%;border:1.5px solid color-mix(in srgb,#ffd8a0,transparent 28%);background:radial-gradient(circle at 34% 28%,rgba(255,236,188,.34),rgba(244,154,128,.20) 58%,rgba(16,22,46,.46));box-shadow:0 0 64px rgba(255,194,120,.44),0 0 130px rgba(242,132,148,.26);animation:reverie-logo-pop var(--startup-duration,6800ms) cubic-bezier(.22,1.22,.36,1) both}
+.reverie-mark svg{width:68%;height:68%;color:#fffaf2;filter:drop-shadow(0 0 16px rgba(255,214,148,.58))}
+.reverie-wordmark{font-family:var(--ui-font,'Orbit Rounded',sans-serif);font-size:clamp(34px,5.1vmin,58px);font-weight:900;letter-spacing:-.04em;line-height:1.1;color:#fffaf2;text-shadow:0 4px 28px rgba(255,194,120,.55),0 2px 14px rgba(15,18,40,.65)}
+@keyframes reverie-brand{0%,63%{opacity:0;transform:translateY(14px) scale(.92)}78%,100%{opacity:1;transform:none}}
+@keyframes reverie-logo-pop{0%,63%{transform:scale(.66) rotate(-12deg);opacity:0}78%{transform:scale(1.07) rotate(2deg);opacity:1}86%,100%{transform:none;opacity:1}}
+@media(max-height:420px){.reverie-brand{gap:6px}.reverie-mark{width:74px;height:74px}.reverie-wordmark{font-size:28px}}
+.boot-still .reverie-brand,.boot-still .reverie-mark,.motion-off .reverie-brand,.motion-off .reverie-mark{animation:none;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reverie-brand,.reverie-mark{animation:none;opacity:1;transform:none}}

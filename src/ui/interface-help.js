@@ -14,10 +14,13 @@
    if(active===button&&panel?.matches(':popover-open')){pinned=pinned||pin;return;}close();
    if(!panel?.isConnected){panel=document.createElement('div');panel.id='orbit-help';panel.className='info-popover';panel.setAttribute('popover','auto');panel.setAttribute('role','tooltip');panel.addEventListener('toggle',event=>{if(event.target===panel&&event.newState==='closed'&&!panel.matches(':popover-open')){clearTimeout(closeTimer);pinned=false;reset();}});panel.addEventListener('pointerenter',cancelTimers);panel.addEventListener('pointerleave',scheduleClose);}
    const parent=button.closest('dialog[open]')||document.body;if(panel.parentNode!==parent)parent.append(panel);
-   panel.textContent=button.dataset.orbitHelp;panel.style.width=Math.min(320,window.innerWidth-24)+'px';
+   const geometry=window.OrbitOverlayGeometry,view={width:window.innerWidth,height:window.innerHeight};
+   panel.textContent=button.dataset.orbitHelp;panel.style.width=Math.min(320,view.width-2*geometry.margin)+'px';
+   panel.style.maxHeight=view.height-2*geometry.margin+'px';
    panel.showPopover();active=button;pinned=pin;button.setAttribute('aria-expanded','true');button.setAttribute('aria-describedby',panel.id);
-   const target=button.getBoundingClientRect(),box=panel.getBoundingClientRect(),left=Math.max(12,Math.min(window.innerWidth-box.width-12,target.left+target.width/2-box.width/2));
-   panel.style.left=left+'px';panel.style.top=Math.max(12,Math.min(window.innerHeight-box.height-12,target.bottom+8+box.height>window.innerHeight-12?target.top-box.height-8:target.bottom+8))+'px';
+   const target=button.getBoundingClientRect(),size={width:panel.offsetWidth,height:panel.offsetHeight};
+   const {left,top,height}=geometry.aboveOrBelow(view,size,{left:target.left+(target.width-size.width)/2,top:target.top,bottom:target.bottom});
+   Object.assign(panel.style,{left:left+'px',top:top+'px',maxHeight:height+'px'});
   }
   function scheduleClose(){clearTimeout(openTimer);clearTimeout(closeTimer);if(!pinned)closeTimer=setTimeout(close,180);}
   document.addEventListener('pointerover',event=>{if(event.pointerType==='touch')return;const button=event.target.closest?.('[data-orbit-help]');if(!button||button.contains(event.relatedTarget))return;cancelTimers();openTimer=setTimeout(()=>show(button),140);});
@@ -26,7 +29,7 @@
   document.addEventListener('focusin',event=>{const button=event.target.closest?.('[data-orbit-help]');if(button){if(!returningFocus){cancelTimers();focusFrame=window.requestAnimationFrame(()=>{if(document.activeElement===button)show(button);});}return;}if(!panel?.contains(event.target))close();});
   document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;escapeDialog=null;if(panel?.matches(':popover-open')){const button=active;escapeDialog=panel.closest('dialog[open]');event.preventDefault();event.stopImmediatePropagation();close();returningFocus=true;button?.focus({preventScroll:true});returningFocus=false;}},true);
   document.addEventListener('cancel',event=>{if(event.target===escapeDialog){event.preventDefault();event.stopImmediatePropagation();escapeDialog=null;}},true);
-  document.addEventListener('close',close,true);document.addEventListener('scroll',event=>{if(active&&!panel?.contains(event.target))close();},true);window.addEventListener('resize',close);
+  document.addEventListener('close',event=>{if(active&&event.target.contains(active))close();},true);document.addEventListener('scroll',event=>{if(active&&!panel?.contains(event.target))close();},true);window.addEventListener('resize',close);window.addEventListener('blur',close);
  }
  return {markup,install,close:()=>dismiss()};
 });

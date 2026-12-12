@@ -10,6 +10,7 @@ module.exports=async({window,target})=>{
  await check('compact Library shows game artwork in the first view',`document.querySelector('#game-grid [data-game]').getBoundingClientRect().top<innerHeight-70`);
  await check('compact Quick launch stays available from More',`document.querySelector('#library-more #quick-launch')&&document.querySelector('#library-more-button').getBoundingClientRect().width>=44`);
  await check('compact Library keeps one reachable organization menu',`(()=>{const h=document.querySelector('.library-collections'),r=h.getBoundingClientRect(),button=document.querySelector('#library-organize'),b=button.getBoundingClientRect();return b.width>=44&&b.bottom<=r.bottom+1&&h.scrollWidth<=h.clientWidth+1&&button.scrollWidth<=button.clientWidth+1;})()`);
+ await check('platform filter preserves focus and reports its selected state',`(()=>{const b=document.querySelector('#source-navigation [data-source=Steam]');b.focus({preventScroll:true});b.click();const ok=b.isConnected&&document.activeElement===b&&b.getAttribute('aria-pressed')==='true';document.querySelector('#source-navigation [data-source=Steam]').click();return ok;})()`);
  await shot('after-library');
  await run(`document.querySelector('#library-organize').focus();document.querySelector('#library-organize').click();`);await wait();
  await check('organization menu exposes collections, pins and selection',`(()=>{const menu=document.querySelector('.orbit-context-menu');return ['Manage collections','Pin collections','Select games'].every(label=>menu.textContent.includes(label));})()`);
@@ -48,5 +49,8 @@ module.exports=async({window,target})=>{
  await check('Quick start is reachable under About',`!document.querySelector('#panel-about').hidden&&document.querySelector('#panel-about #reopen-setup').getBoundingClientRect().height>0`);
  await shot('after-tour-location');
  await run(`closeModal();orbitShell.activate('tools');`);await wait();await shot('after-tool-count');
+ await check('Tools with one page omits disabled pagination',`document.querySelector('#pagination').hidden`);
+ await run(`orbitShell.activate('store');`);await wait();
+ await check('calendar day controls retain focus after becoming selected',`(()=>{const dates=document.querySelectorAll('[data-release-date]');if(dates.length<2)return false;const b=dates[0];b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));return document.activeElement.dataset.releaseDate===dates[1].dataset.releaseDate&&document.activeElement.getAttribute('aria-pressed')==='true';})()`);
  return checks;
 };

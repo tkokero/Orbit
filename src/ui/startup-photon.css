@@ -1,0 +1,11 @@
+[data-startup-style=photon]>.boot-scene,[data-startup-style=photon]>.boot-bubbles{display:none}
+.startup-photon{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent,#8cc5ff),var(--bg,#090909) 89%),var(--bg,#090909) 74%)}
+.startup-photon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photon-brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text,#eef4fc);animation:photon-brand var(--startup-duration,4600ms) cubic-bezier(.16,1,.3,1) both}
+.photon-mark{width:clamp(78px,12vmin,114px);height:clamp(78px,12vmin,114px);display:grid;place-items:center;border-radius:26px;border:1.5px solid color-mix(in srgb,var(--accent,#8cc5ff),transparent 38%);background:linear-gradient(145deg,color-mix(in srgb,var(--accent,#8cc5ff),transparent 80%),color-mix(in srgb,var(--panel,#171717),transparent 22%));box-shadow:0 0 38px color-mix(in srgb,var(--accent,#8cc5ff),transparent 62%);animation:photon-logo-pop var(--startup-duration,4600ms) cubic-bezier(.16,1.25,.3,1) both}
+.photon-mark svg{width:64%;height:64%;color:var(--text,#eef4fc)}
+.photon-wordmark{font-family:var(--ui-font,'Orbit Rounded',sans-serif);font-size:clamp(30px,4.5vmin,50px);font-weight:900;letter-spacing:.04em;line-height:1.1}
+@keyframes photon-brand{0%,58%{opacity:0;transform:scale(.82)}76%,100%{opacity:1;transform:none}}
+@keyframes photon-logo-pop{0%,58%{transform:scale(.64);opacity:0}74%{transform:scale(1.08);opacity:1}84%,100%{transform:none;opacity:1}}
+.boot-still .photon-brand,.boot-still .photon-mark,.motion-off .photon-brand,.motion-off .photon-mark{animation:none;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.photon-brand,.photon-mark{animation:none;opacity:1;transform:none}}

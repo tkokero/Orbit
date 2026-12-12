@@ -1,0 +1,13 @@
+{
+  "$schema":"https://schema.tauri.app/config/2",
+  "productName":"Orbit Newer",
+  "version":"0.1.0",
+  "identifier":"io.github.tkokero.orbit.newer",
+  "build":{"frontendDist":"../../newer-web"},
+  "app":{
+    "withGlobalTauri":true,
+    "windows":[{"label":"main","title":"Orbit · Newer","width":1520,"height":960,"minWidth":700,"minHeight":500,"visible":false,"decorations":false,"backgroundColor":"#131517"}],
+    "security":{"csp":"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' https: data:; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"}
+  },
+  "bundle":{"active":false,"icon":["../../../src/assets/orbit.ico","../../../src/assets/orbit.png"]}
+}

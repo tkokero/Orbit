@@ -28,13 +28,13 @@
   }
   function size(){width=Math.max(1,root.clientWidth);height=Math.max(1,root.clientHeight);const scale=Math.min(1,Math.sqrt(680000/(width*height)));canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale);ctx.setTransform(scale,0,0,scale,0,0);}
   function render(p){
-   const appear=smooth(p/.24),settle=smooth((p-.62)/.38),drift=smooth(p),w=width*1.36,h=height*1.38;
-   ctx.clearRect(0,0,width,height);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=appear*(1-settle*.2);ctx.drawImage(layers[0],(width-w)/2+width*(.035-drift*.07),(height-h)/2+height*(drift*.045),w,h);
-   ctx.globalAlpha=appear*.9;ctx.drawImage(layers[1],(width-w)/2-width*.02+drift*width*.055,(height-h)/2+height*.025-drift*height*.04,w,h);
+   const appear=smooth(p/.22),settle=smooth((p-.62)/.38),drift=smooth(p)*1.12,w=width*1.38,h=height*1.4;
+   ctx.clearRect(0,0,width,height);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=appear*(1-settle*.18);ctx.drawImage(layers[0],(width-w)/2+width*(.04-drift*.075),(height-h)/2+height*(drift*.05),w,h);
+   ctx.globalAlpha=appear*.92;ctx.drawImage(layers[1],(width-w)/2-width*.024+drift*width*.06,(height-h)/2+height*.028-drift*height*.044,w,h);
    ctx.fillStyle=light?'#344360':'#eff6ff';
-   for(const star of stars){ctx.globalAlpha=appear*(.28+Math.sin(star.phase+p*2)*.12)*(1-settle*.22);const x=star.x*width+(drift-.5)*star.r*8,y=star.y*height;ctx.fillRect(x,y,star.r,star.r);}
-   // A few young stars catch the light as the clouds part. No flashing or strobing.
-   for(let i=0;i<7;i++){const star=stars[i*17],x=star.x*width,y=star.y*height,shine=Math.sin(smooth((p-i*.025)/.8)*Math.PI);ctx.globalAlpha=appear*(.18+shine*.6);ctx.strokeStyle=i%2?'#eaf8ff':'#ffe9d1';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x-4-shine*3,y);ctx.lineTo(x+4+shine*3,y);ctx.moveTo(x,y-6-shine*4);ctx.lineTo(x,y+6+shine*4);ctx.stroke();}
+   for(const star of stars){ctx.globalAlpha=appear*(.3+Math.sin(star.phase+p*2.6)*.15)*(1-settle*.2);const x=star.x*width+(drift-.5)*star.r*9,y=star.y*height;ctx.fillRect(x,y,star.r,star.r);}
+   // Young stars catch light as the clouds part; subtle diffraction crosses breathe gently.
+   for(let i=0;i<11;i++){const star=stars[(i*11)%stars.length],x=star.x*width,y=star.y*height,shine=Math.sin(smooth((p-i*.02)/.78)*Math.PI);ctx.globalAlpha=appear*(.22+shine*.68);ctx.strokeStyle=i%2?'#eaf8ff':'#ffe9d1';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x-5-shine*3.5,y);ctx.lineTo(x+5+shine*3.5,y);ctx.moveTo(x,y-7-shine*4.5);ctx.lineTo(x,y+7+shine*4.5);ctx.stroke();}
    ctx.globalAlpha=1;
   }
   function tick(now){if(stopped)return;if(document.hidden){stop();return;}const p=Math.min(1,(now-started)/duration);render(p);if(p<1)frame=requestAnimationFrame(tick);else stop();}

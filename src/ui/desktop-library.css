@@ -38,7 +38,7 @@ html:root #modal.pin-collections-dialog.popup-user-height #modal-body{flex:1}
 .library-pin-panel .library-pin-choices label{min-height:54px;padding:11px 14px;gap:12px;cursor:pointer;color:var(--text);box-sizing:border-box}
 .library-pin-choices label>strong{flex:1;min-width:0;font-size:15px;font-weight:750;line-height:1.4}
 .library-pin-choices label>svg,.library-pin-choices .collection-symbol{width:26px;height:26px;flex:none;color:var(--accent)}
-.library-pin-kind{font-size:11px;font-weight:750;line-height:1.4;padding:3px 7px;border-radius:99px;background:var(--bg);color:var(--muted);flex:none}
+.library-pin-kind{font-size:12.5px;font-weight:750;line-height:1.4;padding:3px 8px;border-radius:99px;background:var(--bg);color:var(--muted);flex:none}
 html #modal .library-pin-choices input[type=checkbox]{appearance:none;width:21px;height:21px;min-width:21px;min-height:21px;flex:none;margin:0;padding:0;border:1.5px solid var(--muted);border-radius:7px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
 html #modal .library-pin-choices input:checked{background:var(--accent);border-color:var(--accent)}
 html #modal .library-pin-choices input:checked::after{content:'';width:5px;height:10px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
@@ -63,38 +63,71 @@ html #modal .library-pin-choices input:checked::after{content:'';width:5px;heigh
 [hidden].library-size-controls,#library-bulk[hidden],#library-undo[hidden],#pinned-collections[hidden]{display:none!important}
 @media(max-width:700px){:root:not(.couch-mode) #game-grid:not(.list){grid-template-columns:repeat(auto-fill,minmax(min(100%,min(var(--library-card-size),160px)),1fr))}:root:not(.couch-mode) #game-grid[data-library-layout=banners]:not(.list){grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}:root:not(.couch-mode) #library-bulk{padding:12px}.library-bulk-actions button{padding:9px 12px}}
 
-/* Library organization actions stay beside collections; result controls stay by search. */
-:root:not(.couch-mode) .library-collections #library-select{margin-left:4px}
-:root:not(.couch-mode) .library-collections{column-gap:12px;row-gap:12px}
-@media(max-width:700px){:root:not(.couch-mode) .library-collections #library-select{margin-left:0}}
-
 .bulk-collection-empty{display:grid;justify-items:center;gap:16px;padding:24px 16px;text-align:center}.bulk-collection-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:var(--raised);color:var(--accent)}.bulk-collection-icon svg{width:34px;height:34px}.bulk-collection-empty :is(h3,p){margin:0}.bulk-collection-empty p{max-width:40ch;color:var(--muted);line-height:1.6}.bulk-collection-empty .settings-actions{justify-content:center;margin-top:8px}
 
-/* Compact Desktop keeps browsing space; wide windows keep their existing actions. */
-#library-organize{display:none}
+/* Size the controls against usable Library width, which varies with the sidebar. */
+:root:not(.couch-mode) #library-panel{container:library / inline-size}
+:root:not(.couch-mode) #library-panel .library-controls{margin:14px 0 12px;gap:10px;justify-content:flex-start;align-items:center;padding:0;border:0;background:transparent}
+:root:not(.couch-mode) #library-panel .library-controls>.search-box{flex:1 1 260px;min-width:180px;width:auto;max-width:440px}
+:root:not(.couch-mode) #library-panel .library-collections{flex:0 1 auto;min-width:0;gap:6px;margin:0;padding:0;border:0;display:inline-flex;align-items:center}
+:root:not(.couch-mode) #library-panel .library-collections>.desktop-select-trigger{min-width:max-content;width:auto;max-width:210px}
+:root:not(.couch-mode) #library-panel .library-controls>.filters{margin-left:auto;gap:8px}
+:root:not(.couch-mode) #library-panel .library-collections>button:not(.desktop-select-trigger){padding-inline:12px;white-space:nowrap}
+:root:not(.couch-mode) #library-panel .library-collections>button:not(.desktop-select-trigger)>.desktop-action-icon{background:none;width:16px;height:16px;flex-basis:16px}
+:root:not(.couch-mode) #library-panel .library-collections>button:not(.desktop-select-trigger):not(#library-organize):not([aria-pressed=true]){border-color:var(--line);background:color-mix(in srgb,var(--panel),transparent 35%)}
+:root:not(.couch-mode) #library-panel #recent-games .recent-game.active{background:var(--raised);border-color:var(--line);box-shadow:inset 3px 0 var(--accent)}
+:root:not(.couch-mode) #library-panel #library-feedback{margin-bottom:10px}
+:root:not(.couch-mode) #library-panel #library-result-count{line-height:28px}
+:root:not(.couch-mode) #library-panel[data-empty-library] .library-controls>:is(.search-box,.filters),
+:root:not(.couch-mode) #library-panel[data-empty-library] .library-collections>:is(.desktop-select-trigger,#library-select){display:none}
+:root:not(.couch-mode) #library-panel[data-empty-library] #empty{padding:clamp(24px,6vh,58px) 16px;border-top:0}
+:root:not(.couch-mode) #library-panel[data-empty-library] #empty-action{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#library-organize{display:inline-flex;flex:none}
+.library-collections>button:not(#library-organize,.desktop-select-trigger){display:none}
+@container library (max-width:520px){
+ :root:not(.couch-mode) #library-panel .library-controls>.search-box{flex-basis:100%}
+ :root:not(.couch-mode) #library-panel .library-controls>.filters{margin-left:0}
+}
 @media(max-width:900px){
- :root:not(.couch-mode) #library-organize{display:inline-flex;flex:none}
- :root:not(.couch-mode) .library-collections>button:not(#library-organize,.desktop-select-trigger){display:none}
- :root:not(.couch-mode) .library-collections{flex-wrap:nowrap;gap:10px;margin-top:12px;padding-block:10px}
- :root:not(.couch-mode) .library-collections>.desktop-select-trigger{min-width:0;flex:1;max-width:none}
  :root:not(.couch-mode) .toolbar{min-height:0;padding-block:10px;gap:10px}
  :root:not(.couch-mode) .toolbar-right{gap:8px}
- :root:not(.couch-mode) #library-feedback{margin-bottom:8px}
- :root:not(.couch-mode) #library-result-count{line-height:24px}
- :root:not(.couch-mode) .library-controls{margin-block:4px 10px;gap:10px}
  :root:not(.couch-mode) #hero.hero{padding:12px;gap:14px}
  :root:not(.couch-mode) #hero.hero .hero-content{padding:0}
  :root:not(.couch-mode) #hero.hero h2{font-size:24px;line-height:1.15;margin:7px 0 9px;letter-spacing:-.5px}
  :root:not(.couch-mode) #hero.hero p{margin:0 0 10px}
  :root:not(.couch-mode) #hero.hero .hero-actions{gap:8px}
- :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) .hero-content{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
- :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) .hero-content>:not(.hero-actions){grid-column:1}
- :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) .hero-actions{grid-column:2;grid-row:1/span 3;flex-wrap:nowrap}
  :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) #hero-play{min-width:88px;padding-inline:14px}
  :root:not(.couch-mode) #recent-games:empty{display:none;margin:0}
- :root:not(.couch-mode) #hero.hero:has(>#hero-image[src]:not([hidden])){grid-template-columns:minmax(80px,28%) minmax(0,1fr);align-items:center}
- :root:not(.couch-mode) #hero.hero>#hero-image[src]{max-height:150px;object-fit:contain}
  :root:not(.couch-mode)[data-desktop-banner=overlay] #hero.hero:not([data-art-shape=portrait]):not([data-art-shape=square]):has(>#hero-image[src]:not([hidden])){grid-template-columns:minmax(0,1fr);min-height:180px}
  :root:not(.couch-mode)[data-desktop-banner=overlay] #hero.hero:not([data-art-shape=portrait]):not([data-art-shape=square]):has(>#hero-image[src]:not([hidden]))>#hero-image{max-height:none;object-fit:cover}
  :root:not(.couch-mode)[data-desktop-banner=overlay] #hero.hero:not([data-art-shape=portrait]):not([data-art-shape=square]):has(>#hero-image[src]:not([hidden]))>.hero-content{padding:18px}
+}
+@container library (max-width:760px){
+ :root:not(.couch-mode):not([data-desktop-banner=overlay]) #hero.hero:has(>#hero-image:is([src],[data-src]):not([hidden])){
+  grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:var(--orbit-space-lg);
+ }
+}
+@container library (max-width:440px){
+ :root:not(.couch-mode):not([data-desktop-banner=overlay]) #hero.hero:has(>#hero-image:is([src],[data-src]):not([hidden])){
+  grid-template-columns:minmax(0,1fr);gap:var(--orbit-space-md);
+ }
+ :root:not(.couch-mode):not([data-desktop-banner=overlay]) #hero.hero:is([data-art-shape=portrait],[data-art-shape=square])>#hero-image[src]{
+  max-width:100%;max-height:108px;justify-self:center;
+ }
+}
+:root:not(.couch-mode) #hero.hero .hero-content{min-width:0}
+:root:not(.couch-mode) #hero.hero h2{overflow-wrap:anywhere}
+@media(min-width:581px){
+ :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) .hero-content{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+ :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) .hero-content>:not(.hero-actions){grid-column:1}
+ :root:not(.couch-mode) #hero.hero:not(:has(>#hero-image[src]:not([hidden]))) .hero-actions{grid-column:2;grid-row:1/span 3;flex-wrap:nowrap}
+}
+
+@media(min-width:901px) and (max-height:800px){
+ :root:not(.couch-mode) #hero.hero{padding:var(--orbit-space-md);gap:var(--orbit-space-lg)}
+ :root:not(.couch-mode) #hero.hero .hero-content{padding-block:var(--orbit-space-sm)}
+ :root:not(.couch-mode) #hero.hero h2{margin-block:8px}
+ :root:not(.couch-mode) #hero.hero .hero-content p{margin-bottom:var(--orbit-space-md)}
+ :root:not(.couch-mode) #hero.hero:not([data-desktop-banner=overlay])>#hero-image[src]{max-height:170px}
+ :root:not(.couch-mode) #recent-games .recent-game{min-height:60px}
 }

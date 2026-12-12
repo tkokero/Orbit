@@ -1,0 +1,122 @@
+[
+  {
+    "title": "DOOM",
+    "appId": 379720,
+    "store": "https://store.steampowered.com/app/379720/",
+    "images": {
+      "cover": {
+        "file": "379720-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379720/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "379720-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379720/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "Call of Duty",
+    "appId": 1938090,
+    "store": "https://store.steampowered.com/app/1938090/",
+    "images": {
+      "cover": {
+        "file": "1938090-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "1938090-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "Portal 2",
+    "appId": 620,
+    "store": "https://store.steampowered.com/app/620/",
+    "images": {
+      "cover": {
+        "file": "620-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "620-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "Halo: The Master Chief Collection",
+    "appId": 976730,
+    "store": "https://store.steampowered.com/app/976730/",
+    "images": {
+      "cover": {
+        "file": "976730-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976730/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "976730-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976730/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "Skyrim Special Edition",
+    "appId": 489830,
+    "store": "https://store.steampowered.com/app/489830/",
+    "images": {
+      "cover": {
+        "file": "489830-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "489830-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "ELDEN RING",
+    "appId": 1245620,
+    "store": "https://store.steampowered.com/app/1245620/",
+    "images": {
+      "cover": {
+        "file": "1245620-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "1245620-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "Stardew Valley",
+    "appId": 413150,
+    "store": "https://store.steampowered.com/app/413150/",
+    "images": {
+      "cover": {
+        "file": "413150-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "413150-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/library_hero.jpg"
+      }
+    }
+  },
+  {
+    "title": "Hades",
+    "appId": 1145360,
+    "store": "https://store.steampowered.com/app/1145360/",
+    "images": {
+      "cover": {
+        "file": "1145360-cover.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/library_600x900.jpg"
+      },
+      "hero": {
+        "file": "1145360-hero.jpg",
+        "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/library_hero.jpg"
+      }
+    }
+  }
+]

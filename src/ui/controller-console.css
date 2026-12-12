@@ -78,3 +78,29 @@
 #couch-home[data-route=library] .couch-route-heading .console-button-symbol,#couch-home[data-route=favorites] .couch-route-heading .console-button-symbol{width:30px;height:30px;flex-basis:30px}
 @media(prefers-reduced-motion:reduce){#couch-home :is(.couch-topbar,.couch-library-toolbar) button.console-button{transition:none;transform:none!important}}
 .motion-off #couch-home :is(.couch-topbar,.couch-library-toolbar) button.console-button{transition:none;transform:none!important}
+.controller-game-page{transition:opacity var(--orbit-motion-menu) var(--orbit-motion-ease),transform var(--orbit-motion-menu) var(--orbit-motion-ease)}
+.controller-game-hero:not(:has(>img:not([hidden]))){min-height:clamp(190px,32vh,320px)}
+.controller-game-hero:has(>img:not([hidden])):after{
+ background:linear-gradient(90deg,color-mix(in srgb,var(--bg),transparent 5%),transparent 78%),linear-gradient(0deg,var(--bg),transparent 62%);
+}
+.controller-game-hero h1{font-weight:760;max-width:30ch}
+.controller-game-bar{background:var(--panel)}
+.controller-game-tabs{flex-wrap:wrap;gap:var(--orbit-space-md)}
+.controller-game-page{scrollbar-width:thin}
+.controller-game-bar{padding-block:18px;gap:14px clamp(16px,3vw,44px)}
+.controller-game-bar>button:first-child{min-width:clamp(130px,16vw,220px)}
+.controller-game-bar>[data-page-options]{min-height:52px}
+.controller-game-bar>div{gap:3px}
+.controller-game-bar small{font-size:14px;letter-spacing:0}
+.controller-game-bar strong{font-size:19px;line-height:1.35}
+.controller-game-tabs{padding-block:16px;justify-content:flex-start}
+.controller-game-page .controller-facts dt{font-size:15px}
+.controller-game-page .controller-facts dd,.controller-game-page .controller-info-card p{font-size:18px;line-height:1.5}
+@media(max-height:820px){
+ html .controller-game-hero:not([data-art-shape=portrait],[data-art-shape=square])>img[data-controller-hero][src]{max-height:48vh;object-fit:cover;object-position:center 42%}
+ html .controller-game-hero:is([data-art-shape=portrait],[data-art-shape=square])>img[data-controller-hero][src]{max-height:36vh}
+ .controller-game-hero>div{padding-block:18px}
+ .controller-game-hero h1{margin-top:10px}
+}
+.motion-off .controller-game-page{transition:none}
+@media(prefers-reduced-motion:reduce){.controller-game-page{transition:none}}

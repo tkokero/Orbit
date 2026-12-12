@@ -14,12 +14,12 @@
   const grid=$('#game-grid'),view=$('#library-view');
   const sizeControls=document.createElement('div');sizeControls.className='library-size-controls';
   sizeControls.innerHTML='<label>Card size <output id="library-card-size-value"></output><input id="library-card-size" aria-label="Library card size" type="range" min="120" max="260" step="10"></label><label>Spacing <output id="library-spacing-value"></output><input id="library-spacing" aria-label="Library card spacing" type="range" min="8" max="32" step="2"></label>';
-  const bannerButton=document.createElement('button');bannerButton.id='banner-view';bannerButton.textContent='Banners';
-  $('#grid-view').textContent='Covers';$('#grid-view').after(bannerButton);view.append(sizeControls);
+  const bannerButton=document.createElement('button');bannerButton.id='banner-view';bannerButton.textContent='Wide cards';
+  $('#grid-view').textContent='Grid';$('#grid-view').after(bannerButton);view.append(sizeControls);
   const picker=view.querySelector('.view-toggle');picker.classList.add('library-layout-picker');picker.setAttribute('role','group');picker.setAttribute('aria-label','Library layout');
   for(const [id,label,art]of [
-    ['grid-view','Covers','<rect x="3" y="4" width="10" height="22" rx="2"/><rect x="19" y="4" width="10" height="22" rx="2"/>'],
-    ['banner-view','Banners','<rect x="3" y="5" width="26" height="8" rx="2"/><rect x="3" y="18" width="26" height="8" rx="2"/>'],
+    ['grid-view','Grid','<rect x="3" y="4" width="10" height="22" rx="2"/><rect x="19" y="4" width="10" height="22" rx="2"/>'],
+    ['banner-view','Wide cards','<rect x="3" y="5" width="26" height="8" rx="2"/><rect x="3" y="18" width="26" height="8" rx="2"/>'],
     ['list-view','List','<rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="3" y="13" width="6" height="6" rx="1.5"/><rect x="3" y="22" width="6" height="6" rx="1.5"/><path d="M14 7h15M14 16h15M14 25h15"/>'],
   ]){const button=$('#'+id);button.type='button';button.classList.remove('desktop-action');button.classList.add('layout-choice');button.setAttribute('aria-label',label);button.innerHTML='<svg class="layout-choice-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'+art+'</svg><span class="layout-choice-label">'+label+'</span>';}
   function layout(value){settings.layout=value==='banners'?'banners':'covers';state.list=value==='list';saveView();render();}
@@ -65,16 +65,16 @@
   $('.library-collections').append(selectButton);
   const organize=document.createElement('button');organize.id='library-organize';organize.type='button';organize.className='subtle-button';organize.textContent='Organize';organize.setAttribute('aria-haspopup','menu');organize.setAttribute('aria-expanded','false');
   $('.library-collections').append(organize);
-  organize.onclick=()=>attempt(async()=>{const r=organize.getBoundingClientRect();organize.setAttribute('aria-expanded','true');try{const choice=await OrbitContextMenu.open([{id:'collections',label:'Manage collections'},{id:'pins',label:'Pin collections'},{id:'select',label:selecting?'Finish selecting':state.section==='tools'?'Select tools':'Select games',type:'checkbox',checked:selecting}],{x:r.left,y:r.bottom+6},'Organize library');if(choice?.action==='collections')$('#manage-collections').click();else if(choice?.action==='pins')pinButton.click();else if(choice?.action==='select')selectButton.click();}finally{organize.setAttribute('aria-expanded','false');}});
+  organize.onclick=()=>attempt(async()=>{const r=organize.getBoundingClientRect();organize.setAttribute('aria-expanded','true');try{const choice=await OrbitContextMenu.open([{id:'collections',label:'Manage collections'},{id:'pins',label:'Pin collections'},{id:'select',label:selecting?'Finish selecting':state.section==='tools'?'Select tools':'Select games',type:'checkbox',checked:selecting,enabled:!selectButton.disabled}],{x:r.left,y:r.bottom+6},'Organize library');if(choice?.action==='collections')$('#manage-collections').click();else if(choice?.action==='pins')pinButton.click();else if(choice?.action==='select')selectButton.click();}finally{organize.setAttribute('aria-expanded','false');}});
   const bulk=document.createElement('section');bulk.id='library-bulk';bulk.hidden=true;bulk.setAttribute('aria-label','Selected entries');
-  bulk.innerHTML='<span id="library-selection-count" role="status" aria-live="polite"></span><div class="library-bulk-actions"><button class="subtle-button" data-bulk="all">Select all results</button><button class="subtle-button" data-bulk="favorite">Favorite</button><button class="subtle-button" data-bulk="unfavorite">Unfavorite</button><button class="subtle-button" data-bulk="collections">Collections</button><button class="subtle-button" data-bulk="tags">Tags</button><button class="subtle-button" data-bulk="hide">Remove</button></div>';
+  bulk.innerHTML='<span id="library-selection-count" role="status" aria-live="polite"></span><div class="library-bulk-actions"><button class="subtle-button" data-bulk="all">Select all results</button><button class="subtle-button" data-bulk="favorite">Favorite</button><button class="subtle-button" data-bulk="unfavorite">Unfavorite</button><button class="subtle-button" data-bulk="collections">Collections</button><button class="subtle-button" data-bulk="tags">Tags</button><button class="subtle-button" data-bulk="hide">Hide</button></div>';
   grid.before(bulk);
   const undoBar=document.createElement('div');undoBar.id='library-undo';undoBar.hidden=true;undoBar.innerHTML='<span role="status"></span><button class="subtle-button">Undo</button><button class="icon-button" aria-label="Dismiss undo">×</button>';grid.before(undoBar);
   function clear(){selection.clear();selecting=false;paintSelection();}
   selectButton.onclick=()=>{if(selecting)clear();else{selecting=true;paintSelection();}};
   function order(){return filtered().map(g=>g.id);}
   function paintSelection(){
-    const enabled=active();bulk.hidden=!enabled||!selecting;selectButton.setAttribute('aria-pressed',String(selecting));selectButton.textContent=selecting?'Cancel selection':'Select';
+    const enabled=active();selectButton.disabled=!selecting&&!grid.querySelector('[data-game]');bulk.hidden=!enabled||!selecting;selectButton.setAttribute('aria-pressed',String(selecting));selectButton.textContent=selecting?'Cancel selection':'Select';
     grid.classList.toggle('library-selecting',desktop()&&selecting);$('#library-selection-count').textContent=selection.ids.size+' selected';
     for(const button of grid.querySelectorAll('[data-game]')){
       if(!desktop()){button.classList.remove('library-selected');button.removeAttribute('aria-pressed');continue;}
@@ -82,7 +82,7 @@
       if(selecting)button.setAttribute('aria-pressed',String(selected));else button.removeAttribute('aria-pressed');
     }
     for(const button of bulk.querySelectorAll('[data-bulk]'))button.disabled=busy||(!selection.ids.size&&!['all','clear'].includes(button.dataset.bulk));
-    const hide=bulk.querySelector('[data-bulk=hide]'),restore=state.view==='hidden',label=restore?'Restore':'Remove',icon=restore?'show':'hide';if(hide.dataset.orbitIcon!==icon){hide.dataset.orbitIcon=icon;hide.textContent=label;window.OrbitDesktop?.enhance(bulk);}
+    const hide=bulk.querySelector('[data-bulk=hide]'),restore=state.view==='hidden',label=restore?'Unhide':'Hide',icon=restore?'show':'hide';if(hide.dataset.orbitIcon!==icon){hide.dataset.orbitIcon=icon;hide.textContent=label;window.OrbitDesktop?.enhance(bulk);}
     undoBar.hidden=!enabled||!undo;undoBar.querySelectorAll('button').forEach(b=>b.disabled=busy);
   }
   grid.addEventListener('click',e=>{
@@ -109,7 +109,7 @@
     try{
       const result=await orbit.bulkLibrary({ids,action,value});if(form?.isConnected)closeModal();
       undo=result.token?{token:result.token,count:result.count}:undo;
-      const message=action==='hidden'?(value?'Removed from library. Games stay installed.':'Restored to library.'):(result.count+' '+(result.count===1?'entry updated.':'entries updated.'));
+      const message=action==='hidden'?(value?'Hidden from library.':'Game visibility restored.'):(result.count+' '+(result.count===1?'entry updated.':'entries updated.'));
       if(result.token)undoBar.querySelector('span').textContent=message;
       absorb(result.library);toast(result.count?message:'No changes needed.');return true;
     }catch(error){toast(error.message,true);return false;}finally{busy=false;form?.querySelectorAll('button').forEach(b=>b.disabled=false);paintSelection();}
@@ -149,7 +149,20 @@
   };
   window.addEventListener('orbit:couch',()=>{clear();displayScope=null;endDrag();render();});
   window.orbitDesktopLibrary={
-    image(g){if(!desktop()||settings.layout!=='banners')return null;return (g.hero||g.cover)?`<img data-src="${esc(g.hero||g.cover)}" data-library-banner="${esc(g.id)}" alt="" decoding="async">`:'';},
+    defaultDisplay:()=>({...defaults}),configureDefault(patch){
+      const next=model.display({...defaults,...patch}),nextViews={...savedViews,'games|':{...next}},previous=[localStorage.getItem(viewsKey),localStorage.getItem(key)];
+      try{localStorage.setItem(viewsKey,JSON.stringify(nextViews));localStorage.setItem(key,JSON.stringify({...next,layout:next.layout==='banners'?'banners':'covers',pins:settings.pins}));}
+      catch{try{for(const [i,name] of [viewsKey,key].entries())if(previous[i]===null)localStorage.removeItem(name);else localStorage.setItem(name,previous[i]);}catch{}toast('Library display settings could not be saved.',true);return false;}
+      Object.assign(defaults,next);savedViews=nextViews;if(active()&&displayScope==='games|'){Object.assign(settings,{layout:next.layout==='banners'?'banners':'covers',size:next.size,spacing:next.spacing});state.list=next.layout==='list';render();}return true;
+    },
+    image(g){
+      const isBanner = desktop() && settings.layout === 'banners';
+      const src = isBanner ? (g.hero || g.cover) : g.cover;
+      if (!src) return isBanner ? '' : null;
+      const cached = window.__orbitArtCache?.get(src) || src;
+      const attr = isBanner ? `data-library-banner="${esc(g.id)}"` : `data-cover="${esc(g.id)}"`;
+      return `<img src="${esc(cached)}" data-src="${esc(src)}" ${attr} alt="" decoding="async" class="is-loaded">`;
+    },
     setHidden:(ids,value)=>runBulk('hidden',value,ids),managePins,selection,settings,clear,setLayout:layout,captureSelection:()=>({selecting,ids:[...selection.ids],anchor:selection.anchor}),restoreSelection(value){selection.clear();if(value&&Array.isArray(value.ids)){for(const id of value.ids)if(typeof id==='string')selection.ids.add(id);selection.anchor=value.anchor;selection.reconcile(order());}selecting=Boolean(value?.selecting);paintSelection();},repaintPins:paintPins,renamePin(from,to){settings.pins=[...new Set(settings.pins.map(key=>key===from?to:key))];savedViews=model.renameViews(savedViews,from,to);if(displayScope?.endsWith('|'+from))displayScope=null;try{localStorage.setItem(viewsKey,JSON.stringify(savedViews));}catch{toast('Collection layout could not be saved.',true);}save();paintPins();},deactivate(){clear();endDrag();scope='';pins.hidden=true;undoBar.hidden=true;}
   };
   paintDisplay();paintPins();paintSelection();

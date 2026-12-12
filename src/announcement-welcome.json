@@ -1,0 +1,8 @@
+{
+  "id": "orbit-031-clip-editor-welcome",
+  "title": "More control over your clips",
+  "body": "Orbit 0.3.1 includes a thumbnail timeline, frame stepping and multiple cuts.\n\nRemove sections, preview what remains, then export a separate video. Your original recording stays unchanged.\n\nRelease news and important Orbit notices will also appear here. Find this popup again by searching for Announcements.",
+  "publishedAt": "2026-11-16T00:00:00Z",
+  "minVersion": "0.3.1",
+  "maxVersion": "0.3.1"
+}

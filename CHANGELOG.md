@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+fixed bugs lol
+
 All notable changes to Orbit are documented in this file. Releases are available on [GitHub Releases](https://github.com/tkokero/Orbit/releases).
 
 ## [0.2.8] - 2026-11

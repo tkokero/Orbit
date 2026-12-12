@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit · Newer</title><link rel="stylesheet" href="newer.css"><script src="theme-colors.js" defer></script><script src="newer.js" defer></script></head>
+<body>
+<header class="titlebar"><div class="brand" data-drag><img src="assets/orbit.svg" alt=""><strong>Orbit</strong><span>Newer</span></div><nav aria-label="Workspaces" id="workspaces"><button data-page="library" class="active">Library</button><button data-page="activity">Activity</button><button data-page="settings">Settings</button></nav><div class="title-space" data-drag></div><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search" aria-label="Search games"></label><div class="window-actions"><button data-window="minimize" aria-label="Minimize">−</button><button data-window="maximize" aria-label="Maximize">□</button><button data-window="close" aria-label="Close">×</button></div></header>
+<div class="shell"><aside id="sidebar" class="sidebar" aria-label="Library navigation"></aside><main id="main"></main></div>
+<div id="toast" role="status" hidden></div><div id="context" class="context" hidden></div>
+<dialog id="setup"><header><img src="assets/orbit.svg" alt=""><h1>Set up Newer</h1></header><div id="setup-content"></div><footer id="setup-actions"></footer></dialog>
+<dialog id="collection-dialog"><form method="dialog"><h2>New collection</h2><label>Name<input id="collection-name" maxlength="60" required autocomplete="off"></label><footer><button value="cancel">Cancel</button><button class="primary" id="collection-create" value="create">Create</button></footer></form></dialog>
+</body></html>

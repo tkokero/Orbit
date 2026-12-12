@@ -1,0 +1,21 @@
+{
+  "confirmGameClose": true,
+  "confirmForceClose": true,
+  "lowMemoryRendering": false,
+  "offlineMode": false,
+  "downloadNotifications": true,
+  "autoDiscover": true,
+  "startMinimized": false,
+  "minimizeOnPlay": false,
+  "closeToTray": true,
+  "autoLoadFriends": true,
+  "refreshFriends": true,
+  "autoUpdates": true,
+  "restartForUpdates": true,
+  "sessionRecaps": true,
+  "launchStreaks": true,
+  "recordHistory": true,
+  "localPlaytime": true,
+  "rememberAccounts": true,
+  "autoConnectAccounts": true
+}

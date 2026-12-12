@@ -1,7 +1,7 @@
 /* Room for settings, without shrinking labels or changing a saved popup frame. */
 html:root:not(.couch-mode) #modal.settings-dialog #modal-body{grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px 24px;min-width:0}
 html:root:not(.couch-mode) .settings-dialog .settings-tabs{min-width:0;gap:6px;align-self:stretch;overflow:auto}
-html:root:not(.couch-mode) .settings-dialog .settings-tabs button{min-height:44px;padding:9px 12px;font-size:14px;line-height:1.4;gap:9px}
+html:root:not(.couch-mode) .settings-dialog .settings-tabs button{min-height:44px;padding:9px 12px;font-size:14.5px;line-height:1.4;gap:9px}
 html:root:not(.couch-mode) .settings-dialog .settings-tabs .desktop-action-icon{width:24px;height:24px;flex-basis:24px}
 html:root:not(.couch-mode) .settings-dialog #modal-body>[role=tabpanel]{min-width:0;min-height:0;padding-right:8px;scroll-padding-top:76px}
 html:root:not(.couch-mode) .settings-dialog .settings-search{min-width:0;margin:0;padding:0 0 14px}
@@ -13,7 +13,7 @@ html:root:not(.couch-mode) .settings-dialog .setting-row>:is(button,.settings-ac
 html:root:not(.couch-mode) .settings-dialog .setting-row h3{font-size:15px;line-height:1.5;margin:0;overflow-wrap:anywhere}
 html:root:not(.couch-mode) .settings-dialog .setting-row .small-note{margin:6px 0 0;line-height:1.5}
 .appearance-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:2px 0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
-html #modal .appearance-nav button{min-height:40px;padding:8px 14px;line-height:1.35;font-size:14px;font-weight:800;border-radius:999px;background:transparent;color:var(--muted);border:1px solid transparent;box-shadow:none;transform:none}
+html #modal .appearance-nav button{min-height:40px;padding:8px 14px;line-height:1.35;font-size:14.5px;font-weight:800;border-radius:999px;background:transparent;color:var(--muted);border:1px solid transparent;box-shadow:none;transform:none}
 html #modal .appearance-nav button[aria-selected=true]{background:var(--raised);border-color:var(--border-strong,var(--line));color:var(--text)}
 html #modal .appearance-nav button:is(:hover,:focus-visible){border-color:var(--accent);color:var(--text)}
 [data-appearance-section][hidden]{display:none!important}
@@ -43,21 +43,25 @@ html #modal [data-appearance-section=layout] .popup-size-controls{padding-top:0}
 
 .settings-search{display:flex;align-items:center;gap:12px}.settings-search>input{min-width:0;flex:1}.settings-search-back{flex:none;white-space:nowrap}@media(max-width:700px){.settings-search{flex-wrap:wrap}.settings-search-back{margin-left:auto}}
 
-/* Calm settings hierarchy: one reading direction, consistent rows, fewer frames. */
+/* Open, scannable Settings hierarchy without stacked box borders. */
 html:root:not(.couch-mode) #modal.settings-dialog .settings-group{margin:0 0 26px;}
-html:root:not(.couch-mode) #modal.settings-dialog .settings-group>h2{font-size:18px;margin:0;padding:0 0 10px;font-weight:850;}
-html:root:not(.couch-mode) #modal.settings-dialog .settings-group-grid{grid-template-columns:minmax(0,1fr);gap:0;}
-html:root:not(.couch-mode) #modal.settings-dialog .setting-card{min-height:0;margin:0;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--line),transparent 22%);}
-html:root:not(.couch-mode) #modal.settings-dialog .setting-card.setting-row{min-height:58px;padding:12px 0;gap:18px;}
+html:root:not(.couch-mode) #modal.settings-dialog .settings-group>h2{font-size:19px;letter-spacing:-.015em;color:var(--accent);margin:0 0 8px;padding:0;font-weight:800;}
+html:root:not(.couch-mode) #modal.settings-dialog .settings-group-grid{grid-template-columns:minmax(0,1fr);gap:0;padding:0;border:0;border-radius:0;background:none;}
+html:root:not(.couch-mode) #modal.settings-dialog .setting-card{min-height:0;margin:0;padding:15px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;}
+html:root:not(.couch-mode) #modal.settings-dialog .settings-group-grid>.setting-card:last-child{border-bottom:0;}
+html:root:not(.couch-mode) #modal.settings-dialog :is(#panel-libraries,#panel-manage,#panel-about)>.setting-card,
+html:root:not(.couch-mode) #modal.settings-dialog :is(#panel-libraries,#panel-manage,#panel-about)>details.setting-card{margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;}
+html:root:not(.couch-mode) #modal.settings-dialog :is(#panel-libraries,#panel-manage,#panel-about)>:is(.setting-card,details.setting-card):last-child{border-bottom:0;}
+html:root:not(.couch-mode) #modal.settings-dialog .setting-card.setting-row{min-height:58px;padding:13px 0;gap:18px;}
 html:root:not(.couch-mode) #modal.settings-dialog .setting-row:not(.setting-card){min-height:44px;}
 html:root:not(.couch-mode) #modal.settings-dialog .setting-card h3{font-weight:750;}
 html:root:not(.couch-mode) #modal.settings-dialog .settings-search{padding-bottom:0;border-bottom:0;}
-html:root:not(.couch-mode) #modal.settings-dialog #modal-body{gap:20px 24px;}
-html:root:not(.couch-mode) #modal.settings-dialog .settings-search input{border-radius:14px;background:var(--panel);}
-html:root:not(.couch-mode) #modal.settings-dialog :is(#panel-general,#panel-privacy){padding-top:4px;}
-html:root:not(.couch-mode) #modal .appearance-nav{margin-bottom:18px;padding-bottom:10px;border-bottom:0;gap:8px;}
-html:root:not(.couch-mode) #modal .appearance-nav button{border-radius:12px;min-height:38px;padding:8px 14px;}
-html:root:not(.couch-mode) #modal .appearance-nav button[aria-selected=true]{border-color:transparent;background:var(--raised);box-shadow:inset 0 -2px var(--accent);}
+html:root:not(.couch-mode) #modal.settings-dialog #modal-body{gap:18px 24px;}
+html:root:not(.couch-mode) #modal.settings-dialog .settings-search input{border-radius:14px;background:var(--panel);border:1px solid var(--line);padding:10px 14px;}
+html:root:not(.couch-mode) #modal.settings-dialog :is(#panel-general,#panel-privacy){padding-top:2px;}
+html:root:not(.couch-mode) #modal .appearance-nav{margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line);gap:8px;}
+html:root:not(.couch-mode) #modal .appearance-nav button{border-radius:12px;min-height:40px;padding:8px 16px;}
+html:root:not(.couch-mode) #modal .appearance-nav button[aria-selected=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent),var(--panel) 84%);color:var(--text);box-shadow:none;}
 html:root:not(.couch-mode) #modal .appearance-theme-palette{padding:0 0 18px;}
 html:root:not(.couch-mode) #modal .appearance-theme-palette>h3{font-size:17px;margin:0 0 12px;}
 html:root:not(.couch-mode) #modal .theme-saved-actions{justify-content:flex-end;margin:0 0 12px;}
@@ -68,7 +72,7 @@ html:root:not(.couch-mode) #modal .theme-option[aria-pressed=true]{border-color:
 html:root:not(.couch-mode) #modal .theme-option:is(:hover,:focus-visible){border-color:var(--accent);}
 html:root:not(.couch-mode) #modal .theme-option .theme-swatches{flex:none;gap:3px;margin:0;}
 html:root:not(.couch-mode) #modal .theme-option .theme-swatches i{width:14px;height:20px;border-radius:5px;}
-html:root:not(.couch-mode) #modal .theme-option>span:last-child{font-size:14px;font-weight:750;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-align:left;}
+html:root:not(.couch-mode) #modal .theme-option>span:last-child{font-size:14.5px;font-weight:750;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-align:left;}
 html:root:not(.couch-mode) #modal .app-icon-settings{padding:16px 0;}
 html:root:not(.couch-mode) #modal .app-icon-heading{display:flex;align-items:center;gap:12px;}
 html:root:not(.couch-mode) #modal .app-icon-heading [data-icon-preview] svg{width:36px;height:36px;}
@@ -97,11 +101,19 @@ html:root:not(.couch-mode) #modal .discord-disclosure>summary{padding:12px 0;bac
 @container orbit-popup (max-width:680px){html:root:not(.couch-mode) #modal.settings-dialog #modal-body{gap:12px;}html:root:not(.couch-mode) #modal .app-icon-settings .setting-row{flex-wrap:nowrap;}html:root:not(.couch-mode) #modal .app-icon-match{font-size:14px;gap:10px;}}
 
 @container orbit-popup (max-width:680px){
- html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;}
- html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs button{width:100%;min-height:36px;padding:6px 8px;gap:6px;white-space:normal;}
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:0;}
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs button{width:100%;min-width:0;min-height:var(--orbit-control-height);padding:6px 8px;gap:6px;white-space:normal;overflow-wrap:anywhere;justify-content:flex-start;}
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs button:focus-visible{outline:var(--orbit-focus-width) solid var(--accent);outline-offset:calc(-1 * var(--orbit-focus-gap));}
  html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs .desktop-action-icon{width:18px;height:18px;flex-basis:18px;}
  html:root:not(.couch-mode) #modal.settings-dialog .settings-search input{min-height:40px;}
  html:root:not(.couch-mode) #modal.settings-dialog .modal-header{margin-bottom:14px;padding-bottom:12px;}
+}
+@container orbit-popup (max-width:600px){
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs .desktop-action-icon{display:none}
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs button{justify-content:center;text-align:center}
+}
+@container orbit-popup (max-width:385px){
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px),(max-height:650px){
  html:root:not(.couch-mode) #modal.settings-dialog.popup-auto-fit[open]{--popup-auto-cap:calc(100dvh - 32px);padding:18px;}
@@ -151,3 +163,6 @@ html:root:not(.couch-mode) #modal.settings-dialog .settings-disclosure>summary>.
 html:root:not(.couch-mode) #modal.settings-dialog .settings-disclosure[open]>summary>.settings-fold-chevron svg{transform:rotate(180deg);}
 html:root:not(.couch-mode) #modal.settings-dialog .settings-disclosure>summary:is(:hover,:focus-visible)>.settings-fold-chevron{background:var(--raised);color:var(--accent);}
 html:root:not(.couch-mode) #modal.settings-dialog .settings-disclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px;}
+@container orbit-popup (max-width:400px){
+ html:root:not(.couch-mode) #modal.settings-dialog .settings-search>input{flex-basis:100%;}
+}

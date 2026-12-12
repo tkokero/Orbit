@@ -1,0 +1,7 @@
+/target/
+/web/
+/newer-web/
+/preview-profile/
+/crates/orbit-desktop/gen/
+/crates/orbit-newer/gen/
+*.log

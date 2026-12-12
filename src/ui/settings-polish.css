@@ -49,7 +49,7 @@ html #installation-dialog.steam-controls-dialog .steam-library-folder{display:fl
 .steam-drive-copy{display:grid;gap:9px;min-width:0;flex:1}
 .steam-drive-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 html #installation-dialog .steam-drive-heading strong{font-size:17px;font-weight:850}
-.steam-default-library{font-size:11px;font-weight:800;color:var(--accent);background:var(--raised);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.steam-default-library{font-size:12.5px;font-weight:800;color:var(--accent);background:var(--raised);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
 .steam-drive-path{font-size:14px;color:var(--text);overflow-wrap:anywhere;line-height:1.5}
 html #installation-dialog .steam-drive-copy small{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
 .steam-drive-copy progress{appearance:none;width:100%;height:7px;border:0;border-radius:999px;overflow:hidden;margin:0}
@@ -77,28 +77,31 @@ html :is(#download-center,#downloads-workspace) .completed-download:is(:hover,:f
 .completed-download-copy{display:grid;gap:4px;min-width:0;flex:1;overflow-wrap:anywhere}
 html :is(#download-center,#downloads-workspace) .completed-download strong{font-size:15px;font-weight:800;line-height:1.4}
 .completed-download-copy>span{font-size:13px;color:var(--muted)}
-html :is(#download-center,#downloads-workspace) .completed-download small{font-size:12px;opacity:1;line-height:1.5;color:var(--muted)}
+html :is(#download-center,#downloads-workspace) .completed-download small{font-size:12.5px;opacity:1;line-height:1.5;color:var(--muted)}
 .completed-download-check{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;color:var(--green);background:color-mix(in srgb,var(--green),transparent 89%)}
 .completed-download-check svg{width:19px;height:19px}
 html :is(#download-center,#downloads-workspace) .download-history .management-heading{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 html :is(#download-center,#downloads-workspace) .download-history h3{font-size:18px;margin:0;font-weight:850}
 html :is(#download-center,#downloads-workspace) [data-clear-downloads]{margin:0;font-size:13px;min-height:38px}
-/* Shared columns give the calendar, agenda, wishlist and deals equal weight. */
-:root:not(.couch-mode) #store-workspace .radar-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+/* Let short or empty release lists fit their content. */
+:root:not(.couch-mode) #store-workspace .radar-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 :root:not(.couch-mode) #store-workspace .radar-layout>:is(.radar-following,#radar-deals){min-width:0;margin:0;padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
 :root:not(.couch-mode) #radar-deals .steam-deals{padding:0;border:0;background:none}
 :root:not(.couch-mode) #store-workspace .radar-section-heading{align-items:flex-start;padding:0 0 18px}
 :root:not(.couch-mode) #store-workspace .deals-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-:root:not(.couch-mode) #store-workspace .release-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;--radar-pane-height:clamp(460px,62vh,660px)}
-:root:not(.couch-mode) #store-workspace .release-layout>div{height:var(--radar-pane-height);min-width:0;min-height:0;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--panel);display:flex;flex-direction:column}
-:root:not(.couch-mode) #store-workspace .release-days{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
-:root:not(.couch-mode) #store-workspace .release-days button{min-height:0;border-radius:14px}
-:root:not(.couch-mode) #store-workspace .release-agenda .release-list{flex:1;min-height:0;max-height:none;margin:12px 0;padding:0}
+:root:not(.couch-mode) #store-workspace .release-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+:root:not(.couch-mode) #store-workspace .release-layout>div{min-width:0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);display:flex;flex-direction:column}
+:root:not(.couch-mode) #store-workspace .release-days{grid-auto-rows:minmax(36px,auto)}
+:root:not(.couch-mode) #store-workspace .release-days button{min-height:36px;min-width:0;border-radius:12px}
+:root:not(.couch-mode) #store-workspace .release-days button:not([data-empty]){min-height:72px}
+:root:not(.couch-mode) #store-workspace .release-agenda .release-list{max-height:min(52vh,480px);margin:12px 0 0;padding:0;scrollbar-width:thin}
+:root:not(.couch-mode) #store-workspace .release-agenda .release-list>.small-note{margin:0;line-height:1.5;text-align:left}
+:root:not(.couch-mode) #store-workspace .release-agenda .release-list:not(:has(button))::before{content:none}
 :root:not(.couch-mode) #store-workspace .release-agenda [data-release-more]{align-self:flex-start;flex:none}
 :root:not(.couch-mode) #store-workspace .release-range{font-size:16px}
 :root:not(.couch-mode) #store-workspace .release-day-heading h3{font-size:18px}
-@media(max-width:1150px){:root:not(.couch-mode) #store-workspace :is(.radar-layout,.release-layout){grid-template-columns:1fr}:root:not(.couch-mode) #store-workspace .release-layout{--radar-pane-height:480px}}
-@media(max-width:600px){:root:not(.couch-mode) #store-workspace .release-layout>div{padding:12px;border-radius:20px}:root:not(.couch-mode) #store-workspace .release-days button{padding:6px}:root:not(.couch-mode) #store-workspace .release-tile-title{font-size:10px}:root:not(.couch-mode) #store-workspace .release-layout{--radar-pane-height:430px}}
+@media(max-width:1150px){:root:not(.couch-mode) #store-workspace :is(.radar-layout,.release-layout){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){:root:not(.couch-mode) #store-workspace .release-layout>div{padding:12px}:root:not(.couch-mode) #store-workspace .release-days button{padding:6px}:root:not(.couch-mode) #store-workspace .release-tile-title{font-size:10px}}
 /* The controller Friends feed uses the same fresh-presence policy as Desktop. */
 #couch-home .couch-friends-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 20px}
 #couch-home .couch-friends-toolbar h2{display:flex;align-items:center;gap:12px;margin:0;font-size:24px}

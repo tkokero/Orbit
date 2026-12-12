@@ -1,0 +1,24 @@
+[package]
+name = "orbit-rust-preview"
+version = "0.4.1"
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+orbit-core = { path = "../orbit-core" }
+base64 = "0.21"
+sha2.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-capture = "=2.0.1"
+windows-core = "=0.62.2"
+windows = { version = "=0.62.2", features = ["Foundation", "Foundation_Collections", "Media_Editing", "Media_Core", "Media", "Graphics_DirectX_Direct3D11", "Media_MediaProperties", "Media_Transcoding", "Storage", "Storage_Streams", "Win32_System_WinRT", "Win32_Media_Audio", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_System_Memory", "Win32_Devices_FunctionDiscovery", "Win32_UI_Shell_PropertiesSystem"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Networking_WinHttp", "Win32_Graphics_Gdi", "Win32_System_SystemInformation", "Win32_Storage_FileSystem", "Win32_System_Registry", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }

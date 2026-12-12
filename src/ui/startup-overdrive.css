@@ -1,0 +1,12 @@
+[data-startup-style=overdrive]>.boot-scene,[data-startup-style=overdrive]>.boot-bubbles{display:none}
+.startup-overdrive{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;background:#09070b}
+.startup-overdrive canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.overdrive-brand{position:absolute;inset:0;padding-bottom:10vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff9ee;animation:overdrive-brand var(--startup-duration,6200ms) cubic-bezier(.16,1,.26,1) both}
+.overdrive-mark{width:clamp(88px,14vmin,132px);height:clamp(88px,14vmin,132px);display:grid;place-items:center;border-radius:50%;border:2px solid #ffd57a;background:radial-gradient(circle at 32% 28%,rgba(232,36,68,.42),rgba(20,10,16,.92) 60%,rgba(8,6,10,.96));box-shadow:0 0 54px rgba(242,42,74,.62),0 0 112px rgba(56,232,255,.32),inset 0 0 22px rgba(255,212,118,.28);animation:overdrive-logo-pop var(--startup-duration,6200ms) cubic-bezier(.16,1.28,.3,1) both}
+.overdrive-mark svg{width:68%;height:68%;color:#fffaf0;filter:drop-shadow(0 0 16px rgba(255,216,118,.78))}
+.overdrive-wordmark{font-family:var(--ui-font,'Orbit Rounded','Segoe UI',sans-serif);font-size:clamp(34px,5.1vmin,58px);font-weight:900;letter-spacing:-.04em;line-height:1.1;color:#fffaf0;text-shadow:0 3px 0 rgba(226,34,66,.86),0 8px 34px rgba(10,6,12,.92)}
+@keyframes overdrive-brand{0%,56%{opacity:0;transform:scale(1.16) skewX(-6deg)}65%,100%{opacity:1;transform:none}}
+@keyframes overdrive-logo-pop{0%,56%{transform:scale(.46) rotate(22deg);opacity:0}65%{transform:scale(1.12) rotate(-3deg);opacity:1}74%,100%{transform:none;opacity:1}}
+@media(max-height:420px){.overdrive-brand{gap:6px}.overdrive-mark{width:74px;height:74px}.overdrive-wordmark{font-size:28px}}
+.boot-still .overdrive-brand,.boot-still .overdrive-mark,.motion-off .overdrive-brand,.motion-off .overdrive-mark{animation:none;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.overdrive-brand,.overdrive-mark{animation:none;opacity:1;transform:none}}

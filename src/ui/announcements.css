@@ -1,0 +1,19 @@
+html:root dialog.orbit-announcements-dialog[open]{width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 40px)}
+html:root dialog.orbit-announcements-dialog[open]:not(.popup-user-height){min-height:0;max-height:min(760px,calc(100dvh - 40px))}
+html:root dialog.orbit-announcements-dialog .installation-body{flex:0 1 auto;min-height:0;overflow:auto;padding-block:20px}
+.orbit-announcements-dialog .modal-header h2{font-size:22px}
+.orbit-announcement-card{padding:6px 0 24px;border-bottom:1px solid var(--line,#536273)}
+.orbit-announcement-card+.orbit-announcement-card{padding-top:24px}
+.orbit-announcement-card:last-of-type{border-bottom:0;padding-bottom:8px}
+.orbit-announcements-dialog h3{font-size:23px;line-height:1.3;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere}
+.orbit-announcement-date{display:block;font-size:13px;color:var(--muted,#aab7c7);margin:0 0 16px}
+.orbit-announcement-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0;font-size:15px}
+.orbit-announcement-card button{margin-top:18px;margin-right:10px}
+.orbit-announcements-dialog .installation-body>[role=status]{font-size:13px;color:var(--muted,#aab7c7);line-height:1.5;margin:18px 0 0;overflow-wrap:anywhere}
+.orbit-announcements-dialog .installation-footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px}
+.orbit-announcements-dialog .orbit-announcements-preference{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;flex-basis:100%;margin:0 0 8px;font-size:14px}
+.orbit-announcements-dialog .orbit-announcements-preference input{width:18px;height:18px;margin:2px 0}
+@media(max-width:500px){html:root dialog.orbit-announcements-dialog[open]{width:calc(100vw - 24px)}.orbit-announcements-dialog h3{font-size:21px}}
+
+html:root dialog.orbit-announcements-dialog[open]:not(.popup-user-height):not(.popup-auto-ready){height:fit-content}
+html:root dialog.orbit-announcements-dialog.popup-user-height .installation-body{flex:1 1 auto}

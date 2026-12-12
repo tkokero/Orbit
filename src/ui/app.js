@@ -53,7 +53,8 @@ let rememberView=true;
 try {rememberView=localStorage.getItem('orbit-remember-view')!=='off';if(rememberView){const view=JSON.parse(localStorage.getItem('orbit-view')||'{}');if(['games','tools','friends'].includes(view.section))state.section=view.section;if(['all','installed','favorites','uninstalled'].includes(view.view))state.view=view.view;if(['','Steam','Epic Games','Roblox','Others'].includes(view.source))state.source=view.source;if(['recent','az','installed','platform'].includes(view.sort))state.sort=view.sort;state.list=Boolean(view.list);}}catch{}
 const bytes=n=>n<1024?n+' B':n<1024**2?(n/1024).toFixed(1)+' KB':n>=1024**3?(n/1024**3).toFixed(1)+' GB':(n/1024**2).toFixed(0)+' MB';
 function duration(seconds){const m=Math.max(1,Math.ceil(seconds/60));return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';}
-function progressMarkup(p){return p?`<span class="install-caption">${esc(p.phase)}${Number.isFinite(p.percent)?` · ${Math.max(0,Math.min(100,p.percent)).toFixed(1).replace(/\.0$/,'')}%`:''}</span>${p.done!=null&&p.total?`<span class="transfer-size">${bytes(p.done)} / ${bytes(p.total)}</span>`:''}${p.etaSeconds>0&&p.bytesPerSecond>0&&Date.now()-(p.sampledAt||0)<90000?`<span class="transfer-estimate">About ${p.etaSeconds<60?Math.ceil(p.etaSeconds)+' s':duration(p.etaSeconds)} remaining · ${bytes(p.bytesPerSecond)}/s</span>`:/^(Download|Installing)$/.test(p.phase)?'<span class="transfer-estimate">Estimating time remaining…</span>':''}${Number.isFinite(p.percent)?`<progress aria-label="${esc(p.phase)}" value="${p.percent}" max="100"></progress>`:''}`:'';}
+function formatOrbitPercent(value,done=0,total=0){if(!Number.isFinite(value))return '';const clamped=Math.max(0,Math.min(100,value));if(clamped===0&&done>0&&total>0)return '<0.01%';if(clamped>0&&clamped<1)return Number(clamped.toFixed(2))+'%';if(clamped>=100)return '100%';const one=Number(clamped.toFixed(1));return (one%1===0?String(Math.round(one)):String(one))+'%';}
+function progressMarkup(p){const pct=p&&Number.isFinite(p.percent)?formatOrbitPercent(p.percent,p.done||0,p.total||0):'';return p?`<span class="install-caption">${esc(p.stageLabel||p.phase)}${pct?` · ${pct}`:''}</span>${p.done!=null&&p.total?`<span class="transfer-size">${bytes(p.done)} / ${bytes(p.total)}</span>`:''}${p.etaSeconds>0&&p.bytesPerSecond>0&&Date.now()-(p.sampledAt||0)<90000?`<span class="transfer-estimate">About ${p.etaSeconds<60?Math.ceil(p.etaSeconds)+' s':duration(p.etaSeconds)} remaining · ${bytes(p.bytesPerSecond)}/s</span>`:/^(Download|Installing)$/.test(p.phase)?'<span class="transfer-estimate">Estimating time remaining…</span>':''}${Number.isFinite(p.percent)?`<progress aria-label="${esc(p.stageLabel||p.phase)}" value="${p.percent}" max="100"></progress>`:''}`:'';}
 function renderDownloads(){window.orbitCare?.updateDownloads();const root=$('#downloads');root.hidden=true;}
 
 const hours = n => `${(n/60).toLocaleString(undefined,{maximumFractionDigits:1})} h`;
@@ -108,8 +109,12 @@ const imageObserver = new IntersectionObserver(entries=>{
 function observeImages(root) {
   OrbitIcons.observe(root);
   root.querySelectorAll('img').forEach(img=>{
+    const steamBanner=/^https:\/\/[^/]+\.steamstatic\.com\/steam\/apps\/(\d{1,10})\/(?:header|library_hero)\.jpg(?:\?.*)?$/.exec(img.dataset.src||'');
+    const original=steamBanner&&img.dataset.src;
+    if(steamBanner&&img.dataset.cover&&!img.closest('[data-library-layout=banners]'))img.dataset.src='https://cdn.akamai.steamstatic.com/steam/apps/'+steamBanner[1]+'/library_600x900.jpg';
     img.onerror=async()=>{
       if(!img.isConnected)return;
+      if(original&&img.src!==original){img.src=original;return;}
       const id=img.dataset.cover;
       if(id&&!img.dataset.repaired) {
         img.dataset.repaired='1';
@@ -131,6 +136,56 @@ function setHeroImage(src){
  if((img.dataset.src||img.getAttribute('src'))!==src){img.src=src;delete img.dataset.src;}
  img.dataset.hero='1';img.hidden=false;imageObserver.observe(img);
 }
+const libraryPlatforms=[
+  ['Steam','assets/steam.svg'],
+  ['Epic Games','assets/epicgames.svg'],
+  ['Roblox','assets/roblox.svg'],
+  ['Others',null]
+];
+
+function renderPlatforms(items,hasRoblox) {
+  const nav=$('#source-navigation');
+  const counts=new Map(libraryPlatforms.map(([name])=>[name,0]));
+  const names=new Set(hasRoblox?['Steam','Epic Games','Roblox']:['Steam','Epic Games']);
+  for(const game of items){
+    const platforms=new Set(game.sources.map(source=>names.has(source)?source:'Others'));
+    for(const name of platforms)counts.set(name,counts.get(name)+1);
+  }
+  let next=nav.firstElementChild;
+  for(const [name,logo] of libraryPlatforms){
+    if(name==='Roblox'&&!hasRoblox)continue;
+    let button=nav.querySelector('[data-source="'+name+'"]');
+    if(!button){
+      button=document.createElement('button');
+      button.type='button';
+      button.className='nav-item platform';
+      button.dataset.source=name;
+      const symbol=document.createElement(logo?'img':'span');
+      symbol.className=logo?'platform-logo':'logo-space';
+      if(logo){symbol.src=logo;symbol.alt='';}
+      const label=document.createElement('span');
+      label.textContent=name;
+      const count=document.createElement('span');
+      count.className='count';
+      button.append(symbol,label,count);
+    }
+    if(next!==button)nav.insertBefore(button,next);
+    next=button.nextElementSibling;
+    const selected=String(state.source===name);
+    button.classList.toggle('active',selected==='true');
+    if(button.getAttribute('aria-pressed')!==selected)button.setAttribute('aria-pressed',selected);
+    const count=String(counts.get(name));
+    if(button.lastElementChild.textContent!==count)button.lastElementChild.textContent=count;
+  }
+  if(!hasRoblox){
+    const roblox=nav.querySelector('[data-source=Roblox]');
+    const focused=document.activeElement===roblox;
+    roblox?.remove();
+    if(focused)nav.querySelector('[data-source=Others]')?.focus({preventScroll:true});
+  }
+}
+
+function shortCardDate(ts){if(!ts||ts<=0)return '';const d=new Date(ts),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),target=new Date(d.getFullYear(),d.getMonth(),d.getDate()),diff=Math.round((today-target)/86400000);if(diff===0)return 'Today';if(diff===1)return 'Yesterday';return d.toLocaleDateString(undefined,{month:'short',day:'numeric'});}
 function render() {
   window.OrbitCouch?.refresh();
   if(window.orbitMemory?.suspended())return;
@@ -155,13 +210,24 @@ function render() {
   $('#search').placeholder=state.section==='tools'?'Search tools':'Search games';
   $('#add-game').textContent=state.section==='tools'?'Add tool':'Add game';
   $('#navigation').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.section?b.dataset.section===state.section&&state.view==='all'&&!state.source:b.dataset.view===state.view&&!state.source));
-  const groups=[['Steam','assets/steam.svg',items.filter(g=>g.sources.includes('Steam')).length],['Epic Games','assets/epicgames.svg',items.filter(g=>g.sources.includes('Epic Games')).length],...(hasRoblox?[['Roblox','assets/roblox.svg',items.filter(g=>g.sources.includes('Roblox')).length]]:[]),['Others',null,items.filter(g=>g.sources.some(s=>!['Steam','Epic Games',...(hasRoblox?['Roblox']:[])].includes(s))).length]];
-  $('#source-navigation').innerHTML=groups.map(([name,logo,count])=>`<button class="nav-item platform ${state.source===name?'active':''}" data-source="${name}">${logo?`<img src="${logo}" class="platform-logo" alt="">`:'<span class="logo-space"></span>'}<span>${name==='Epic Games'?'Epic Games':name}</span><span class="count">${count}</span></button>`).join('');
+  renderPlatforms(items,hasRoblox);
 
   const games=filtered(), pages=Math.max(1,Math.ceil(games.length/PAGE_SIZE));$('#section-count').textContent=games.length; state.page=Math.max(0,Math.min(state.page,pages-1));
   const start=state.page*PAGE_SIZE, visible=games.slice(start,start+PAGE_SIZE), grid=$('#game-grid');
   grid.classList.toggle('list',state.list);
-  stableChildren(grid,state.list?`<div class="list-heading"><span>Game</span><span>Status</span><span>Playtime</span><span>Last played</span><span>Achievements</span><span></span></div>`+visible.map(g=>`<div class="game-row"><button class="list-game" data-game="${esc(g.id)}">${g.cover?`<img data-src="${esc(g.cover)}" data-cover="${esc(g.id)}" alt="">`:OrbitIcons.markup(g.id)}<span><strong>${esc(g.title)}</strong><small>${esc(g.sources.join(' · '))}${g.versions.length>1?' · '+g.versions.length+' copies':''}${g.favorite?' · Favorite':''}</small></span></button><span class="list-status ${g.installed?'ready':''}">${esc(status(g))}${g.sizeBytes?`<small class="list-size">${bytes(g.sizeBytes)}</small>`:''}</span><span data-playtime="${esc(g.id)}">${g.playtimeKnown?hours(g.playtime):'—'}</span><span class="list-last">${g.lastPlayed?new Date(g.lastPlayed).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—'}</span><span class="list-achievements">${g.achievements?.total?`${g.achievements.unlocked} / ${g.achievements.total}`:'—'}</span><button class="row-launch subtle-button" data-list-play="${esc(g.id)}">${action(g)}</button></div>`).join(''):visible.map(g=>`<button class="game-card" data-game="${g.id}" aria-label="${esc(g.title)}, ${status(g)}"><div class="cover-wrap"><span class="cover-placeholder">${esc(g.title)}</span>${g.robloxPlaceId?OrbitIcons.robloxMarkup(g.robloxPlaceId):''}${window.orbitDesktopLibrary?.image(g)??(g.cover?`<img data-src="${esc(g.cover)}" data-cover="${g.id}" alt="" decoding="async">`:'')}${g.favorite?'<span class="favorite-indicator">★</span>':''}<span class="card-peek" aria-hidden="true">View ${g.kind==='tool'?'tool':'game'}</span></div><div class="card-info"><div class="card-title">${esc(g.title)}</div><div class="card-meta"><span>${g.installed?'<i class="installed-dot"></i>':''}${esc(g.sources.join(' · '))}${g.versions.length>1?' · '+g.versions.length+' copies':''}</span><span data-playtime="${g.id}">${g.playtimeKnown?hours(g.playtime):g.robloxPlaceId?'Experience':g.launcherAvailable?'Launcher':''}</span></div><div class="card-install" data-install="${g.id}" ${g.installationProgress?'':'hidden'}>${progressMarkup(g.installationProgress)}</div></div></button>`).join(''));
+  stableChildren(grid,state.list?`<div class="list-heading"><span>Game</span><span>Status</span><span>Playtime</span><span>Last played</span><span>Achievements</span><span></span></div>`+visible.map(g=>{
+    const achPct=g.achievements?.total?Math.min(100,Math.round(g.achievements.unlocked/g.achievements.total*100)):0;
+    const cols=Array.isArray(g.collections)&&g.collections.length?' · '+g.collections.slice(0,2).join(', '):'';
+    return `<div class="game-row"><button class="list-game" data-game="${esc(g.id)}">${g.cover?`<img src="${esc(window.__orbitArtCache?.get(g.cover)||g.cover)}" data-src="${esc(g.cover)}" data-cover="${esc(g.id)}" alt="" class="is-loaded">`:OrbitIcons.markup(g.id)}<span><strong>${esc(g.title)}</strong><small>${esc(g.sources.join(' · '))}${g.versions.length>1?' · '+g.versions.length+' copies':''}${esc(cols)}${g.favorite?' · ★ Favorite':''}</small></span></button><span class="list-status ${g.installed?'ready':''}">${esc(status(g))}${g.sizeBytes?`<small class="list-size">${bytes(g.sizeBytes)}</small>`:''}</span><span data-playtime="${esc(g.id)}">${g.playtimeKnown?hours(g.playtime):'—'}</span><span class="list-last">${g.lastPlayed?shortCardDate(g.lastPlayed):'—'}</span><span class="list-achievements">${g.achievements?.total?`<span class="list-ach-wrap"><span>${g.achievements.unlocked} / ${g.achievements.total}</span><span class="list-ach-bar"><i style="width:${achPct}%"></i></span></span>`:'—'}</span><button class="row-launch subtle-button" data-list-play="${esc(g.id)}">${action(g)}</button></div>`;
+  }).join(''):visible.map(g=>{
+    const playText=g.playtimeKnown?hours(g.playtime):'';
+    const achText=g.achievements?.total?`${g.achievements.unlocked}/${g.achievements.total} ach`:'';
+    const lastText=g.lastPlayed>0?shortCardDate(g.lastPlayed):'';
+    const leftSub=[playText?`<span data-playtime="${g.id}">${playText}</span>`:`<span data-playtime="${g.id}" hidden></span>`,achText?`<span>${esc(achText)}</span>`:''].filter(Boolean).join(playText&&achText?' · ':'');
+    const hasSub=Boolean(playText||achText||lastText);
+    const rightPrimary=g.sizeBytes?bytes(g.sizeBytes):g.robloxPlaceId?'Experience':g.launcherAvailable&&!g.installed?'Launcher':g.installed?'Installed':'';
+    return `<button class="game-card" data-game="${g.id}" aria-label="${esc(g.title)}, ${status(g)}"><div class="cover-wrap"><span class="cover-placeholder">${esc(g.title)}</span>${g.robloxPlaceId?OrbitIcons.robloxMarkup(g.robloxPlaceId):''}${window.orbitDesktopLibrary?.image(g)??(g.cover?`<img src="${esc(window.__orbitArtCache?.get(g.cover)||g.cover)}" data-src="${esc(g.cover)}" data-cover="${g.id}" alt="" decoding="async" class="is-loaded">`:'')}${g.favorite?'<span class="favorite-indicator">★</span>':''}<span class="card-peek" aria-hidden="true">View ${g.kind==='tool'?'tool':'game'}</span></div><div class="card-info"><div class="card-title">${esc(g.title)}</div><div class="card-meta"><span>${g.installed?'<i class="installed-dot"></i>':''}${esc(g.sources.join(' · '))}${g.versions.length>1?' · '+g.versions.length+' copies':''}</span><span>${esc(rightPrimary)}</span></div>${hasSub?`<div class="card-submeta"><span class="card-submeta-left">${leftSub}</span>${lastText?`<span class="card-last">${esc(lastText)}</span>`:''}</div>`:`<span data-playtime="${g.id}" hidden></span>`}<div class="card-install" data-install="${g.id}" ${g.installationProgress?'':'hidden'}>${progressMarkup(g.installationProgress)}</div></div></button>`;
+  }).join(''));
   observeImages(grid);
   // Keep the scrollable click targets out of transient compositor layers.
   // Fading this grid while its height/scroll offset changes can leave its
@@ -169,7 +235,7 @@ function render() {
   animateSurface($('#page-title'));
   $('#grid-view').classList.toggle('active',!state.list);$('#list-view').classList.toggle('active',state.list);
   $('#grid-view').setAttribute('aria-pressed',String(!state.list));$('#list-view').setAttribute('aria-pressed',String(state.list));
-  $('#empty').hidden=games.length>0;$('#pagination').hidden=!games.length;
+  $('#empty').hidden=games.length>0;$('#pagination').hidden=pages===1;
   $('#page-range').textContent=`${start+1}–${Math.min(start+PAGE_SIZE,games.length)} of ${games.length}`;
   $('#previous-page').disabled=state.page===0;$('#next-page').disabled=state.page===pages-1;
   renderHero(items);
@@ -178,25 +244,39 @@ function render() {
   window.orbitRecovery?.render();
 }
 function renderHero(items) {
-  const show=state.section==='games'&&state.view!=='hidden',showHero=show&&window.OrbitDesktopMenus?.shown('hero')!==false,showRecents=show&&window.OrbitDesktopMenus?.shown('recents')!==false; $('#hero').hidden=!showHero;$('#recent-games').hidden=!showRecents;
+  const show=items.length>0&&state.section==='games'&&state.view!=='hidden',showHero=show&&window.OrbitDesktopMenus?.shown('hero')!==false,showRecents=show&&window.OrbitDesktopMenus?.shown('recents')!==false; $('#hero').hidden=!showHero;$('#recent-games').hidden=!showRecents;
   if(!showHero)setHeroImage(null);
-  if(!showHero&&!showRecents){unobserve($('#recent-games'));$('#recent-games').replaceChildren();return;}
-  const recent=window.OrbitDesktopMenus?.recents(items)||[...items].filter(g=>g.lastPlayed).sort((a,b)=>b.lastPlayed-a.lastPlayed).slice(0,5);
+  if(!showHero&&!showRecents){const root=$('#recent-games');if(root.childElementCount){unobserve(root);root.replaceChildren();}return;}
+  const recent=window.OrbitDesktopMenus?.recents(items,$('#recent-games'),()=>renderHero(items))||[...items].filter(g=>g.lastPlayed).sort((a,b)=>b.lastPlayed-a.lastPlayed).slice(0,5);
   const featured=items.find(g=>g.id===state.featured)||recent[0]||items[0];
   if(featured)state.featured=featured.id;
   if(featured&&showHero) {
     state.featured=featured.id;$('#hero-title').textContent=featured.title;
     $('#hero-kicker').textContent=featured.lastPlayed?'Continue playing':'From your library';
-    $('#hero-description').textContent=[featured.playtimeKnown?hours(featured.playtime):'',featured.achievements?.total?`${featured.achievements.unlocked}/${featured.achievements.total} achievements`:'',featured.lastPlayed?'Last played '+date(featured.lastPlayed):''].filter(Boolean).join(' · ');
+    const heroFacts=[
+      `<span class="hero-fact">${featured.installed?'<i class="installed-dot"></i>':''}${esc(status(featured))} · ${esc(featured.sources.join(' · '))}</span>`,
+      featured.playtimeKnown?`<span class="hero-fact">${esc(hours(featured.playtime))} played</span>`:'',
+      featured.achievements?.total?`<span class="hero-fact">${featured.achievements.unlocked} / ${featured.achievements.total} achievements</span>`:'',
+      featured.sizeBytes?`<span class="hero-fact">${esc(bytes(featured.sizeBytes))}</span>`:'',
+      featured.lastPlayed?`<span class="hero-fact">${esc(shortCardDate(featured.lastPlayed))}</span>`:''
+    ].filter(Boolean).join('');
+    $('#hero-description').innerHTML=heroFacts;
     $('#hero-play').disabled=false;$('#hero-details').disabled=false;$('#hero-play').textContent=action(featured);
     const img=$('#hero-image');
     if(featured.hero) setHeroImage(featured.hero);
     else {setHeroImage(null);if(!featured.heroRequested){featured.heroRequested=true;window.orbit.hero(featured.id).then(src=>{featured.hero=src;if(src&&state.featured===featured.id&&!$('#hero').hidden&&!$('#library-panel').hidden&&!document.hidden)setHeroImage(src);}).catch(()=>{});}}
     img.onerror=()=>{img.hidden=true;};
   } else {$('#hero-title').textContent='Your library';$('#hero-description').textContent='';setHeroImage(null);$('#hero-play').disabled=true;$('#hero-details').disabled=true;}
-  const root=$('#recent-games');
+  const root=$('#recent-games'),recentFocus=root.contains(document.activeElement)?document.activeElement.closest('[data-recent]')?.dataset.recent:null;
   if(!showRecents){unobserve(root);root.replaceChildren();return;}
-  stableChildren(root,recent.map(g=>`<button data-recent="${g.id}" class="recent-game ${g.id===state.featured?'active':''}">${g.robloxPlaceId?OrbitIcons.robloxMarkup(g.robloxPlaceId):''}${g.cover?`<img data-src="${esc(g.cover)}" data-cover="${g.id}" alt="" decoding="async">`:''}<span class="recent-info"><strong>${esc(g.title)}</strong><small>${g.playtimeKnown?hours(g.playtime):''}${g.lastPlayed?' · '+new Date(g.lastPlayed).toLocaleDateString(undefined,{month:'short',day:'numeric'}):''}</small></span></button>`).join(''));observeImages(root);
+  stableChildren(root,recent.map(g=>`<button data-recent="${g.id}" class="recent-game">${g.robloxPlaceId?OrbitIcons.robloxMarkup(g.robloxPlaceId):''}${g.cover?`<img src="${esc(window.__orbitArtCache?.get(g.cover)||g.cover)}" data-src="${esc(g.cover)}" data-cover="${g.id}" alt="" decoding="async" class="is-loaded">`:''}<span class="recent-info"><strong>${esc(g.title)}</strong><small>${g.installed?'<i class="installed-dot"></i>':''}${[g.playtimeKnown?hours(g.playtime):'',g.lastPlayed?shortCardDate(g.lastPlayed):'',g.achievements?.total?`${g.achievements.unlocked}/${g.achievements.total}`:''].filter(Boolean).join(' · ')}</small></span></button>`).join(''));
+  for(const button of root.querySelectorAll('[data-recent]')){
+    const selected=button.dataset.recent===state.featured;
+    button.classList.toggle('active',selected);
+    if(button.getAttribute('aria-pressed')!==String(selected))button.setAttribute('aria-pressed',String(selected));
+  }
+  observeImages(root);
+  if(recentFocus&&!root.contains(document.activeElement)){const buttons=[...root.querySelectorAll('[data-recent]')];(buttons.find(b=>b.dataset.recent===recentFocus)||buttons.at(-1))?.focus({preventScroll:true});}
 }
 async function refresh(repair=false) {
   if(state.busy)return;state.busy=true;$('#refresh').disabled=true;$('#sync-status').textContent=repair?'Repairing images…':'Scanning…';
@@ -218,7 +298,8 @@ function dismissDialog(dialog,finish){
   pending.deadline=setTimeout(complete,220);
   animation.finished.then(complete,complete);
 }
-function modal(title,body){const wasOpen=$('#modal').open;window.OrbitGpuSettings?.cancel();window.OrbitGameOptimization?.cancelSearch();window.OrbitSettingsNav?.dispose();window.orbitExtras?.disposeStorage?.();$('#modal').classList.remove('launch-mode-dialog','storage-dialog');window.OrbitHelp?.close();window.orbitSimple?.closeMenus();$('#modal').classList.toggle('settings-dialog',title==='Settings');$('#modal').classList.toggle('activity-dialog',title==='Activity'||title==='Game activity');const resume=cancelDialogClose($('#modal'));discardThemePreview();const root=$('#modal-body');unobserve(root);root.classList.remove('settings-searching');$('#modal-title').textContent=title;root.innerHTML=body;$('#modal').classList.toggle('pin-collections-dialog',Boolean(root.querySelector('.library-pin-panel')));$('#modal').classList.toggle('release-notes-dialog',Boolean(root.querySelector('.release-notes-reader')));$('#modal').classList.toggle('game-details-dialog',Boolean(root.querySelector('.detail-heading')));window.OrbitGameArtwork?.decorate(root,title);if(!$('#modal').open){$('#modal').showModal();window.OrbitFX?.open($('#modal'));}else if(resume)window.OrbitFX?.open($('#modal'),resume);else if(wasOpen)window.OrbitFX?.content?.(root);observeImages(root);}
+let modalReturn=null,modalScroll=null;
+function modal(title,body){const wasOpen=$('#modal').open;if(!wasOpen){modalReturn=document.activeElement;modalScroll=$('#main-scroll')?.scrollTop??null;}window.OrbitGpuSettings?.cancel();window.OrbitGameOptimization?.cancelSearch();window.OrbitSettingsNav?.dispose();window.orbitExtras?.disposeStorage?.();$('#modal').classList.remove('launch-mode-dialog','storage-dialog');window.OrbitHelp?.close();window.orbitSimple?.closeMenus();$('#modal').classList.toggle('settings-dialog',title==='Settings');$('#modal').classList.toggle('activity-dialog',title==='Activity'||title==='Game activity');const resume=cancelDialogClose($('#modal'));discardThemePreview();const root=$('#modal-body');unobserve(root);root.classList.remove('settings-searching');$('#modal-title').textContent=title;root.innerHTML=body;$('#modal').classList.toggle('pin-collections-dialog',Boolean(root.querySelector('.library-pin-panel')));$('#modal').classList.toggle('release-notes-dialog',Boolean(root.querySelector('.release-notes-reader')));$('#modal').classList.toggle('game-details-dialog',Boolean(root.querySelector('.detail-heading')));window.OrbitGameArtwork?.decorate(root,title);if(!$('#modal').open){$('#modal').showModal();window.OrbitFX?.open($('#modal'));}else if(resume)window.OrbitFX?.open($('#modal'),resume);else if(wasOpen)window.OrbitFX?.content?.(root);observeImages(root);}
 function bindDialogDismiss(dialog,dismiss){
   const outside=e=>{const r=dialog.getBoundingClientRect();return e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};
   let backdropPointer=null;
@@ -228,14 +309,16 @@ function bindDialogDismiss(dialog,dismiss){
   dialog.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='w'&&!e.altKey&&!e.shiftKey){e.preventDefault();e.stopPropagation();dismiss();}});
   dialog.addEventListener('close',()=>{backdropPointer=null;});
 }
-function closeModal(){window.OrbitGpuSettings?.cancel();window.OrbitGameOptimization?.cancelSearch();window.OrbitSettingsNav?.dispose();window.orbitExtras?.disposeStorage?.();window.OrbitHelp?.close();discardThemePreview();detailRequest++;unobserve($('#modal-body'));dismissDialog($('#modal'),()=>$('#modal-body').replaceChildren());}
+function closeModal(){window.OrbitGpuSettings?.cancel();window.OrbitGameOptimization?.cancelSearch();window.OrbitSettingsNav?.dispose();window.orbitExtras?.disposeStorage?.();window.OrbitHelp?.close();discardThemePreview();detailRequest++;unobserve($('#modal-body'));const target=modalReturn,scrollTop=modalScroll;modalReturn=null;modalScroll=null;dismissDialog($('#modal'),()=>{$('#modal-body').replaceChildren();const scroller=$('#main-scroll');if(scroller&&Number.isFinite(scrollTop))scroller.scrollTop=scrollTop;if(target?.isConnected&&target!==document.body)target.focus({preventScroll:true});});}
 let updateState=null;
 function renderUpdateStatus(data){
  if(data)updateState=data;const root=$('#update-status');if(!root||!updateState)return;
  root.textContent=updateState.message;$('#update-version').textContent='Version '+updateState.version+(updateState.latest?' · Available '+updateState.latest:'');
  const progress=$('#update-progress');progress.hidden=updateState.phase!=='downloading';progress.value=Number.isFinite(updateState.percent)?updateState.percent:0;
- $('#check-updates').disabled=!updateState.supported||['checking','downloading','restarting'].includes(updateState.phase);
- $('#restart-update').hidden=updateState.phase!=='ready'&&!updateState.downloaded;$('#get-update-installer').hidden=updateState.supported;window.orbitCompanion?.updateStatus(updateState);
+ const check=$('#check-updates'),busy=['checking','downloading','restarting'].includes(updateState.phase)||updateState.phase==='available'&&!updateState.manual;
+ check.hidden=!updateState.supported||updateState.downloaded;check.disabled=busy;
+ check.textContent=updateState.phase==='checking'?'Checking…':updateState.phase==='error'?'Check again':'Check for updates';
+ $('#restart-update').hidden=!updateState.downloaded;$('#restart-update').disabled=updateState.phase==='restarting';$('#restart-update').textContent=updateState.phase==='restarting'?'Restarting…':updateState.phase==='error'?'Retry installation':'Restart now';$('#get-update-installer').hidden=updateState.manual?updateState.phase!=='available':updateState.supported;$('#get-update-installer').textContent=updateState.manual?'View release':'Get Windows installer';window.orbitCompanion?.updateStatus(updateState);
 }
 window.orbit.onUpdateStatus?.(renderUpdateStatus);
 async function showComputerSpecs(refresh=false){
@@ -246,8 +329,24 @@ async function showComputerSpecs(refresh=false){
  finally{if(button.isConnected)button.disabled=false;}
 }
 function showSettings() {
-  const settingHelp=new Set(['offlineMode','closeToTray','autoUpdates','restartForUpdates','lowMemoryRendering']);
-  const settingSwitch=(key,title,note)=>`<div class="setting-card setting-row"><div><h3>${title}${settingHelp.has(key)?OrbitHelp.markup(title,note):''}</h3></div><button class="setting-switch" role="switch" aria-label="${title}" aria-checked="${Boolean(state.settings?.[key])}" data-setting="${key}" ${key==='launchAtLogin'&&!state.settings?.startupAvailable?'disabled':''}></button></div>`;
+  const settingHelp=new Set(['offlineMode','autoUpdates','restartForUpdates','lowMemoryRendering']);
+  const settingDescriptions={
+    launchAtLogin:'Open Orbit automatically when you sign in to Windows.',
+    startMinimized:'Keep Orbit hidden in the taskbar when Windows starts it at sign-in.',
+    closeToTray:'Keep Orbit running in the notification tray when closed. Right-click its tray icon to quit.',
+    autoDiscover:'Watch Steam and launcher libraries so new or removed games update automatically.',
+    minimizeOnPlay:'Hide Orbit in the background once your game launches.',
+    confirmGameClose:'Ask before gently closing a running game.',
+    confirmForceClose:'Ask before force-stopping a running game task.',
+    downloadNotifications:'Notify you when an installation finishes.',
+    offlineMode:'Use saved games and artwork without connecting online.',
+    autoLoadFriends:'Load saved friend lists in the background at startup.',
+    refreshFriends:'Update friend activity automatically while viewing Friends.',
+    autoUpdates:'Download Orbit updates quietly in the background.',
+    restartForUpdates:'Restart automatically when no game is playing.',
+    lowMemoryRendering:'Reduce graphics memory usage (takes effect after quitting from tray and reopening).'
+  };
+  const settingSwitch=(key,title,note)=>{const sub=settingDescriptions[key]||'';return `<div class="setting-card setting-row"><div><h3>${title}${settingHelp.has(key)?OrbitHelp.markup(title,note):''}</h3>${sub?`<p class="small-note">${esc(sub)}</p>`:''}</div><button class="setting-switch" role="switch" aria-label="${title}" aria-checked="${Boolean(state.settings?.[key])}" data-setting="${key}" ${key==='launchAtLogin'&&!state.settings?.startupAvailable?'disabled':''}></button></div>`;};
   const otherConnections=(state.connections||[]).filter(c=>!['Steam','Epic Games'].includes(c.source));
   modal('Settings',`<div class="settings-tabs" role="tablist" aria-label="Settings sections"><button role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" tabindex="0" data-settings-tab="general">General</button><button role="tab" id="tab-libraries" aria-controls="panel-libraries" aria-selected="false" tabindex="-1" data-settings-tab="libraries">Libraries</button><button role="tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false" tabindex="-1" data-settings-tab="appearance">Appearance</button><button role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false" tabindex="-1" data-settings-tab="manage">Manage</button><button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-settings-tab="about">About</button></div>
   <section id="panel-general" role="tabpanel" aria-labelledby="tab-general">${state.settings?.interfaceRecovery?`<div class="setting-card" role="status"><h3>Saved settings</h3><p>${esc(state.settings.interfaceRecovery)}</p><button id="recovery-open-data" class="subtle-button">Open data folder</button></div>`:''}<div class="setting-card setting-row"><div><h3>Quick start</h3></div><button class="subtle-button" id="reopen-setup">Open Quick start</button></div>
@@ -255,7 +354,7 @@ function showSettings() {
     ${settingSwitch('launchAtLogin','Launch at login','Open Orbit when you sign in to Windows.')}
     <p id="startup-status" class="small-note" role="status">${esc(state.settings?.startupNote||'')}</p>
     ${settingSwitch('offlineMode','Offline mode','Use local discovery and cached artwork. Online account connections, deals, and downloads remain in their original clients.')} ${settingSwitch('downloadNotifications','Installation notifications','Notify when a monitored installation finishes. Click the notification to open its game controls.')} ${settingSwitch('closeToTray','Keep running when closed','Close the window to the system tray. Right-click the Orbit tray icon to quit.')}
-    ${settingSwitch('startMinimized','Start minimized','Start in the system tray when opened at login.')}
+    ${settingSwitch('startMinimized','Start minimized','Minimize Orbit to the taskbar when Windows starts it at sign-in.')}
     ${settingSwitch('autoDiscover','Automatically find games','Keep your library up to date when games are installed or removed.')}
     ${settingSwitch('minimizeOnPlay','Minimize when playing','Give the game the screen after you press Play.')}
     ${settingSwitch('confirmGameClose','Confirm before closing games','Show an Orbit confirmation before requesting a normal game close.')}
@@ -265,8 +364,8 @@ function showSettings() {
 
     ${settingSwitch('autoLoadFriends','Load friends at startup','Prepare existing friend connections in the background.')}
     ${settingSwitch('refreshFriends','Refresh friends automatically','Update presence once a minute while the Friends tab is active.')}
-    <div class="setting-card setting-row"><div><h3>Startup animation</h3></div><button id="intro-toggle" class="setting-switch" role="switch" aria-label="Startup animation" aria-checked="${localStorage.getItem('orbit-intro')!=='off'}"></button></div>
-    <div class="setting-card setting-row"><div><h3>Remember my view<button type="button" class="info-button" data-orbit-help="Restores the library section, filters, sort order and grid or list layout." aria-label="About Remember my view" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h3></div><button id="remember-toggle" class="setting-switch" role="switch" aria-label="Remember my view" aria-checked="${rememberView}"></button></div>
+    <div class="setting-card setting-row"><div><h3>Startup animation</h3><p class="small-note">Play your chosen intro scene and sound when Orbit opens.</p></div><button id="intro-toggle" class="setting-switch" role="switch" aria-label="Startup animation" aria-checked="${localStorage.getItem('orbit-intro')!=='off'}"></button></div>
+    <div class="setting-card setting-row"><div><h3>Remember my view</h3><p class="small-note">Restore your last section, filters, sort order, and layout.</p></div><button id="remember-toggle" class="setting-switch" role="switch" aria-label="Remember my view" aria-checked="${rememberView}"></button></div>
   </section><section id="panel-libraries" role="tabpanel" aria-labelledby="tab-libraries" hidden>
     <div class="setting-card"><div class="setting-row"><div><h3>Steam</h3><p class="small-note">${esc(state.connections?.find(c=>c.source==='Steam')?.status||'Connect your library.')}</p></div><button id="steam-connect" class="subtle-button">Connect account</button></div><p id="steam-connect-result" role="status"></p><details><summary>Advanced import</summary><form id="steam-form"><label>SteamID64<input id="steam-id" value="${esc(state.steamId||'')}" autocomplete="off" pattern="[0-9]{17}" required></label><label>API key<input id="steam-key" type="password" autocomplete="off" required></label><div class="form-row"><button type="submit" class="subtle-button">Import</button><button type="button" class="link-button" data-help="steamKey">Get key</button><button type="button" class="link-button" data-help="steamPrivacy">Privacy</button></div><p id="steam-result" role="status"></p></form></details></div>
     <div class="setting-card"><div class="setting-row"><div><h3>Epic Games</h3><p class="small-note">${esc(state.connections?.find(c=>c.source==='Epic Games')?.status||'Connect your library.')}</p></div><button id="epic-sync" class="subtle-button">Import library</button></div><details><summary>Connection help</summary><p class="small-note">Sign in with Legendary, then select its executable.</p><button class="link-button" data-help="legendary">Open Quick start</button></details><p id="epic-result" role="status"></p></div>
@@ -278,10 +377,10 @@ function showSettings() {
   <div class="theme-saved-actions"><span id="theme-selection"></span><div class="theme-actions"><button id="theme-import" class="subtle-button">Import theme</button><button id="theme-export" class="subtle-button">Export</button><button id="theme-delete" class="link-button" hidden>Remove custom theme</button></div></div>
   <div id="theme-picker" class="theme-grid" aria-label="Color themes"></div>
   <details id="theme-editor" class="theme-editor"><summary><span class="appearance-summary-copy"><strong>Customize appearance</strong></span></summary><div class="setting-row appearance-font-row"><div><h3>Interface font<button type="button" class="info-button" data-orbit-help="Choose a local TTF, OTF, WOFF or WOFF2 file up to 4 MB. Font changes apply immediately and are saved separately from the theme." aria-label="About Interface font" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h3><p id="custom-font-name" class="small-note">Default · Orbit Rounded</p></div><div class="settings-actions"><button id="custom-font-choose" type="button" class="subtle-button">Choose font</button><button id="custom-font-reset" type="button" class="subtle-button" disabled>Reset font</button></div></div><form id="theme-form"><label>Theme name<input id="theme-name" maxlength="60" required></label><div class="theme-image-editor"><label>Background image<button type="button" class="info-button" data-orbit-help="Visibility is limited to 70% to keep text readable. Still PNG, JPEG, or WebP, up to 15 MB. Orbit saves a compressed copy and includes it when exporting the theme." aria-label="About Background image" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label><img id="theme-image-preview" alt="Theme background preview" hidden><div class="settings-actions"><button id="theme-image-choose" type="button" class="subtle-button">Choose image</button><button id="theme-image-remove" type="button" class="subtle-button">Remove image</button></div><label>Accent colors<select id="theme-image-mode"><option value="auto">Automatic from image</option><option value="manual">Choose manually</option></select></label><label><span class="theme-visibility-label">Image visibility<output id="theme-image-opacity-value" for="theme-image-opacity">30%</output></span><input id="theme-image-opacity" type="range" min="0" max="70" step="5" value="30"></label><small id="theme-image-status" class="small-note"></small></div><div class="theme-color-fields">${OrbitTheme.fields.map(key=>`<div class="theme-color-control"><label for="theme-hex-${key}">${({background:'Background',surface:'Surfaces',text:'Text',muted:'Secondary text',accent:'Accent',positive:'Play button',warm:'Warm highlight',secondary:'Cool highlight'})[key]}</label><div class="theme-color-value"><span class="theme-color-swatch" id="theme-swatch-${key}" aria-hidden="true"></span><input type="text" id="theme-hex-${key}" aria-label="${key} hex code" pattern="#[0-9a-fA-F]{6}" maxlength="7" spellcheck="false" autocomplete="off" required><button type="button" class="subtle-button" data-change-color="${key}" aria-label="Change ${key} color">Change</button><input class="theme-native-color" type="color" id="theme-color-${key}" aria-label="${key} color" tabindex="-1"></div></div>`).join('')}</div><p class="theme-warning" id="theme-warning" hidden>Increase text contrast for readability.</p><div class="theme-actions"><button class="primary-button" type="submit">Save theme</button><button id="theme-discard" class="subtle-button" type="button">Discard preview</button></div></form></details><div class="setting-card setting-row"><div><h3>Playful motion<button type="button" class="info-button" data-orbit-help="Panel transitions and highlights respect your system’s reduced-motion setting." aria-label="About Playful motion" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h3></div><button id="motion-toggle" class="setting-switch" role="switch" aria-label="Playful motion" aria-checked="${motionEnabled}"></button></div></section>
-  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden><div class="setting-card"><h3>Orbit <span class="prerelease-badge">Pre-release</span></h3><p id="about-version" class="small-note">Reading version…</p><p class="small-note">Game library and launcher. MIT licensed.</p><button id="report-issue" class="subtle-button">Report an issue</button><button type="button" class="info-button" data-orbit-help="Include the build number and steps to reproduce. Keep account keys and private files out of the report." aria-label="About Reporting an issue" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div class="setting-card"><h3>About the project</h3><p>Orbit is a personal project by kokero, started in October 2026.</p><p>Built with Electron and JavaScript, with development assistance from OpenAI Codex (GPT-6.1 Sol).</p></div><section class="setting-card special-thanks"><h3>Special thanks</h3><p>Thanks to everyone who tests Orbit and shares feedback.</p></section></section><section id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>    <div class="setting-card"><h3>Updates</h3><p id="update-version" class="small-note"></p><p id="update-status" class="small-note" role="status">Checking update support…</p><progress id="update-progress" max="100" value="0" aria-label="Update download progress" hidden></progress><div class="settings-actions"><button id="check-updates" class="subtle-button">Check for updates</button><button id="restart-update" class="primary-button" hidden>Restart now</button><button id="get-update-installer" class="subtle-button" hidden>Get Windows installer</button></div></div><details class="setting-card"><summary>Scan warnings</summary>${state.warnings.length?state.warnings.map(w=>`<p class="small-note">${esc(w)}</p>`).join(''):'<p class="small-note">No scan warnings.</p>'}</details><div class="setting-card"><h3>Library</h3><div class="settings-actions"><button id="import-json" class="subtle-button">Import catalog</button><button id="export-json" class="subtle-button">Export catalog</button><button id="show-hidden" class="subtle-button">Hidden (${state.games.filter(g=>g.hidden).length})</button></div></div><div class="setting-card setting-row"><div><h3>Artwork</h3></div><button id="repair-images" class="subtle-button">Repair images</button></div><div class="setting-card setting-row"><div><h3>Local data<button type="button" class="info-button" data-orbit-help="Opens Orbit’s settings, artwork and local playtime folder. Opening the folder does not create a backup." aria-label="About Local data" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h3></div><button id="open-data" class="subtle-button">Open data folder</button></div></section>`);
+  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden><div class="setting-card"><h3>Orbit</h3><button id="report-issue" class="subtle-button">Report an issue</button><button type="button" class="info-button" data-orbit-help="Include the build number and steps to reproduce. Keep account keys and private files out of the report." aria-label="About Reporting an issue" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div class="setting-card"><h3>About the project</h3><p>Orbit is a personal project by kokero, started in October 2026.</p><p>Built with Electron and JavaScript, with development assistance from OpenAI Codex (GPT-6.1 Sol).</p></div></section><section id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>    <div class="setting-card"><h3>Updates</h3><p id="update-version" class="small-note"></p><p id="update-status" class="small-note" role="status">Checking update support…</p><progress id="update-progress" max="100" value="0" aria-label="Update download progress" hidden></progress><div class="settings-actions"><button id="check-updates" class="subtle-button">Check for updates</button><button id="restart-update" class="primary-button" hidden>Restart now</button><button id="get-update-installer" class="subtle-button" hidden>Get Windows installer</button></div></div><details class="setting-card"><summary>Scan warnings</summary>${state.warnings.length?state.warnings.map(w=>`<p class="small-note">${esc(w)}</p>`).join(''):'<p class="small-note">No scan warnings.</p>'}</details><div class="setting-card"><h3>Library</h3><div class="settings-actions"><button id="import-json" class="subtle-button">Import catalog</button><button id="export-json" class="subtle-button">Export catalog</button><button id="show-hidden" class="subtle-button">Hidden (${state.games.filter(g=>g.hidden).length})</button></div></div><div class="setting-card setting-row"><div><h3>Artwork</h3></div><button id="repair-images" class="subtle-button">Repair images</button></div><div class="setting-card setting-row"><div><h3>Local data<button type="button" class="info-button" data-orbit-help="Opens Orbit’s settings, artwork and local playtime folder. Opening the folder does not create a backup." aria-label="About Local data" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 5.8v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h3></div><button id="open-data" class="subtle-button">Open data folder</button></div></section>`);
   window.orbitDev?.mountSettings();
   $('#report-issue').onclick=()=>attempt(()=>window.orbit.reportIssue());
-  window.orbit.releaseNotes?.().then(data=>{const label=$('#about-version');if(label)label.textContent='Build '+(data.current?.version||'Unavailable')+' · Windows x64';}).catch(()=>{});
+
   $('#scan-computer').onclick=()=>showComputerSpecs(true);showComputerSpecs();
   setupThemeEditor();
   window.OrbitAppIconSettings?.mount();
@@ -295,8 +394,41 @@ function showSettings() {
   $('#settings-installer').onclick=()=>attempt(()=>OrbitInstall.fromFile());
   document.querySelectorAll('[data-install-store]').forEach(b=>b.onclick=()=>attempt(()=>window.orbit.openInstallStore(b.dataset.installStore)));
   window.OrbitExperiments?.mount();window.OrbitSettingsNav?.mount();
-  const selectTab=name=>{document.querySelectorAll('[data-settings-tab]').forEach(b=>{const active=b.dataset.settingsTab===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});for(const nameOfPanel of ['general','libraries','appearance','manage','privacy','about','experiments']){const panel=$('#panel-'+nameOfPanel);if(panel)panel.hidden=nameOfPanel!==name;}if(name!=='appearance')discardThemePreview();};
-  document.querySelectorAll('[data-settings-tab]').forEach((b,index,buttons)=>{b.onclick=()=>selectTab(b.dataset.settingsTab);b.onkeydown=e=>{let next;if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(index+1)%buttons.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(index+buttons.length-1)%buttons.length;if(e.key==='Home')next=0;if(e.key==='End')next=buttons.length-1;if(next!==undefined){e.preventDefault();buttons[next].focus();selectTab(buttons[next].dataset.settingsTab);}};});
+  const tablist=$('#modal-body .settings-tabs'),tabs=[...tablist.querySelectorAll('[data-settings-tab]')];
+  const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+  let activeTab=tabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true');
+  const setTab=(index,selected)=>{
+    tabs[index].setAttribute('aria-selected',String(selected));
+    tabs[index].tabIndex=selected?0:-1;
+    panels[index].hidden=!selected;
+  };
+  tabs.forEach((tab,index)=>{
+    tab.onclick=()=>{
+      if(activeTab===index)return;
+      setTab(activeTab,false);
+      setTab(index,true);
+      activeTab=index;
+      if(tab.dataset.settingsTab!=='appearance')discardThemePreview();
+    };
+    tab.onkeydown=event=>{
+      const key=event.key;
+      if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(key))return;
+      let next=index;
+      if(key==='Home')next=0;
+      else if(key==='End')next=tabs.length-1;
+      else{
+        const vertical=key==='ArrowDown'||key==='ArrowUp';
+        const columns=vertical?getComputedStyle(tablist).gridTemplateColumns.split(' ').length:1;
+        const direction=key==='ArrowRight'||key==='ArrowDown'?1:-1;
+        const adjacent=index+direction*columns;
+        next=columns>1?(tabs[adjacent]?adjacent:index):(index+direction+tabs.length)%tabs.length;
+      }
+      event.preventDefault();
+      if(next===index)return;
+      tabs[next].click();
+      tabs[next].focus();
+    };
+  });
   document.querySelectorAll('[data-setting]').forEach(b=>b.onclick=()=>attempt(async()=>{b.disabled=true;try{state.settings=await window.orbit.updateSettings({[b.dataset.setting]:b.getAttribute('aria-checked')!=='true'});b.setAttribute('aria-checked',String(state.settings[b.dataset.setting]));const startupStatus=$('#startup-status');if(startupStatus)startupStatus.textContent=state.settings.startupNote||'';window.friendsUI?.settingsChanged();if(b.dataset.setting==='lowMemoryRendering')toast('Quit Orbit from the tray and reopen it to apply rendering changes.');if(b.dataset.setting==='offlineMode'){window.orbitRecovery?.render();window.orbit.getLibrary().then(absorb).catch(()=>{});}}finally{b.disabled=false;}}));
   $('#intro-toggle').onclick=()=>{const enabled=$('#intro-toggle').getAttribute('aria-checked')!=='true';try{localStorage.setItem('orbit-intro',enabled?'on':'off');$('#intro-toggle').setAttribute('aria-checked',String(enabled));}catch{toast('Startup preference could not be saved.',true);}};
   $('#remember-toggle').onclick=()=>{rememberView=!rememberView;$('#remember-toggle').setAttribute('aria-checked',String(rememberView));try{localStorage.setItem('orbit-remember-view',rememberView?'on':'off');if(!rememberView)localStorage.removeItem('orbit-view');}catch{}};
@@ -314,7 +446,7 @@ function showSettings() {
 }
 function showAdd(){modal(state.section==='tools'?'Add tool':'Add game',`<form id="add-form"><label class="form-field">Title<input id="new-title" required maxlength="300" autofocus></label><label class="form-field">Platform<select id="new-source">${['Other','Steam','Epic Games','GOG','Ubisoft Connect','EA','Battle.net','Xbox','GRYPHLINK','Riot Games','HoYoPlay','Roblox','Minecraft','Standalone'].map(s=>`<option>${s}</option>`).join('')}</select></label><div class="form-row"><button class="primary-button" type="submit">Choose executable</button><button class="subtle-button" type="button" id="add-installer">Install from file</button></div></form>`);$('#add-installer').onclick=()=>attempt(()=>OrbitInstall.fromFile());$('#add-form').onsubmit=e=>{e.preventDefault();attempt(async()=>{const data=await window.orbit.add({title:$('#new-title').value,source:$('#new-source').value,kind:state.section==='tools'?'tool':'game'});if(data){absorb(data);closeModal();}});};}
 function showRobloxExperience(g){
- modal(g.title,`<div class="detail-heading">${OrbitIcons.robloxMarkup(g.robloxPlaceId)}<div><p>Roblox experience</p><p class="small-note">Place ${esc(g.robloxPlaceId)}</p></div></div><div class="detail-actions"><button class="primary-button" id="experience-play">Open game</button><button class="subtle-button" id="experience-page">Open page</button><button class="subtle-button" id="experience-favorite">${g.favorite?'Unfavorite':'Favorite'}</button><button class="subtle-button" id="experience-manage">Manage experiences</button><button class="link-button" id="experience-remove">Remove</button></div><section id="detail-utilities" class="settings-section"></section><p class="small-note">Launch mode is set in Experiences. Playtime and achievements are unavailable.</p>`);
+ modal(g.title,`<div class="detail-heading" data-details-game="${g.id}">${OrbitIcons.robloxMarkup(g.robloxPlaceId)}<div><p>Roblox experience</p><p class="small-note">Place ${esc(g.robloxPlaceId)}</p></div></div><div class="detail-actions"><button class="primary-button" id="experience-play">Open game</button><button class="subtle-button" id="experience-page">Open page</button><button class="subtle-button" id="experience-favorite">${g.favorite?'Unfavorite':'Favorite'}</button><button class="subtle-button" id="experience-manage">Manage experiences</button><button class="link-button" id="experience-remove">Remove</button></div><section id="detail-utilities" class="settings-section"></section><p class="small-note">Launch mode is set in Experiences. Playtime and achievements are unavailable.</p>`);
  OrbitIcons.observe($('#modal-body'));window.orbitUtilities?.detail(g);window.orbitFeatures?.mountDetails(g);window.orbitCompanion?.mountDetails(g);window.orbitSimple?.details();
  $('#experience-play').onclick=()=>play(g.id);$('#experience-page').onclick=()=>attempt(async()=>toast((await window.orbit.launchRoblox(g.robloxPlaceId,true)).message));
  $('#experience-favorite').onclick=()=>attempt(async()=>{absorb(await window.orbit.preference(g.id,{favorite:!g.favorite}));await showDetails(g.id);});
@@ -327,12 +459,20 @@ async function showDetails(id) {
     const g=await window.orbit.details(id);if(request!==detailRequest)return;
     if(g.robloxPlaceId){showRobloxExperience(g);return;}
     const v=g.versions[0],isRoblox=/^Roblox(?: Player)?$/i.test(g.title),localStats=g.kind==='game'&&!document.documentElement.classList.contains('couch-mode')?g.sessionStats:null;
-    modal(g.title,`<div class="detail-heading">${g.cover?`<img class="detail-art" src="${esc(g.cover)}" data-cover="${id}" alt="">`:''}<div class="detail-summary"><strong>${status(g)}</strong><p>${esc(g.sources.join(' · '))}</p>${g.ownership?.label?`<p class="small-note">${esc(g.ownership.label)}</p>`:''}${g.description?`<p>${esc(g.description)}</p>`:''}</div></div>
+    const desktopSummary=!isRoblox&&!document.documentElement.classList.contains('couch-mode');
+    const achPct=g.achievements?.total?Math.min(100,Math.round(g.achievements.unlocked/g.achievements.total*100)):0;
+    const statistics=`<div class="detail-statistics"><div class="stats-grid${localStats?' has-session-stats':''}"><div><small>Playtime${g.statsSource?' · '+esc(g.statsSource):''}</small><strong data-playtime="${g.id}">${g.playtimeKnown?hours(g.playtime):'Unavailable'}</strong></div>${localStats?`<div data-detail-stat="plays"><small>Times played${OrbitHelp.markup('Times played','Plays recorded by Orbit, starting with saved session history. Plays from before those records are not included. The total stays saved when older history expires. The same verified game process is counted once; separate observed sessions count when its start time is unavailable. Turning off session history stops new counts. Clearing session history resets the total.')}</small><strong>${Number.isSafeInteger(localStats.timesPlayed)?localStats.timesPlayed.toLocaleString():'Unavailable'}</strong></div>${localStats.showStreaks?`<div data-detail-stat="streak"><small>Current streak${OrbitHelp.markup('Current streak','Consecutive local dates with a recorded launch of this game. Playing other games does not extend it. The streak stays current through yesterday; a missed day resets it. Based on retained history (up to 180 days and 1,000 sessions). Show launch streaks in Privacy controls its visibility.')}</small><strong>${localStats.streaks.current} <span class="detail-stat-unit">${localStats.streaks.current===1?'day':'days'}</span></strong></div>`:''}`:''}<div><small>Last played</small><strong class="small-stat">${g.lastPlayed>0?date(g.lastPlayed):'Never'}</strong></div><div><small>Achievements${g.achievements?.total?` · ${achPct}%`:''}</small><strong>${g.achievements?`${g.achievements.unlocked} / ${g.achievements.total}`:'Unavailable'}</strong>${g.achievements?.total?`<span class="stat-mini-bar" aria-hidden="true"><i style="width:${achPct}%"></i></span>`:''}</div><div><small>Size</small><strong>${g.sizeBytes?(g.sizeBytes/1024**3).toFixed(1)+' GB':'Unavailable'}</strong></div></div></div>`;
+    const installLoc=v?.location||g.location;
+    const collectionsList=Array.isArray(g.collections)?g.collections.slice(0,3):[];
+    modal(g.title,`<div class="detail-heading${desktopSummary?' detail-overview':''}" data-details-game="${g.id}" ${desktopSummary&&g.hero?`data-has-hero="true"`:''}>${desktopSummary&&g.hero?`<div class="detail-hero-wash" aria-hidden="true"><img src="${esc(g.hero)}" alt="" decoding="async"></div>`:''}${g.cover?`<img class="detail-art" src="${esc(g.cover)}" data-cover="${id}" alt="">`:''}<div class="detail-summary"><div class="detail-meta"><strong>${status(g)}</strong>${g.sources.length?`<span class="detail-platform-pill">${esc(g.sources.join(' · '))}</span>`:''}${collectionsList.map(c=>`<span class="detail-tag-pill">${esc(c)}</span>`).join('')}${g.ownership?.label?`<span class="small-note">${esc(g.ownership.label)}</span>`:''}</div>${installLoc?`<p class="detail-install-location" title="${esc(installLoc)}"><span>Location</span><code>${esc(installLoc)}</code></p>`:''}${g.description?`<p class="detail-description">${esc(g.description)}</p>`:''}</div>${desktopSummary?statistics:''}</div>
+    <div class="detail-install" data-install="${id}" ${g.installationProgress?'':'hidden'}>${progressMarkup(g.installationProgress)}</div>${desktopSummary?'':statistics}
     <div class="detail-actions"><button class="primary-button" id="detail-play">${action(g)}</button><button class="subtle-button" id="detail-favorite">${g.favorite?'Unfavorite':'Favorite'}</button><button class="subtle-button" id="detail-locate">Locate executable</button>${g.installed?'<button class="subtle-button" id="detail-folder">Open folder</button>':''}</div>
     ${isRoblox?'<div class="detail-tabs" role="tablist" aria-label="Roblox details"><button class="subtle-button" role="tab" id="roblox-overview-tab" aria-controls="roblox-overview" aria-selected="true">Overview</button><button class="subtle-button" role="tab" id="roblox-experiences-tab" aria-controls="roblox-experiences" aria-selected="false">Experiences</button></div><div id="roblox-overview" role="tabpanel" aria-labelledby="roblox-overview-tab">':''}
-    <div class="detail-install" data-install="${id}" ${g.installationProgress?'':'hidden'}>${progressMarkup(g.installationProgress)}</div><div class="detail-statistics"><div class="stats-grid${localStats?' has-session-stats':''}"><div><small>Playtime${g.statsSource?' · '+esc(g.statsSource):''}</small><strong data-playtime="${g.id}">${g.playtimeKnown?hours(g.playtime):'Unavailable'}</strong></div>${localStats?`<div data-detail-stat="plays"><small>Times played${OrbitHelp.markup('Times played','Plays recorded by Orbit, starting with saved session history. Plays from before those records are not included. The total stays saved when older history expires. The same verified game process is counted once; separate observed sessions count when its start time is unavailable. Turning off session history stops new counts. Clearing session history resets the total.')}</small><strong>${Number.isSafeInteger(localStats.timesPlayed)?localStats.timesPlayed.toLocaleString():'Unavailable'}</strong></div>${localStats.showStreaks?`<div data-detail-stat="streak"><small>Current streak${OrbitHelp.markup('Current streak','Consecutive local dates with a recorded launch of this game. Playing other games does not extend it. The streak stays current through yesterday; a missed day resets it. Based on retained history (up to 180 days and 1,000 sessions). Show launch streaks in Privacy controls its visibility.')}</small><strong>${localStats.streaks.current} <span class="detail-stat-unit">${localStats.streaks.current===1?'day':'days'}</span></strong></div>`:''}`:''}<div><small>Last played</small><strong class="small-stat">${date(g.lastPlayed)}</strong></div><div><small>Achievements</small><strong>${g.achievements?`${g.achievements.unlocked} / ${g.achievements.total}`:'Unavailable'}</strong></div><div><small>Size</small><strong>${g.sizeBytes?(g.sizeBytes/1024**3).toFixed(1)+' GB':'Unavailable'}</strong></div></div></div>
-    <section class="settings-section" id="detail-utilities"></section>${g.kind==='game'&&!g.storePlaytimeKnown?`<div class="settings-section"><h3>Local playtime <span data-tracking="${id}">${esc(g.tracking?.state||'idle')}</span></h3><div class="settings-actions"><button class="subtle-button" id="timer-toggle">${['running','paused','waiting'].includes(g.tracking?.state)?'Stop timer':'Start manual timer'}</button><button class="subtle-button" id="timer-configure">Choose game executable</button></div><p class="small-note">Tracks while Orbit runs. Manual timers stop when you end them or quit Orbit.</p></div>`:''}${achievementPanel(g)}${g.kind==='game'&&modToolsFor(g).length?`<div class="settings-section"><h3>Mod tools</h3><div class="settings-actions">${modToolsFor(g).map(t=>`<button class="subtle-button" data-mod-tool="${t.id}">${t.installed?'Open':'Get'} ${esc(t.title)}</button>`).join('')}</div></div>`:''}<div class="settings-section"><h3>All copies <span class="small-note">${g.versions.length}</span></h3><p class="small-note">Choose which copy to launch.</p>${g.versions.map(copy=>`<div class="version ${copy.id===v.id?'selected':''}"><div><strong>${esc(copy.source)}</strong><span>${status(copy)}${copy.playtimeKnown?' · '+hours(copy.playtime):''}</span>${copy.launchRoute?`<p class="small-note">${esc(copy.launchRoute.label)}</p>`:''}${copy.location?`<p>${esc(copy.location)}</p>`:''}${copy.catalogNote?`<details><summary>Source information</summary><p>${esc(copy.catalogNote)}</p></details>`:''}</div>${copy.id===v.id?'<span class="selected-label">Preferred launch</span>':`<button class="subtle-button" data-prefer="${esc(copy.id)}">Prefer</button>`}</div>`).join('')}</div>
-    <div class="settings-actions"><button class="subtle-button" id="detail-kind">Move to ${g.kind==='tool'?'Games':'Tools'}</button><button class="subtle-button" id="detail-repair">Repair image</button><button class="link-button" id="detail-hide">${g.hidden?'Restore to library':'Remove from library'}</button></div>${isRoblox?'</div><section id="roblox-experiences" role="tabpanel" aria-labelledby="roblox-experiences-tab" hidden></section>':''}`);
+    <section class="settings-section" id="detail-utilities"></section>${g.kind==='game'&&!g.storePlaytimeKnown?`<div class="settings-section"><h3>Local playtime <span data-tracking="${id}">${esc(g.tracking?.state||'idle')}</span></h3><div class="settings-actions"><button class="subtle-button" id="timer-toggle" title="Tracks while Orbit runs. Manual timers stop when ended or when Orbit quits.">${['running','paused','waiting'].includes(g.tracking?.state)?'Stop timer':'Start manual timer'}</button><button class="subtle-button" id="timer-configure">Choose game executable</button></div></div>`:''}${achievementPanel(g)}${g.kind==='game'&&modToolsFor(g).length?`<div class="settings-section"><h3>Mod tools</h3><div class="settings-actions">${modToolsFor(g).map(t=>`<button class="subtle-button" data-mod-tool="${t.id}">${t.installed?'Open':'Get'} ${esc(t.title)}</button>`).join('')}</div></div>`:''}<div class="settings-section"><h3>Installed copies <span class="small-note">${g.versions.length}</span></h3>${g.versions.map(copy=>`<div class="version ${copy.id===v.id?'selected':''}"><div class="version-top"><div class="version-head"><strong>${esc(copy.source)}</strong><span>${status(copy)}${copy.playtimeKnown?' · '+hours(copy.playtime):''}</span></div>${copy.id===v.id?'<span class="selected-label">Preferred</span>':`<button class="subtle-button" data-prefer="${esc(copy.id)}">Use preferred</button>`}</div>${copy.location?`<p class="version-path" title="${esc(copy.location)}">${esc(copy.location)}</p>`:''}${(copy.catalogNote||copy.launchRoute)?`<details class="detail-source-disclosure"><summary>Source information</summary>${copy.launchRoute?`<p class="small-note">${esc(copy.launchRoute.label)}</p>`:''}${copy.catalogNote?`<p>${esc(copy.catalogNote)}</p>`:''}</details>`:''}</div>`).join('')}</div>
+    <div class="settings-actions"><button class="subtle-button" id="detail-kind">Move to ${g.kind==='tool'?'Games':'Tools'}</button><button class="subtle-button" id="detail-repair">Repair image</button><button class="link-button" id="detail-hide">${g.hidden?'Unhide game':'Hide game'}</button><button class="link-button" id="detail-remove">Remove from library…</button></div>${isRoblox?'</div><section id="roblox-experiences" role="tabpanel" aria-labelledby="roblox-experiences-tab" hidden></section>':''}`);
+    for(const value of $('#modal-body').querySelectorAll('.stats-grid>div>strong')){
+      if(value.textContent==='Unavailable')value.parentElement.setAttribute('data-unavailable','');
+    }
     if(isRoblox){let mounted=false;const tabs=[$('#roblox-overview-tab'),$('#roblox-experiences-tab')];tabs.forEach((tab,index)=>{tab.onclick=()=>{tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});$('#roblox-overview').hidden=index!==0;$('#roblox-experiences').hidden=index!==1;if(index===1&&!mounted){mounted=true;window.robloxUI.mount($('#roblox-experiences'));}};tab.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?1:1-index;tabs[next].click();tabs[next].focus();}};});tabs[1].tabIndex=-1;}
     if ($('#timer-toggle')) { $('#timer-toggle').dataset.game=id; $('#timer-toggle').onclick=()=>attempt(async()=>{const current=await window.orbit.details(id);absorb(await (['running','paused','waiting'].includes(current.tracking?.state)?window.orbit.stopTimer(id):window.orbit.startTimer(id)));await showDetails(id);}); }
     if ($('#timer-configure')) $('#timer-configure').onclick=()=>attempt(async()=>{absorb(await window.orbit.configureTimer(id));await showDetails(id);});
@@ -342,6 +482,7 @@ async function showDetails(id) {
     $('#detail-locate').onclick=()=>attempt(async()=>{absorb(await window.orbit.locate(id));await showDetails(id);});
     if($('#detail-folder'))$('#detail-folder').onclick=()=>attempt(()=>window.orbit.folder(id));
     $('#detail-kind').onclick=()=>attempt(async()=>{absorb(await window.orbit.preference(id,{kind:g.kind==='tool'?'game':'tool'}));closeModal();});
+    $('#detail-remove').onclick=()=>attempt(()=>runContextAction(id,{action:'remove'}));
     $('#detail-hide').onclick=()=>attempt(()=>runContextAction(id,{action:'hide'}));
     $('#detail-repair').onclick=()=>attempt(async()=>{const src=await window.orbit.repairImage(id);if(src){const card=state.games.find(x=>x.id===id);if(card)card.cover=src;render();await showDetails(id);}else toast('No working image found.',true);});
     window.orbitUtilities?.detail(g);
@@ -351,7 +492,7 @@ async function showDetails(id) {
 }
 function achievementPanel(g) {
   const a=g.achievements;if(!a?.total)return '';
-  return `<div class="settings-section"><div class="achievement-heading"><h3>Achievements</h3><span>${Math.round(a.unlocked/a.total*100)}%</span></div><progress value="${a.unlocked}" max="${a.total}"></progress>${a.partial?`<p class="small-note">${a.items.length} cached details · ${a.total} total</p>`:''}<div class="achievement-list">${a.items.map(x=>`<div class="achievement ${x.unlocked?'unlocked':'locked'}">${x.image?`<span class="achievement-art" aria-hidden="true">${window.OrbitControllerArt?.icon('achievement')||'★'}<img data-game="${g.id}" data-achievement="${esc(x.id)}" alt=""></span>`:''}<div><strong>${esc(x.name)}</strong><p>${esc(x.description)}</p><small>${x.unlocked?'Unlocked'+(x.unlockedAt?' · '+new Date(x.unlockedAt).toLocaleDateString():''):'Locked'}${x.rarity!==null?' · '+x.rarity.toFixed(1)+'% of players':''}</small></div></div>`).join('')}</div></div>`;
+  return `<div class="settings-section"><div class="achievement-heading"><h3>Achievements</h3><span>${Math.round(a.unlocked/a.total*100)}%</span></div><progress value="${a.unlocked}" max="${a.total}"></progress><p class="small-note">${a.unlocked} of ${a.total} unlocked${a.partial?(a.items.length?' · Showing '+a.items.length+' saved details':' · Individual details unavailable'):''}</p><div class="achievement-list">${a.items.map(x=>`<div class="achievement ${x.unlocked?'unlocked':'locked'}">${x.image?`<span class="achievement-art" aria-hidden="true">${window.OrbitControllerArt?.icon('achievement')||'★'}<img data-game="${g.id}" data-achievement="${esc(x.id)}" alt=""></span>`:''}<div><strong>${esc(x.name)}</strong><p>${esc(x.description)}</p><small>${x.unlocked?'Unlocked'+(x.unlockedAt?' · '+new Date(x.unlockedAt).toLocaleDateString():''):'Locked'}${x.rarity!==null?' · '+x.rarity.toFixed(1)+'% of players':''}</small></div></div>`).join('')}</div></div>`;
 }
 const launchRequests=new Set();
 async function play(id,mode){
@@ -359,8 +500,9 @@ async function play(id,mode){
  launchRequests.add(id);
  try{
   const entry=state.games.find(g=>g.id===id);if(entry&&action(entry)==='Install'&&window.OrbitInstall){const choices=await window.orbit.installChoices(id);if(!choices.launchable){await OrbitInstall.install(id,choices);return;}}
-  if(mode===undefined&&window.orbit.launchChoices){const options=await window.orbit.launchChoices(id);if(options.ask){window.orbitFeatures.chooseLaunch(id,options);return;}}
-  const controller=document.documentElement.classList.contains('couch-mode');if(controller)window.OrbitGameHandoff?.start(id);window.orbitLaunch?.start(id);const result=await window.orbit.play(id,mode,{controller});if(!result.controllerHandoff)window.OrbitGameHandoff?.dismiss();window.orbitLaunch?.sent(id,result);window.orbitFeatures?.afterPlay(result);window.OrbitCouch?.launched(id,result);return result;
+  window.orbitLaunch?.start(id);
+  if(mode===undefined&&window.orbit.launchChoices&&(!entry||entry.versions?.some(v=>v.source==='Steam'))){const options=await window.orbit.launchChoices(id,false,true);if(options.ask){window.orbitLaunch?.dismiss(id);window.orbitFeatures.chooseLaunch(id,options);return;}}
+  const controller=document.documentElement.classList.contains('couch-mode');if(controller)window.OrbitGameHandoff?.start(id);const result=await window.orbit.play(id,mode,{controller});if(!result.controllerHandoff)window.OrbitGameHandoff?.dismiss();window.orbitLaunch?.sent(id,result);window.orbitFeatures?.afterPlay(result);window.OrbitCouch?.launched(id,result);return result;
  }catch(e){window.OrbitGameHandoff?.dismiss();window.orbitLaunch?.failed(id,e.message);if(window.orbitRecovery)await window.orbitRecovery.troubleshoot(id,e.message);else toast(e.message,true);}
  finally{launchRequests.delete(id);}
 }
@@ -461,7 +603,7 @@ async function runContextAction(id, command) {
     case 'artwork': return window.orbitPolish.artwork(await window.orbit.details(id));
     case 'uninstall': return window.OrbitInstall.uninstall(id);
     case 'manage-collections': return $('#manage-collections')?.click();
-    case 'hidden-games': window.OrbitCollectionUI?.clearFilters();state.view='hidden';state.source='';state.search='';state.page=0;$('#search').value='';render();break;
+    case 'hidden-games': if(window.OrbitWorkspace?.enabled){OrbitWorkspace.setFilter('hidden');break;}window.OrbitCollectionUI?.clearFilters();state.view='hidden';state.source='';state.search='';state.page=0;$('#search').value='';render();break;
     case 'library-health': return window.orbitCompanion.health();
     case 'cleanup': return window.orbitFeatures.cleanup();
     case 'export-table': return window.orbitPlus.exportTable();
@@ -473,6 +615,12 @@ async function runContextAction(id, command) {
     case 'shortcut': return toast((await window.orbit.createShortcut(id)).message);
     case 'copy-title': return window.orbit.copyTitle(id);
     case 'favorite': absorb(await window.orbit.preference(id,{favorite:!g.favorite})); break;
+    case 'remove': {
+      modal('Remove '+g.title+'?', '<p>This removes the entry from Orbit and future scans. It does not uninstall the game or delete recordings.</p><div class="settings-actions"><button id="remove-entry-cancel" class="subtle-button">Cancel</button><button id="remove-entry-confirm" class="primary-button">Remove from Orbit</button></div>');
+      $('#remove-entry-cancel').onclick=()=>showDetails(id);
+      $('#remove-entry-confirm').onclick=()=>attempt(async()=>{const button=$('#remove-entry-confirm');button.disabled=true;try{absorb(await window.orbit.removeLibraryEntry(id));closeModal();toast('Removed from Orbit.');}finally{if(button.isConnected)button.disabled=false;}});
+      $('#remove-entry-cancel').focus({preventScroll:true});break;
+    }
     case 'hide': {if(!document.documentElement.classList.contains('couch-mode')&&window.orbitDesktopLibrary){if(await orbitDesktopLibrary.setHidden([id],!g.hidden)&&$('#modal').open)closeModal();}else absorb(await window.orbit.preference(id,{hidden:!g.hidden}));break;}
     case 'move': absorb(await window.orbit.preference(id,{kind:g.kind==='tool'?'game':'tool'})); break;
     case 'prefer': absorb(await window.orbit.preference(id,{preferred:command.versionId})); break;
@@ -483,8 +631,8 @@ async function runContextAction(id, command) {
     case 'track-executable': absorb(await window.orbit.configureTimer(id)); break;
     case 'add': showAdd(); break;
     case 'refresh': return refresh();
-    case 'grid': if(window.orbitDesktopLibrary&&!document.documentElement.classList.contains('couch-mode'))orbitDesktopLibrary.setLayout('covers');else{state.list=false;render();}break;
-    case 'list': if(window.orbitDesktopLibrary&&!document.documentElement.classList.contains('couch-mode'))orbitDesktopLibrary.setLayout('list');else{state.list=true;render();}break;
+    case 'grid': if(window.OrbitWorkspace?.enabled){OrbitWorkspace.setArt('covers');break;}if(window.orbitDesktopLibrary&&!document.documentElement.classList.contains('couch-mode'))orbitDesktopLibrary.setLayout('covers');else{state.list=false;render();}break;
+    case 'list': if(window.OrbitWorkspace?.enabled){OrbitWorkspace.setArt('list');break;}if(window.orbitDesktopLibrary&&!document.documentElement.classList.contains('couch-mode'))orbitDesktopLibrary.setLayout('list');else{state.list=true;render();}break;
     case 'settings': showSettings();break;
   }
 }
@@ -509,7 +657,14 @@ window.orbit.onPlaytimeUpdate(updates=>{
  for(const update of updates){const g=games.get(update.id);if(!g||g.storePlaytimeKnown)continue;g.tracking={...g.tracking,...update};
   if(update.since){g.playtime=update.seconds/60;g.playtimeKnown=true;g.localPlaytime=true;g.statsSource='Orbit (local)';}changed.set(g.id,g);
  }
- document.querySelectorAll('[data-playtime],[data-tracking]').forEach(node=>{const g=changed.get(node.dataset.playtime||node.dataset.tracking);if(g)node.textContent=node.hasAttribute('data-playtime')?(g.playtimeKnown?hours(g.playtime):''):g.tracking.state;});
+ document.querySelectorAll('[data-playtime],[data-tracking]').forEach(node=>{
+  const g=changed.get(node.dataset.playtime||node.dataset.tracking);
+  if(!g)return;
+  if(node.hasAttribute('data-tracking')){node.textContent=g.tracking.state;return;}
+  const stat=node.closest('.stats-grid>div');
+  stat?.toggleAttribute('data-unavailable',!g.playtimeKnown);
+  node.textContent=g.playtimeKnown?hours(g.playtime):stat?'Unavailable':'';
+ });
  const toggle=$('#timer-toggle'),game=changed.get(toggle?.dataset.game);if(game)toggle.textContent=['running','paused','waiting'].includes(game.tracking.state)?'Stop timer':'Start manual timer';
 });
 
@@ -532,15 +687,17 @@ document.addEventListener('pointercancel',releaseLibraryPointer,true);
 window.addEventListener('blur',()=>releaseLibraryPointer());
 window.orbit.onLibraryUpdate(data=>{pendingLibrary=data;if(libraryPointer===null&&libraryFlush===null)flushLibraryUpdate();});
 window.orbit.onInstallationUpdate(updates=>{
+ if(!Array.isArray(updates))return;
  const games=new Map(state.games.map(g=>[g.id,g])),changed=new Map();
- for(const update of updates){const g=games.get(update.id);if(g){g.installationProgress=update.installationProgress;changed.set(g.id,g);}}
+ for(const update of updates){if(!update||typeof update!=='object')continue;const g=games.get(update.id);if(g){g.installationProgress=update.installationProgress;changed.set(g.id,g);}}
  document.querySelectorAll('[data-install]').forEach(node=>{const g=changed.get(node.dataset.install);if(g){node.hidden=!g.installationProgress;node.innerHTML=progressMarkup(g.installationProgress);}});
- renderDownloads();
+ try{renderDownloads();}catch(error){console.error('Download progress update failed',error);}
 });
 
 let transferExpiry=null;
 function scheduleTransferExpiry(){clearTimeout(transferExpiry);transferExpiry=null;if(document.hidden||!document.hasFocus())return;const fresh=state.games.some(g=>g.installationProgress?.etaSeconds>0&&Date.now()-(g.installationProgress.sampledAt||0)<90000);if(fresh)transferExpiry=setTimeout(()=>{document.querySelectorAll('[data-install]').forEach(node=>{const g=state.games.find(g=>g.id===node.dataset.install);if(g?.installationProgress)node.innerHTML=progressMarkup(g.installationProgress);});renderDownloads();scheduleTransferExpiry();},15000);}
 window.orbit.onInstallationUpdate(()=>scheduleTransferExpiry());window.addEventListener('focus',scheduleTransferExpiry);window.addEventListener('blur',()=>{clearTimeout(transferExpiry);transferExpiry=null;});document.addEventListener('visibilitychange',scheduleTransferExpiry);
+
 
 
 

@@ -1,0 +1,1822 @@
+{
+  "sourceVersion": "0.4.1",
+  "methods": {
+    "saveUiPreference": "ui:save",
+    "clips": "clips:get",
+    "clipStorage": "clips:storage",
+    "configureClips": "clips:configure",
+    "armClips": "clips:arm",
+    "clipMedia": "clips:media",
+    "clipSources": "clips:sources",
+    "clipAudioSources": "clips:audio-sources",
+    "startClips": "clips:start",
+    "stopClips": "clips:stop",
+    "saveClip": "clips:save",
+    "chooseClipsFolder": "clips:folder",
+    "openClip": "clips:open",
+    "revealClip": "clips:reveal",
+    "inspectClipExport": "clips:inspect",
+    "closeClipInspection": "clips:inspect-close",
+    "beginClipExport": "clips:export-begin",
+    "readClipExport": "clips:export-read",
+    "writeClipExport": "clips:export-write",
+    "finishClipExport": "clips:export-finish",
+    "deleteClip": "clips:delete",
+    "readClipDraft": "clips:draft-read",
+    "writeClipDraft": "clips:draft-write",
+    "discordContext": "discord:context",
+    "discordPresence": "discord:get",
+    "saveDiscordPresence": "discord:save",
+    "openDiscordPortal": "discord:portal",
+    "chooseUpcomingImage": "calendar:choose-image",
+    "upcomingGames": "calendar:get",
+    "saveUpcoming": "calendar:save",
+    "removeUpcoming": "calendar:remove",
+    "upcomingImage": "calendar:image",
+    "openUpcoming": "calendar:open",
+    "diagnoseLaunch": "launch:diagnose",
+    "saveBackups": "saves:list",
+    "chooseSaveFolder": "saves:folder",
+    "backupSaves": "saves:backup",
+    "previewSaves": "saves:preview",
+    "restoreSaves": "saves:restore",
+    "accessibility": "accessibility:get",
+    "saveAccessibility": "accessibility:save",
+    "customArtwork": "artwork:get",
+    "setArtwork": "artwork:set",
+    "resetArtwork": "artwork:reset",
+    "recaps": "recaps:get",
+    "wishlist": "wishlist:get",
+    "saveWishlist": "wishlist:save",
+    "removeWishlist": "wishlist:remove",
+    "openWishlist": "wishlist:open",
+    "checkWishlist": "wishlist:check",
+    "previewReport": "report:preview",
+    "exportReport": "report:export",
+    "exportTable": "catalog:export",
+    "downloads": "downloads:list",
+    "clearDownloads": "downloads:clear",
+    "saveTags": "tags:save",
+    "loadMetadata": "metadata:load",
+    "saveBackupSchedule": "saves:schedule",
+    "smartCollections": "smart:get",
+    "saveSmartCollection": "smart:save",
+    "gameStorage": "storage:list",
+    "measureStorage": "storage:measure",
+    "cancelStorage": "storage:cancel",
+    "storageAction": "storage:action",
+    "newsShelf": "news:shelf",
+    "newsImage": "news:image",
+    "gameNews": "news:get",
+    "openNews": "news:open",
+    "openNewsExternal": "news:external",
+    "newsArticleImage": "news:article-image",
+    "storageUsage": "storage:usage",
+    "cleanImageCache": "storage:clean",
+    "openLicenses": "licenses:open",
+    "history": "history:get",
+    "reviewHistory": "history:review",
+    "applyHistory": "history:apply",
+    "undoHistory": "history:undo",
+    "personal": "personal:get",
+    "savePersonal": "personal:save",
+    "libraryHealth": "library:health",
+    "privacySummary": "privacy:summary",
+    "clearPrivateData": "privacy:clear",
+    "postponeUpdate": "updates:postpone",
+    "announcements": "announcements:get",
+    "readAnnouncement": "announcements:read",
+    "openAnnouncementRelease": "announcements:release",
+    "releaseNotes": "updates:notes",
+    "reportIssue": "support:issue",
+    "configureDetection": "sessions:configure",
+    "detectionReport": "sessions:diagnose",
+    "sessions": "sessions:get",
+    "focusGame": "sessions:focus",
+    "closeGame": "sessions:close",
+    "launchChoices": "launch:choices",
+    "removeLibraryEntry": "library:remove",
+    "bulkLibrary": "library:bulk",
+    "undoLibrary": "library:undo",
+    "collectionDetails": "collections:details",
+    "editCollection": "collections:edit",
+    "collections": "collections:get",
+    "saveCollection": "collections:save",
+    "assignCollections": "collections:assign",
+    "gpuSettingsCancel": "gpu-settings:cancel",
+    "gpuSettingsInstalled": "gpu-settings:installed",
+    "gpuSettingsGame": "gpu-settings:game",
+    "gpuSettingsPreview": "gpu-settings:preview",
+    "gpuSettingsApply": "gpu-settings:apply",
+    "gpuSettingsOpen": "gpu-settings:open",
+    "optimizationSearch": "optimization:search",
+    "optimizationCancel": "optimization:cancel",
+    "optimizationGame": "optimization:game",
+    "optimizationFolder": "optimization:folder",
+    "optimizationChoose": "optimization:choose",
+    "optimizationPreview": "optimization:preview",
+    "optimizationApply": "optimization:apply",
+    "optimizationRestore": "optimization:restore",
+    "optimizationName": "optimization:name",
+    "launchProfile": "profile:get",
+    "saveLaunchProfile": "profile:save",
+    "chooseLaunchExecutable": "profile:choose",
+    "vrDashboardStatus": "vr-dashboard:status",
+    "openVrDashboard": "vr-dashboard:open",
+    "stopVrDashboard": "vr-dashboard:stop",
+    "vrDashboardMode": "vr-dashboard:mode",
+    "openGameLauncher": "launch:client",
+    "launchOptions": "launch-options:get",
+    "editLaunchOption": "launch-options:edit",
+    "selectLaunchOption": "launch-options:select",
+    "removeLaunchOption": "launch-options:remove",
+    "chooseLaunchFolder": "profile:folder",
+    "steamVrStatus": "vr:status",
+    "openSteamVr": "vr:open",
+    "currentDisplay": "display:current",
+    "backup": "backup:export",
+    "previewRestore": "backup:preview",
+    "restore": "backup:restore",
+    "cleanup": "cleanup:preview",
+    "applyCleanup": "cleanup:apply",
+    "updateStatus": "updates:status",
+    "checkUpdates": "updates:check",
+    "installUpdate": "updates:install",
+    "getUpdateInstaller": "updates:installer",
+    "robloxLibrary": "roblox:get",
+    "saveRoblox": "roblox:save",
+    "removeRoblox": "roblox:remove",
+    "robloxMode": "roblox:mode",
+    "launchRoblox": "roblox:launch",
+    "robloxIcon": "roblox:icon",
+    "getSetup": "setup:get",
+    "saveSetup": "setup:save",
+    "gameIcon": "game:icon",
+    "storeIcon": "store:icon",
+    "openFpsSource": "fps:source",
+    "runFpsEstimate": "fps:hardware",
+    "deals": "store:deals",
+    "openStore": "store:open",
+    "systemInfo": "system:info",
+    "checkSystem": "system:check",
+    "addSteamFolder": "steam:folder-add",
+    "steamFolderSpace": "steam:folder-space",
+    "steamQueue": "steam:queue",
+    "steamBridge": "steam:bridge",
+    "startSteamBridge": "steam:bridge-start",
+    "steamControl": "steam:control",
+    "runInstaller": "installer:open",
+    "confirmInstaller": "installer:run",
+    "installChoices": "install:choices",
+    "installStore": "install:store",
+    "uninstallChoices": "uninstall:choices",
+    "uninstallGame": "uninstall:run",
+    "startInstallerDownload": "downloads:start",
+    "cancelInstallerDownload": "downloads:cancel",
+    "retryInstallerDownload": "downloads:retry",
+    "revealDownload": "downloads:reveal",
+    "downloadedInstaller": "downloads:installer",
+    "openInstallStore": "installer:store",
+    "friendActivity": "social:activity",
+    "friendImage": "social:image",
+    "getSocial": "social:get",
+    "refreshSocial": "social:refresh",
+    "connectSteamFriends": "social:connect-steam",
+    "connectDiscordFriends": "social:connect-discord",
+    "disconnectSocial": "social:disconnect",
+    "openSocialClient": "social:open-client",
+    "friendProfile": "social:profile",
+    "startupVideo": "intro:get",
+    "chooseStartupVideo": "intro:choose",
+    "saveStartupVideo": "intro:save",
+    "discardStartupVideo": "intro:discard",
+    "removeStartupVideo": "intro:remove",
+    "getFont": "font:get",
+    "chooseFont": "font:choose",
+    "saveFont": "font:save",
+    "chooseThemeImage": "theme:image",
+    "importTheme": "theme:import",
+    "exportTheme": "theme:export",
+    "getSettings": "settings:get",
+    "updateSettings": "settings:update",
+    "openData": "data:open",
+    "openDownloads": "downloads:open",
+    "openSteamSettings": "steam:settings",
+    "entryMenu": "menu:entry",
+    "backgroundMenu": "menu:background",
+    "contextMenuItems": "menu:items",
+    "openNewsLink": "news:link",
+    "createShortcut": "game:shortcut",
+    "copyText": "ui:copy-text",
+    "editText": "ui:edit",
+    "copyImage": "ui:copy-image",
+    "openWebLink": "ui:open-link",
+    "copyTitle": "game:copy-title",
+    "startTimer": "playtime:start",
+    "stopTimer": "playtime:stop",
+    "configureTimer": "playtime:configure",
+    "getLibrary": "library:get",
+    "preference": "game:preference",
+    "repairImages": "library:repair-images",
+    "play": "game:action",
+    "folder": "game:folder",
+    "locate": "game:locate",
+    "details": "game:details",
+    "hero": "game:hero",
+    "repairImage": "game:repair-image",
+    "achievementImage": "game:achievement-image",
+    "add": "game:add",
+    "importLibrary": "library:import",
+    "exportLibrary": "library:export",
+    "steamSync": "steam:sync",
+    "steamConnect": "steam:connect",
+    "epicSync": "epic:sync",
+    "help": "help:open",
+    "control": "window:control"
+  },
+  "events": [
+    "onDisplayChanged",
+    "onClips",
+    "onDiscordPresence",
+    "onUpcoming",
+    "onRecap",
+    "onBackupStatus",
+    "onSessions",
+    "onDownloadComplete",
+    "onUpdateStatus",
+    "onDownloadsChanged",
+    "onInstallationUpdate",
+    "onPlaytimeUpdate",
+    "onLibraryUpdate"
+  ],
+  "namespaces": {
+    "orbit": {
+      "methods": {
+        "saveUiPreference": "ui:save",
+        "clips": "clips:get",
+        "clipStorage": "clips:storage",
+        "configureClips": "clips:configure",
+        "armClips": "clips:arm",
+        "clipMedia": "clips:media",
+        "clipSources": "clips:sources",
+        "clipAudioSources": "clips:audio-sources",
+        "startClips": "clips:start",
+        "stopClips": "clips:stop",
+        "saveClip": "clips:save",
+        "chooseClipsFolder": "clips:folder",
+        "openClip": "clips:open",
+        "revealClip": "clips:reveal",
+        "inspectClipExport": "clips:inspect",
+        "closeClipInspection": "clips:inspect-close",
+        "beginClipExport": "clips:export-begin",
+        "readClipExport": "clips:export-read",
+        "writeClipExport": "clips:export-write",
+        "finishClipExport": "clips:export-finish",
+        "deleteClip": "clips:delete",
+        "readClipDraft": "clips:draft-read",
+        "writeClipDraft": "clips:draft-write",
+        "discordContext": "discord:context",
+        "discordPresence": "discord:get",
+        "saveDiscordPresence": "discord:save",
+        "openDiscordPortal": "discord:portal",
+        "chooseUpcomingImage": "calendar:choose-image",
+        "upcomingGames": "calendar:get",
+        "saveUpcoming": "calendar:save",
+        "removeUpcoming": "calendar:remove",
+        "upcomingImage": "calendar:image",
+        "openUpcoming": "calendar:open",
+        "diagnoseLaunch": "launch:diagnose",
+        "saveBackups": "saves:list",
+        "chooseSaveFolder": "saves:folder",
+        "backupSaves": "saves:backup",
+        "previewSaves": "saves:preview",
+        "restoreSaves": "saves:restore",
+        "accessibility": "accessibility:get",
+        "saveAccessibility": "accessibility:save",
+        "customArtwork": "artwork:get",
+        "setArtwork": "artwork:set",
+        "resetArtwork": "artwork:reset",
+        "recaps": "recaps:get",
+        "wishlist": "wishlist:get",
+        "saveWishlist": "wishlist:save",
+        "removeWishlist": "wishlist:remove",
+        "openWishlist": "wishlist:open",
+        "checkWishlist": "wishlist:check",
+        "previewReport": "report:preview",
+        "exportReport": "report:export",
+        "exportTable": "catalog:export",
+        "downloads": "downloads:list",
+        "clearDownloads": "downloads:clear",
+        "saveTags": "tags:save",
+        "loadMetadata": "metadata:load",
+        "saveBackupSchedule": "saves:schedule",
+        "smartCollections": "smart:get",
+        "saveSmartCollection": "smart:save",
+        "gameStorage": "storage:list",
+        "measureStorage": "storage:measure",
+        "cancelStorage": "storage:cancel",
+        "storageAction": "storage:action",
+        "newsShelf": "news:shelf",
+        "newsImage": "news:image",
+        "gameNews": "news:get",
+        "openNews": "news:open",
+        "openNewsExternal": "news:external",
+        "newsArticleImage": "news:article-image",
+        "storageUsage": "storage:usage",
+        "cleanImageCache": "storage:clean",
+        "openLicenses": "licenses:open",
+        "history": "history:get",
+        "reviewHistory": "history:review",
+        "applyHistory": "history:apply",
+        "undoHistory": "history:undo",
+        "personal": "personal:get",
+        "savePersonal": "personal:save",
+        "libraryHealth": "library:health",
+        "privacySummary": "privacy:summary",
+        "clearPrivateData": "privacy:clear",
+        "postponeUpdate": "updates:postpone",
+        "announcements": "announcements:get",
+        "readAnnouncement": "announcements:read",
+        "openAnnouncementRelease": "announcements:release",
+        "releaseNotes": "updates:notes",
+        "reportIssue": "support:issue",
+        "configureDetection": "sessions:configure",
+        "detectionReport": "sessions:diagnose",
+        "sessions": "sessions:get",
+        "focusGame": "sessions:focus",
+        "closeGame": "sessions:close",
+        "launchChoices": "launch:choices",
+        "removeLibraryEntry": "library:remove",
+        "bulkLibrary": "library:bulk",
+        "undoLibrary": "library:undo",
+        "collectionDetails": "collections:details",
+        "editCollection": "collections:edit",
+        "collections": "collections:get",
+        "saveCollection": "collections:save",
+        "assignCollections": "collections:assign",
+        "gpuSettingsCancel": "gpu-settings:cancel",
+        "gpuSettingsInstalled": "gpu-settings:installed",
+        "gpuSettingsGame": "gpu-settings:game",
+        "gpuSettingsPreview": "gpu-settings:preview",
+        "gpuSettingsApply": "gpu-settings:apply",
+        "gpuSettingsOpen": "gpu-settings:open",
+        "optimizationSearch": "optimization:search",
+        "optimizationCancel": "optimization:cancel",
+        "optimizationGame": "optimization:game",
+        "optimizationFolder": "optimization:folder",
+        "optimizationChoose": "optimization:choose",
+        "optimizationPreview": "optimization:preview",
+        "optimizationApply": "optimization:apply",
+        "optimizationRestore": "optimization:restore",
+        "optimizationName": "optimization:name",
+        "launchProfile": "profile:get",
+        "saveLaunchProfile": "profile:save",
+        "chooseLaunchExecutable": "profile:choose",
+        "vrDashboardStatus": "vr-dashboard:status",
+        "openVrDashboard": "vr-dashboard:open",
+        "stopVrDashboard": "vr-dashboard:stop",
+        "vrDashboardMode": "vr-dashboard:mode",
+        "openGameLauncher": "launch:client",
+        "launchOptions": "launch-options:get",
+        "editLaunchOption": "launch-options:edit",
+        "selectLaunchOption": "launch-options:select",
+        "removeLaunchOption": "launch-options:remove",
+        "chooseLaunchFolder": "profile:folder",
+        "steamVrStatus": "vr:status",
+        "openSteamVr": "vr:open",
+        "currentDisplay": "display:current",
+        "backup": "backup:export",
+        "previewRestore": "backup:preview",
+        "restore": "backup:restore",
+        "cleanup": "cleanup:preview",
+        "applyCleanup": "cleanup:apply",
+        "updateStatus": "updates:status",
+        "checkUpdates": "updates:check",
+        "installUpdate": "updates:install",
+        "getUpdateInstaller": "updates:installer",
+        "robloxLibrary": "roblox:get",
+        "saveRoblox": "roblox:save",
+        "removeRoblox": "roblox:remove",
+        "robloxMode": "roblox:mode",
+        "launchRoblox": "roblox:launch",
+        "robloxIcon": "roblox:icon",
+        "getSetup": "setup:get",
+        "saveSetup": "setup:save",
+        "gameIcon": "game:icon",
+        "storeIcon": "store:icon",
+        "openFpsSource": "fps:source",
+        "runFpsEstimate": "fps:hardware",
+        "deals": "store:deals",
+        "openStore": "store:open",
+        "systemInfo": "system:info",
+        "checkSystem": "system:check",
+        "addSteamFolder": "steam:folder-add",
+        "steamFolderSpace": "steam:folder-space",
+        "steamQueue": "steam:queue",
+        "steamBridge": "steam:bridge",
+        "startSteamBridge": "steam:bridge-start",
+        "steamControl": "steam:control",
+        "runInstaller": "installer:open",
+        "confirmInstaller": "installer:run",
+        "installChoices": "install:choices",
+        "installStore": "install:store",
+        "uninstallChoices": "uninstall:choices",
+        "uninstallGame": "uninstall:run",
+        "startInstallerDownload": "downloads:start",
+        "cancelInstallerDownload": "downloads:cancel",
+        "retryInstallerDownload": "downloads:retry",
+        "revealDownload": "downloads:reveal",
+        "downloadedInstaller": "downloads:installer",
+        "openInstallStore": "installer:store",
+        "friendActivity": "social:activity",
+        "friendImage": "social:image",
+        "getSocial": "social:get",
+        "refreshSocial": "social:refresh",
+        "connectSteamFriends": "social:connect-steam",
+        "connectDiscordFriends": "social:connect-discord",
+        "disconnectSocial": "social:disconnect",
+        "openSocialClient": "social:open-client",
+        "friendProfile": "social:profile",
+        "startupVideo": "intro:get",
+        "chooseStartupVideo": "intro:choose",
+        "saveStartupVideo": "intro:save",
+        "discardStartupVideo": "intro:discard",
+        "removeStartupVideo": "intro:remove",
+        "getFont": "font:get",
+        "chooseFont": "font:choose",
+        "saveFont": "font:save",
+        "chooseThemeImage": "theme:image",
+        "importTheme": "theme:import",
+        "exportTheme": "theme:export",
+        "getSettings": "settings:get",
+        "updateSettings": "settings:update",
+        "openData": "data:open",
+        "openDownloads": "downloads:open",
+        "openSteamSettings": "steam:settings",
+        "entryMenu": "menu:entry",
+        "backgroundMenu": "menu:background",
+        "contextMenuItems": "menu:items",
+        "openNewsLink": "news:link",
+        "createShortcut": "game:shortcut",
+        "copyText": "ui:copy-text",
+        "editText": "ui:edit",
+        "copyImage": "ui:copy-image",
+        "openWebLink": "ui:open-link",
+        "copyTitle": "game:copy-title",
+        "startTimer": "playtime:start",
+        "stopTimer": "playtime:stop",
+        "configureTimer": "playtime:configure",
+        "getLibrary": "library:get",
+        "preference": "game:preference",
+        "repairImages": "library:repair-images",
+        "play": "game:action",
+        "folder": "game:folder",
+        "locate": "game:locate",
+        "details": "game:details",
+        "hero": "game:hero",
+        "repairImage": "game:repair-image",
+        "achievementImage": "game:achievement-image",
+        "add": "game:add",
+        "importLibrary": "library:import",
+        "exportLibrary": "library:export",
+        "steamSync": "steam:sync",
+        "steamConnect": "steam:connect",
+        "epicSync": "epic:sync",
+        "help": "help:open",
+        "control": "window:control"
+      },
+      "events": {
+        "onDisplayChanged": "desktop:display",
+        "onClips": "clips:status",
+        "onDiscordPresence": "discord:update",
+        "onUpcoming": "calendar:update",
+        "onRecap": "recaps:ready",
+        "onBackupStatus": "saves:status",
+        "onSessions": "sessions:update",
+        "onDownloadComplete": "download:complete",
+        "onUpdateStatus": "updates:status",
+        "onDownloadsChanged": "downloads:changed",
+        "onInstallationUpdate": "installation:update",
+        "onPlaytimeUpdate": "playtime:update",
+        "onLibraryUpdate": "library:update"
+      },
+      "notifications": {},
+      "eventResponses": {},
+      "localHooks": [
+        "releaseImageCache"
+      ]
+    },
+    "orbitCouchNative": {
+      "methods": {
+        "fullscreen": "couch:fullscreen",
+        "watch": "couch:watch",
+        "cancelHandoff": "couch:handoff-cancel",
+        "switchHandoff": "couch:handoff-switch"
+      },
+      "events": {
+        "onHandoff": "couch:handoff",
+        "onReturn": "couch:return"
+      },
+      "notifications": {},
+      "eventResponses": {},
+      "localHooks": []
+    }
+  },
+  "synchronousChannels": [
+    "ui:bootstrap",
+    "clips:capability"
+  ],
+  "development": {
+    "namespaces": {
+      "orbitDebug": {
+        "methods": {
+          "snapshot": "debug:snapshot",
+          "action": "debug:action",
+          "copy": "debug:copy"
+        },
+        "events": {
+          "onPreview": "debug:preview"
+        },
+        "notifications": {},
+        "eventResponses": {},
+        "localHooks": []
+      }
+    },
+    "synchronousChannels": [
+      "debug:capability"
+    ]
+  },
+  "rendererBoundaries": [
+    "capture/preload.cjs",
+    "tray-popup-preload.cjs",
+    "vr-preload.cjs",
+    "vr-watch-preload.cjs",
+    "vr-capture-preload.cjs"
+  ],
+  "rendererEntries": [
+    {
+      "name": "desktop",
+      "source": "src/ui/index.html",
+      "file": "index.html",
+      "preload": "src/preload.cjs",
+      "bridge": "tauri",
+      "preloadSha256": "a653ee118ecc2ccc7c285cdf074cdb82174ab85699c0ab5fe58f6497d487a417",
+      "namespaces": {
+        "orbit": {
+          "methods": {
+            "saveUiPreference": "ui:save",
+            "clips": "clips:get",
+            "clipStorage": "clips:storage",
+            "configureClips": "clips:configure",
+            "armClips": "clips:arm",
+            "clipMedia": "clips:media",
+            "clipSources": "clips:sources",
+            "clipAudioSources": "clips:audio-sources",
+            "startClips": "clips:start",
+            "stopClips": "clips:stop",
+            "saveClip": "clips:save",
+            "chooseClipsFolder": "clips:folder",
+            "openClip": "clips:open",
+            "revealClip": "clips:reveal",
+            "inspectClipExport": "clips:inspect",
+            "closeClipInspection": "clips:inspect-close",
+            "beginClipExport": "clips:export-begin",
+            "readClipExport": "clips:export-read",
+            "writeClipExport": "clips:export-write",
+            "finishClipExport": "clips:export-finish",
+            "deleteClip": "clips:delete",
+            "readClipDraft": "clips:draft-read",
+            "writeClipDraft": "clips:draft-write",
+            "discordContext": "discord:context",
+            "discordPresence": "discord:get",
+            "saveDiscordPresence": "discord:save",
+            "openDiscordPortal": "discord:portal",
+            "chooseUpcomingImage": "calendar:choose-image",
+            "upcomingGames": "calendar:get",
+            "saveUpcoming": "calendar:save",
+            "removeUpcoming": "calendar:remove",
+            "upcomingImage": "calendar:image",
+            "openUpcoming": "calendar:open",
+            "diagnoseLaunch": "launch:diagnose",
+            "saveBackups": "saves:list",
+            "chooseSaveFolder": "saves:folder",
+            "backupSaves": "saves:backup",
+            "previewSaves": "saves:preview",
+            "restoreSaves": "saves:restore",
+            "accessibility": "accessibility:get",
+            "saveAccessibility": "accessibility:save",
+            "customArtwork": "artwork:get",
+            "setArtwork": "artwork:set",
+            "resetArtwork": "artwork:reset",
+            "recaps": "recaps:get",
+            "wishlist": "wishlist:get",
+            "saveWishlist": "wishlist:save",
+            "removeWishlist": "wishlist:remove",
+            "openWishlist": "wishlist:open",
+            "checkWishlist": "wishlist:check",
+            "previewReport": "report:preview",
+            "exportReport": "report:export",
+            "exportTable": "catalog:export",
+            "downloads": "downloads:list",
+            "clearDownloads": "downloads:clear",
+            "saveTags": "tags:save",
+            "loadMetadata": "metadata:load",
+            "saveBackupSchedule": "saves:schedule",
+            "smartCollections": "smart:get",
+            "saveSmartCollection": "smart:save",
+            "gameStorage": "storage:list",
+            "measureStorage": "storage:measure",
+            "cancelStorage": "storage:cancel",
+            "storageAction": "storage:action",
+            "newsShelf": "news:shelf",
+            "newsImage": "news:image",
+            "gameNews": "news:get",
+            "openNews": "news:open",
+            "openNewsExternal": "news:external",
+            "newsArticleImage": "news:article-image",
+            "storageUsage": "storage:usage",
+            "cleanImageCache": "storage:clean",
+            "openLicenses": "licenses:open",
+            "history": "history:get",
+            "reviewHistory": "history:review",
+            "applyHistory": "history:apply",
+            "undoHistory": "history:undo",
+            "personal": "personal:get",
+            "savePersonal": "personal:save",
+            "libraryHealth": "library:health",
+            "privacySummary": "privacy:summary",
+            "clearPrivateData": "privacy:clear",
+            "postponeUpdate": "updates:postpone",
+            "announcements": "announcements:get",
+            "readAnnouncement": "announcements:read",
+            "openAnnouncementRelease": "announcements:release",
+            "releaseNotes": "updates:notes",
+            "reportIssue": "support:issue",
+            "configureDetection": "sessions:configure",
+            "detectionReport": "sessions:diagnose",
+            "sessions": "sessions:get",
+            "focusGame": "sessions:focus",
+            "closeGame": "sessions:close",
+            "launchChoices": "launch:choices",
+            "removeLibraryEntry": "library:remove",
+            "bulkLibrary": "library:bulk",
+            "undoLibrary": "library:undo",
+            "collectionDetails": "collections:details",
+            "editCollection": "collections:edit",
+            "collections": "collections:get",
+            "saveCollection": "collections:save",
+            "assignCollections": "collections:assign",
+            "gpuSettingsCancel": "gpu-settings:cancel",
+            "gpuSettingsInstalled": "gpu-settings:installed",
+            "gpuSettingsGame": "gpu-settings:game",
+            "gpuSettingsPreview": "gpu-settings:preview",
+            "gpuSettingsApply": "gpu-settings:apply",
+            "gpuSettingsOpen": "gpu-settings:open",
+            "optimizationSearch": "optimization:search",
+            "optimizationCancel": "optimization:cancel",
+            "optimizationGame": "optimization:game",
+            "optimizationFolder": "optimization:folder",
+            "optimizationChoose": "optimization:choose",
+            "optimizationPreview": "optimization:preview",
+            "optimizationApply": "optimization:apply",
+            "optimizationRestore": "optimization:restore",
+            "optimizationName": "optimization:name",
+            "launchProfile": "profile:get",
+            "saveLaunchProfile": "profile:save",
+            "chooseLaunchExecutable": "profile:choose",
+            "vrDashboardStatus": "vr-dashboard:status",
+            "openVrDashboard": "vr-dashboard:open",
+            "stopVrDashboard": "vr-dashboard:stop",
+            "vrDashboardMode": "vr-dashboard:mode",
+            "openGameLauncher": "launch:client",
+            "launchOptions": "launch-options:get",
+            "editLaunchOption": "launch-options:edit",
+            "selectLaunchOption": "launch-options:select",
+            "removeLaunchOption": "launch-options:remove",
+            "chooseLaunchFolder": "profile:folder",
+            "steamVrStatus": "vr:status",
+            "openSteamVr": "vr:open",
+            "currentDisplay": "display:current",
+            "backup": "backup:export",
+            "previewRestore": "backup:preview",
+            "restore": "backup:restore",
+            "cleanup": "cleanup:preview",
+            "applyCleanup": "cleanup:apply",
+            "updateStatus": "updates:status",
+            "checkUpdates": "updates:check",
+            "installUpdate": "updates:install",
+            "getUpdateInstaller": "updates:installer",
+            "robloxLibrary": "roblox:get",
+            "saveRoblox": "roblox:save",
+            "removeRoblox": "roblox:remove",
+            "robloxMode": "roblox:mode",
+            "launchRoblox": "roblox:launch",
+            "robloxIcon": "roblox:icon",
+            "getSetup": "setup:get",
+            "saveSetup": "setup:save",
+            "gameIcon": "game:icon",
+            "storeIcon": "store:icon",
+            "openFpsSource": "fps:source",
+            "runFpsEstimate": "fps:hardware",
+            "deals": "store:deals",
+            "openStore": "store:open",
+            "systemInfo": "system:info",
+            "checkSystem": "system:check",
+            "addSteamFolder": "steam:folder-add",
+            "steamFolderSpace": "steam:folder-space",
+            "steamQueue": "steam:queue",
+            "steamBridge": "steam:bridge",
+            "startSteamBridge": "steam:bridge-start",
+            "steamControl": "steam:control",
+            "runInstaller": "installer:open",
+            "confirmInstaller": "installer:run",
+            "installChoices": "install:choices",
+            "installStore": "install:store",
+            "uninstallChoices": "uninstall:choices",
+            "uninstallGame": "uninstall:run",
+            "startInstallerDownload": "downloads:start",
+            "cancelInstallerDownload": "downloads:cancel",
+            "retryInstallerDownload": "downloads:retry",
+            "revealDownload": "downloads:reveal",
+            "downloadedInstaller": "downloads:installer",
+            "openInstallStore": "installer:store",
+            "friendActivity": "social:activity",
+            "friendImage": "social:image",
+            "getSocial": "social:get",
+            "refreshSocial": "social:refresh",
+            "connectSteamFriends": "social:connect-steam",
+            "connectDiscordFriends": "social:connect-discord",
+            "disconnectSocial": "social:disconnect",
+            "openSocialClient": "social:open-client",
+            "friendProfile": "social:profile",
+            "startupVideo": "intro:get",
+            "chooseStartupVideo": "intro:choose",
+            "saveStartupVideo": "intro:save",
+            "discardStartupVideo": "intro:discard",
+            "removeStartupVideo": "intro:remove",
+            "getFont": "font:get",
+            "chooseFont": "font:choose",
+            "saveFont": "font:save",
+            "chooseThemeImage": "theme:image",
+            "importTheme": "theme:import",
+            "exportTheme": "theme:export",
+            "getSettings": "settings:get",
+            "updateSettings": "settings:update",
+            "openData": "data:open",
+            "openDownloads": "downloads:open",
+            "openSteamSettings": "steam:settings",
+            "entryMenu": "menu:entry",
+            "backgroundMenu": "menu:background",
+            "contextMenuItems": "menu:items",
+            "openNewsLink": "news:link",
+            "createShortcut": "game:shortcut",
+            "copyText": "ui:copy-text",
+            "editText": "ui:edit",
+            "copyImage": "ui:copy-image",
+            "openWebLink": "ui:open-link",
+            "copyTitle": "game:copy-title",
+            "startTimer": "playtime:start",
+            "stopTimer": "playtime:stop",
+            "configureTimer": "playtime:configure",
+            "getLibrary": "library:get",
+            "preference": "game:preference",
+            "repairImages": "library:repair-images",
+            "play": "game:action",
+            "folder": "game:folder",
+            "locate": "game:locate",
+            "details": "game:details",
+            "hero": "game:hero",
+            "repairImage": "game:repair-image",
+            "achievementImage": "game:achievement-image",
+            "add": "game:add",
+            "importLibrary": "library:import",
+            "exportLibrary": "library:export",
+            "steamSync": "steam:sync",
+            "steamConnect": "steam:connect",
+            "epicSync": "epic:sync",
+            "help": "help:open",
+            "control": "window:control"
+          },
+          "events": {
+            "onDisplayChanged": "desktop:display",
+            "onClips": "clips:status",
+            "onDiscordPresence": "discord:update",
+            "onUpcoming": "calendar:update",
+            "onRecap": "recaps:ready",
+            "onBackupStatus": "saves:status",
+            "onSessions": "sessions:update",
+            "onDownloadComplete": "download:complete",
+            "onUpdateStatus": "updates:status",
+            "onDownloadsChanged": "downloads:changed",
+            "onInstallationUpdate": "installation:update",
+            "onPlaytimeUpdate": "playtime:update",
+            "onLibraryUpdate": "library:update"
+          },
+          "notifications": {},
+          "eventResponses": {},
+          "localHooks": [
+            "releaseImageCache"
+          ]
+        },
+        "orbitCouchNative": {
+          "methods": {
+            "fullscreen": "couch:fullscreen",
+            "watch": "couch:watch",
+            "cancelHandoff": "couch:handoff-cancel",
+            "switchHandoff": "couch:handoff-switch"
+          },
+          "events": {
+            "onHandoff": "couch:handoff",
+            "onReturn": "couch:return"
+          },
+          "notifications": {},
+          "eventResponses": {},
+          "localHooks": []
+        }
+      },
+      "synchronousChannels": [
+        "ui:bootstrap",
+        "clips:capability"
+      ]
+    },
+    {
+      "name": "capture",
+      "source": "src/capture/index.html",
+      "file": "capture/index.html",
+      "preload": "src/capture/preload.cjs",
+      "bridge": "pending",
+      "preloadSha256": "de220cfb838e75ecb208c92f98e22a4a3b288ab4a938cbf413bee4c3d4ab1cf4",
+      "namespaces": {
+        "captureIO": {
+          "methods": {
+            "config": "capture:config",
+            "sessionBegin": "capture:session-begin",
+            "sessionWrite": "capture:session-write",
+            "sessionFinish": "capture:session-finish",
+            "startAudio": "capture:audio-start",
+            "append": "capture:append",
+            "begin": "capture:begin",
+            "read": "capture:read",
+            "write": "capture:write",
+            "finish": "capture:finish"
+          },
+          "events": {
+            "onPCM": "capture:pcm"
+          },
+          "notifications": {
+            "sessionProgress": "capture:session-progress",
+            "status": "capture:status"
+          },
+          "eventResponses": {
+            "onPCM": [
+              "capture:audio-ack"
+            ]
+          },
+          "localHooks": []
+        }
+      },
+      "synchronousChannels": []
+    },
+    {
+      "name": "tray",
+      "source": "src/ui/tray-menu.html",
+      "file": "tray-menu.html",
+      "preload": "src/tray-popup-preload.cjs",
+      "bridge": "pending",
+      "preloadSha256": "31536b485044c7fa79fc45fb4aa127c6f016cc2a920f995d39b98bd48d7ec160",
+      "namespaces": {
+        "orbitTray": {
+          "methods": {
+            "state": "orbit-tray:state",
+            "choose": "orbit-tray:action"
+          },
+          "events": {
+            "onUpdate": "orbit-tray:update"
+          },
+          "notifications": {},
+          "eventResponses": {},
+          "localHooks": []
+        }
+      },
+      "synchronousChannels": []
+    },
+    {
+      "name": "vr-dashboard",
+      "source": "src/ui/vr-panel.html",
+      "file": "vr-panel.html",
+      "preload": "src/vr-preload.cjs",
+      "bridge": "pending",
+      "preloadSha256": "7833f40d23d3c2dd17516869c3354f8e6850d8a037e6db32a6a11c341914113c",
+      "namespaces": {
+        "orbitVR": {
+          "methods": {
+            "data": "vr-panel:data",
+            "workspace": "vr-panel:workspace",
+            "stop": "vr-panel:stop",
+            "action": "vr-panel:action",
+            "keyboard": "vr-panel:keyboard",
+            "mode": "vr-panel:mode"
+          },
+          "events": {
+            "onOpenTools": "vr-panel:open-tools",
+            "onToolKeyboard": "vr-panel:tool-keyboard",
+            "onTelemetry": "vr-panel:telemetry",
+            "onUpdate": "vr-panel:update",
+            "onPointer": "vr-panel:pointer",
+            "onKeyboard": "vr-panel:keyboard",
+            "onError": "vr-panel:error",
+            "onMode": "vr-panel:mode",
+            "onVisible": "vr-panel:visible"
+          },
+          "notifications": {},
+          "eventResponses": {},
+          "localHooks": []
+        }
+      },
+      "synchronousChannels": []
+    },
+    {
+      "name": "vr-watch",
+      "source": "src/ui/vr-watch.html",
+      "file": "vr-watch.html",
+      "preload": "src/vr-watch-preload.cjs",
+      "bridge": "pending",
+      "preloadSha256": "f6110882849269870bfcbbfa02016bc8c7b03c820bf3a8ff9d97b0688c59ee0c",
+      "namespaces": {
+        "orbitWatch": {
+          "methods": {
+            "data": "vr-watch:data",
+            "tool": "vr-watch:tool"
+          },
+          "events": {
+            "onError": "vr-watch:error",
+            "onUpdate": "vr-watch:update",
+            "onPointer": "vr-watch:pointer"
+          },
+          "notifications": {},
+          "eventResponses": {},
+          "localHooks": []
+        }
+      },
+      "synchronousChannels": []
+    },
+    {
+      "name": "vr-capture",
+      "source": "src/ui/vr-capture.html",
+      "file": "vr-capture.html",
+      "preload": "src/vr-capture-preload.cjs",
+      "bridge": "pending",
+      "preloadSha256": "6a21442047d1338ff35091279379c453e566b8de342d7d025fc6b1ab2a7208c5",
+      "namespaces": {
+        "vrCapture": {
+          "methods": {},
+          "events": {},
+          "notifications": {
+            "status": "vr-capture:status"
+          },
+          "eventResponses": {},
+          "localHooks": []
+        }
+      },
+      "synchronousChannels": []
+    }
+  ],
+  "generatedRenderers": [
+    {
+      "name": "licenses",
+      "source": "src/license-notices.cjs",
+      "host": "src/main.cjs",
+      "kind": "generated-document",
+      "bridge": "pending"
+    },
+    {
+      "name": "steam-sign-in",
+      "host": "src/accounts.cjs",
+      "kind": "external-page",
+      "bridge": "pending"
+    }
+  ],
+  "electronCoupledModules": [
+    "accounts.cjs",
+    "clips-worker.cjs",
+    "desktop-finish-validation.cjs",
+    "desktop-review-validation.cjs",
+    "main.cjs",
+    "preload.cjs",
+    "tray-popup-preload.cjs",
+    "tray-popup.cjs",
+    "tray.cjs",
+    "vr-capture-preload.cjs",
+    "vr-capture.cjs",
+    "vr-dashboard.cjs",
+    "vr-preload.cjs",
+    "vr-watch-preload.cjs"
+  ],
+  "uiScriptCount": 129,
+  "uiFileHashes": [
+    {
+      "file": "action-density.css",
+      "sha256": "3e4bf8d8c36747eb7cd334c2b40a4befa3ea9052e5a3c75db15d02a89a8987d0"
+    },
+    {
+      "file": "action-density.js",
+      "sha256": "37ca32e3ac72def3255428041b4797e6769865b46793cd2e2573f63b1b6e5be1"
+    },
+    {
+      "file": "activity-corrections-ui.js",
+      "sha256": "56cc0dd41275be88b2180162b9163025878b71d0b1700d3633e64aee9ddc302c"
+    },
+    {
+      "file": "activity-corrections.css",
+      "sha256": "d5bf865c5bed909c9b3f4dddcdc1a831ef487e84dae8086df51fab3ebd9d2de4"
+    },
+    {
+      "file": "alignment-smoke.js",
+      "sha256": "b7e6effd70a14898524293fd057a3ec05b439876801957028c2d1a2b185488f1"
+    },
+    {
+      "file": "announcements.css",
+      "sha256": "006e07f2e85e3f0a04f7fef283c2ebd7d6637bfac246612b9c9dd3b0ad1b41e7"
+    },
+    {
+      "file": "announcements.js",
+      "sha256": "ef01529a8288b5508c34901a839e3b63a15985491d195d6181f62247f31fbb2d"
+    },
+    {
+      "file": "app-context.js",
+      "sha256": "8af96202873d73a9e8768f4e769fceebbfbbebee763e742a518da6838a690780"
+    },
+    {
+      "file": "app-icon-preferences.js",
+      "sha256": "7fea09beec6c4ef4539bfe28ffe04fe5d1ad4df01e2e652ab44e44012dbf3553"
+    },
+    {
+      "file": "app-icon-settings.css",
+      "sha256": "668d1ac8b1662c95e79a14fc458406423257385efd1e02ea2a95a86084ec33b4"
+    },
+    {
+      "file": "app-icon-settings.js",
+      "sha256": "aff0cc48d2a0c49090ac3527126b4d278979371ea2324bfd2821ac01d1dd26d3"
+    },
+    {
+      "file": "app.js",
+      "sha256": "362053c2d324eae9339605e78fae643976c8a61cea4941655aec27199aa26c6a"
+    },
+    {
+      "file": "artwork-layout.css",
+      "sha256": "23835d62a0fab4904113f889f6eb6c8fe95ffd5067e85d9f7babfa7949fd3e32"
+    },
+    {
+      "file": "assets/discord.svg",
+      "sha256": "365f9889cbf534606ba14bee39b86eaebd5c5ce5d38568365eaab6cbad81b82a"
+    },
+    {
+      "file": "assets/epicgames.svg",
+      "sha256": "a19b1eb5a46edc11a7dc7f1ce6fa1701ea4e4cf451feec88441c523f4b50cde3"
+    },
+    {
+      "file": "assets/roblox.svg",
+      "sha256": "ea38a3b950dd40c00bec417fd60ac38339f7b5303d9f5dadeccdc1f9926971dd"
+    },
+    {
+      "file": "assets/steam.svg",
+      "sha256": "5eef8f31106b81956ed908490bcf8c73abe476aa58bb9041acdf70b0d42ebcae"
+    },
+    {
+      "file": "boot.js",
+      "sha256": "406bf2fbd91c757e089203222381a745208b1558e923c94c7c016056db51b9f6"
+    },
+    {
+      "file": "brands.js",
+      "sha256": "93761c38c7fd0ccf25836b6870d4bfde292e6611a075677281431e358112348d"
+    },
+    {
+      "file": "clip-actions.js",
+      "sha256": "c299a482c62d59660c820a3b8177cf7687fbc9c367cb2e9f6bfd2279c7adb89a"
+    },
+    {
+      "file": "clip-audio-presets.js",
+      "sha256": "1084e2937ae8406617f33dcf74a9a803632dacfe92cd036530f05a03bccf483a"
+    },
+    {
+      "file": "clip-cut-model.js",
+      "sha256": "5ed6ee0d3c7738c7798a917f4e9781a85611684a7df988f56284e508f2c23380"
+    },
+    {
+      "file": "clip-editor.css",
+      "sha256": "9ac2b5aa31e8f6cb37120f9094960923e409e77f279c4f1fa6b66dc4544545a6"
+    },
+    {
+      "file": "clip-editor.js",
+      "sha256": "7f981758d5782f850f4a097199e9a77cc4f3a5e0c0f13d60db62bcf18d4687bd"
+    },
+    {
+      "file": "clip-export-render.mjs",
+      "sha256": "1388603dc4e40bc26eadd7671403b18cf78bbd96d7a8a4a35e2a0590bb2aacd7"
+    },
+    {
+      "file": "clips.css",
+      "sha256": "6b409635d79f6ab52d4d3f719cd34df1fa8377bf7082ff9335121b2a68eb45b1"
+    },
+    {
+      "file": "clips.js",
+      "sha256": "7b5f6749014280326aa8788baec8d8f3687dc0af402b00c089bc75441ad56b7b"
+    },
+    {
+      "file": "collection-design.js",
+      "sha256": "fce79403d53241f358d73e8f06bb53bf1c4a3440eaeb284eee29c8619272a721"
+    },
+    {
+      "file": "companion.js",
+      "sha256": "189c8bc97737ee7a6d35314c08ae878d3fc1de5a2cebfdc7813a40741fb60b54"
+    },
+    {
+      "file": "context-menu.js",
+      "sha256": "3c40c0d2413c497df59922f805b8d123f4f99819b642f0e7be6fa96a8fcf09e1"
+    },
+    {
+      "file": "controller-art.js",
+      "sha256": "4bbd612b90f0c28ffa24d7e04da194403b8a3e4c483f3e477359f14bc6660780"
+    },
+    {
+      "file": "controller-bindings.js",
+      "sha256": "fa5c73165d46588ba7a39afe106b39e83110bc2ff02eac2feebb45af1b6d8260"
+    },
+    {
+      "file": "controller-console.css",
+      "sha256": "ad2eb05b05e0f3a61cf31ae9d8f3b4dcff58e8f6ca365cb7d880befb57151dc5"
+    },
+    {
+      "file": "controller-core.js",
+      "sha256": "909bce058842c2d2b40d33df490644b621cbe228939fbb64f22a9a0de2f06989"
+    },
+    {
+      "file": "controller-entry-model.js",
+      "sha256": "943d628f7c586e59430dfe5581b5adfc9a942e4e0aa0b7d813a014f60065e224"
+    },
+    {
+      "file": "controller-entry.js",
+      "sha256": "d39b57ab1c6ee2ec8ed6d41d91df45013d63d6ba7b7e3ecac191997e8fa57336"
+    },
+    {
+      "file": "controller-focus.js",
+      "sha256": "2419d3c7ec088ff1ea7aed3f33df253d787edb3c7322f29c66e8321a4e205bfe"
+    },
+    {
+      "file": "controller-interaction.css",
+      "sha256": "4b8b6f51ce9048846d8cbf8a997f7236c77bb4accfd29adf516b31242b160d1a"
+    },
+    {
+      "file": "controller-manager.js",
+      "sha256": "fde5887f4b1757378210a86e1e96ccfa1eca9198d4172fd40536419491f9049c"
+    },
+    {
+      "file": "controller-pages.js",
+      "sha256": "17d14184163511acfa66f69e641778d8fbceefd41f7d1a5bc15a6b9d50b9bdd6"
+    },
+    {
+      "file": "controller-smoke.js",
+      "sha256": "b9e5653d43202fa59bbe406eec036f07dbccf43684599d6f5016021e46426646"
+    },
+    {
+      "file": "controller-sound-core.js",
+      "sha256": "332d75c4905b8c99dc6be03c24558114c31f794d75231c72813f97948872e444"
+    },
+    {
+      "file": "controller-sounds.js",
+      "sha256": "cb6df313dc496ab55074d2b25170f93c480e6bd28ec979b43bd7bba7cde4c6bc"
+    },
+    {
+      "file": "controller-visuals.js",
+      "sha256": "5bd0252672151818b87bd060269aa2ee191f3a9c406ef1d93a119de1fea18662"
+    },
+    {
+      "file": "controller.css",
+      "sha256": "e786449acfff1d9a062fa236035bdfd9fe7bb9a490b4edb2e43a7c0ddd8fbef8"
+    },
+    {
+      "file": "couch-game-view.js",
+      "sha256": "3ea4c911b7cc18c95023b9eb38cdac5b2eebd1b91e7a7af2d9262acaa961df0a"
+    },
+    {
+      "file": "couch-home.js",
+      "sha256": "2d24445d57ec3eddbaf9f6767bb4755ce1f3b9624ff110d65dd43cbf2989aaa1"
+    },
+    {
+      "file": "couch-policy.js",
+      "sha256": "327b7ce7696051f72de02456c116b34adf5e6dbb3d5073071ee85c770b25e040"
+    },
+    {
+      "file": "design-tokens.css",
+      "sha256": "5a294572182ce98d61d364381c415fd94738e06732008563423b893bd4f4ca33"
+    },
+    {
+      "file": "desktop-banner.js",
+      "sha256": "b522d97cf632cc43dff14e5032f278814b4c114b5d6e1228dcf72987f88f3d7c"
+    },
+    {
+      "file": "desktop-customization-model.js",
+      "sha256": "57ff6eea98b4d0c28428b375cabd3b1537202a0c80d761783983897c056d0c75"
+    },
+    {
+      "file": "desktop-customization.css",
+      "sha256": "ffd0acfff9588d2b582841100290238a8f436a5d4b00d9c537b1ccbb0ba93848"
+    },
+    {
+      "file": "desktop-customization.js",
+      "sha256": "7d4c8f737fa6655f4b297bae37559cebbaee0483b49a921de21c90e11b24d3f3"
+    },
+    {
+      "file": "desktop-layouts.css",
+      "sha256": "cf40b518c75289e1bab5d923c87c311b9210f641a8beb741522dd8972773da8d"
+    },
+    {
+      "file": "desktop-library-model.js",
+      "sha256": "32da564276542fcbf5abb6600d65d0a83aeec233879510503c9751071aaecd06"
+    },
+    {
+      "file": "desktop-library.css",
+      "sha256": "6bbc3ff03e91289d3fe6e5f7a6567f4f8a1cf42ed4f6a27242a51733f924c22d"
+    },
+    {
+      "file": "desktop-library.js",
+      "sha256": "039db669dfdd0d94dd0d01bea3c679620a7ea9252a4e05a9531893df6c0a7960"
+    },
+    {
+      "file": "desktop-menu-model.js",
+      "sha256": "21e67a1e2f49e285ae14261936dc0797cab325758174724e51b35c6f7d240c16"
+    },
+    {
+      "file": "desktop-menus.css",
+      "sha256": "cc7cf9d1dc90de5b6b0e43f45b5c8a6ba1cffb6a01390cb1bd1a450b31e961fb"
+    },
+    {
+      "file": "desktop-menus.js",
+      "sha256": "b7e92fe22928d4ccd9a1f483a1199fa4c34c348a3b2acc2c7cb614bb86e39a09"
+    },
+    {
+      "file": "desktop-polish.css",
+      "sha256": "61e8afaec83e1606f73c5098e94faeefef34901742fd3071d58a68c657c7854c"
+    },
+    {
+      "file": "desktop-polish.js",
+      "sha256": "e3745878ab5c28fc88badbdfeaeab0d8207eda749b5b2e64a3d3583b824cbabd"
+    },
+    {
+      "file": "desktop-qol.css",
+      "sha256": "896d8e8677727a0451771dbffb62e6fe96615f7bb37ddf335f02465b46a581fd"
+    },
+    {
+      "file": "desktop-smoke.js",
+      "sha256": "e8455761e7b959f3174513c5a2d93455a942a8dcf643c56b68697cb370c96afd"
+    },
+    {
+      "file": "desktop-tools-model.js",
+      "sha256": "c81c7316f6f5a7620eb5418ebcff04f44cd10cb0f342c14c9b29db8cfe44046e"
+    },
+    {
+      "file": "desktop-tools.css",
+      "sha256": "d8c6b7c5a2a32917e2f99450ee40a004142a8a192e6f943dd5a32b69c0b3d35d"
+    },
+    {
+      "file": "desktop-tools.js",
+      "sha256": "f56f94047eae24138486c2bab6f4e7633c6f03d91a13de77ebfc8dbcfe2503fe"
+    },
+    {
+      "file": "desktop-ui.js",
+      "sha256": "432643e7893c0d17e512d614091461e3c6046dd1455e0fe0db194153b0c61287"
+    },
+    {
+      "file": "desktop.css",
+      "sha256": "302b5a1dd988fa7bb4745c4882e489a64d0cda32e0a39d1c504dad06bdd24665"
+    },
+    {
+      "file": "dev-debug.js",
+      "sha256": "6e05750a91d39fb55dd3ce20acee7bd48f74e9d0aeccfcd0eb03d3c4ccf6ee5d"
+    },
+    {
+      "file": "discord.js",
+      "sha256": "5ec5f1d5aec8126a8c0414c6d29229aefdf48a64e51620c8edf05238c345f714"
+    },
+    {
+      "file": "download-hero.js",
+      "sha256": "4630b8af0dec2d10f197315d82c26eba53307ae6d2fcd49e4e96bf8664be3cba"
+    },
+    {
+      "file": "experiments.css",
+      "sha256": "680e554728489131a96ce1776dc726e62ece10d13c33d534fcd434068fb19469"
+    },
+    {
+      "file": "experiments.js",
+      "sha256": "fa545bb3826c2d608e8604eac19497216921c8016bab70e72426f5a5eb2b9884"
+    },
+    {
+      "file": "features.js",
+      "sha256": "f7e84afbb52c69b949687d9fd23ebe47a826fb71e476ea34f95fefb5473af62d"
+    },
+    {
+      "file": "flow-smoke.js",
+      "sha256": "2f3f2ff633737c8fee36cb734fb578edaca1938d2297f30749e293b87407d804"
+    },
+    {
+      "file": "fonts.js",
+      "sha256": "b17b63b145ea83157d8989d9b6918bf61442c678b471d8bd53d6398ac6e059d1"
+    },
+    {
+      "file": "fps.js",
+      "sha256": "553914354110ad36d18e624dd6f7c4f8634852cb132bf7b30926bf0a6294015e"
+    },
+    {
+      "file": "friend-links-ui.js",
+      "sha256": "ef0bdad100e99533f15f31950679c2d96909df5b598b48d24ee1ebca0a288700"
+    },
+    {
+      "file": "friend-links.js",
+      "sha256": "c3227fc940a429161ec42d9d2a85a8af618f2951c6f4cea8f793c04259c50fc5"
+    },
+    {
+      "file": "friend-presence.js",
+      "sha256": "4391d54bac188fb201a2f07a66e736851ea2066c7ad1a704bcada3d44fdfa40e"
+    },
+    {
+      "file": "friends-page.css",
+      "sha256": "e1a39bed35d139118ac52a58f7d734af7c610cd7a04840a7b5a76ef1a605d7e3"
+    },
+    {
+      "file": "friends.js",
+      "sha256": "243ddc0a3b624687fe867dfde72a6bf5291a0e4c28adb7523c799a22edddf5e9"
+    },
+    {
+      "file": "game-artwork.js",
+      "sha256": "82be7c493cbcb92d6631926dfc6a07bb498722a14ebff4e23eb6f05598d64241"
+    },
+    {
+      "file": "game-graphics.js",
+      "sha256": "9551b796ef18eb549a5038bacf474c0e74160602d4a2e97af4f78a9f6e07efcb"
+    },
+    {
+      "file": "game-handoff.js",
+      "sha256": "05b2d35d1053075223d358932e0654aa2b37833f5caeeab00e695986ed904510"
+    },
+    {
+      "file": "game-optimization-picker.js",
+      "sha256": "387e0e449e1c4ef6eb40e453dd347982ce6cdfcd787ca65912e763f17d7edbdb"
+    },
+    {
+      "file": "game-optimization.css",
+      "sha256": "524c1cda199f106f57897672c32f97454f936998f803fa804956b6f278380d61"
+    },
+    {
+      "file": "game-optimization.js",
+      "sha256": "0f2d1af39f6c7fb4e3a2984230f1f9dddfdc7715a6cdf0738e97bc728ac684c3"
+    },
+    {
+      "file": "gpu-game-settings.js",
+      "sha256": "9e03721049dce7aa900343ef76b98a397cd4aaf928da4792d178ec7db48a519d"
+    },
+    {
+      "file": "icons.js",
+      "sha256": "5b87a24037f5c0966d73103f64ea7fe1dc29b12cc6beb1262c7b3d8239e79a0f"
+    },
+    {
+      "file": "index.html",
+      "sha256": "05001021506e88323422bfc16f2ffef82febcd3123687f85c2217a5b2ff863bb"
+    },
+    {
+      "file": "install-menus.js",
+      "sha256": "fccc77bacf9c9baf4c3f4b96e879e1f1c4cdafbbd330c390c08545512c805429"
+    },
+    {
+      "file": "interaction-smoke.js",
+      "sha256": "2992f8fe9256cd6641cef8570caf4366d7cab7d28ee5f6e97fe3ec6fa23cf4c1"
+    },
+    {
+      "file": "interface-fx.js",
+      "sha256": "cbd4a80eff6f96c4e19229a00bf706503c2f4ba96bb2f4ba40a94ee380011386"
+    },
+    {
+      "file": "interface-help.js",
+      "sha256": "ad0f4423f4cef3e6d6cea2f8b4c1edec652982099331f7524f5c72de3503b71c"
+    },
+    {
+      "file": "interface-refinements.css",
+      "sha256": "192b8632279478adff86369e74732c82f35e7b3db536b3b14989270149b7205a"
+    },
+    {
+      "file": "launch-args.js",
+      "sha256": "7b5878295b565ca1972c6fdb97b8b76f698265727e072e0f5f2bc45076b6ae6f"
+    },
+    {
+      "file": "launch-feedback.js",
+      "sha256": "21a18ec46bc86d4af116d00fcc982d1b70e4556ca3c4b13e739a454fdb7f6356"
+    },
+    {
+      "file": "launch-options-ui.js",
+      "sha256": "d6ece2407b301af567b2ee306fcf1b79f593e4fe9b2eb8078df8887200109cad"
+    },
+    {
+      "file": "launch-recovery-model.js",
+      "sha256": "469c6be8e4d1649f994b20a933cec1c29ebae57579c75f339b8a9a191958fa0a"
+    },
+    {
+      "file": "library-care.js",
+      "sha256": "89ef1feebebaeccacedf59c265184050ed486602573d9fdf494a15f9bfc1b197"
+    },
+    {
+      "file": "library-extras.js",
+      "sha256": "863bb82252686ef60645c532cbc5e42ee1aefc89e791c6fd88002bc9bb42605b"
+    },
+    {
+      "file": "library-filters.js",
+      "sha256": "c4109047a0ddf59bb173745fedcd86cd3835f3464fa51581230b02b8b1f47f23"
+    },
+    {
+      "file": "library-plus.js",
+      "sha256": "cfcd29201503d1f90861b36d57e60e2b57ef1b8dba9c9b20c4a3e74aa13dc19a"
+    },
+    {
+      "file": "library-polish.css",
+      "sha256": "934f4c4afff66d8375f79ee6b732412c0c693532bdd7ababbb433562d10e5e0c"
+    },
+    {
+      "file": "library-polish.js",
+      "sha256": "7640a14d2770eaeca31060c6badea3ffe3b71c181fb4551c004cf1f8d671e704"
+    },
+    {
+      "file": "management.css",
+      "sha256": "f15f6e74260f17510790de3fc12602453df175dc760bc62925f987a33b781ecd"
+    },
+    {
+      "file": "memory.js",
+      "sha256": "dbea976fc85bb54bf46e03edd6d5545e1ef91234e869d8c0415649145e3d8cd6"
+    },
+    {
+      "file": "menu-navigation.js",
+      "sha256": "b311274ad38aca8380b2703b3ae3130ee17e78bfc1d5d4e24e2c34105dea9e3a"
+    },
+    {
+      "file": "mixed-sidebar.js",
+      "sha256": "fd01edbc338258d313a4fa11466576709d492c242d39707285aeea54703bf482"
+    },
+    {
+      "file": "mod-support.js",
+      "sha256": "121efbdafdca7cfa711005eb51758fbb0901bae415c843b6e6a4c752d25704c0"
+    },
+    {
+      "file": "news-reader.js",
+      "sha256": "590b87cd31dc784db554b6902636a6fa7c50c5d110e50cdae16070501f4c5f4f"
+    },
+    {
+      "file": "news-shelf.js",
+      "sha256": "9bd2b33dcacb9b32e65208cf9f5ceff25d213ad35977abc1c32a826e116dbefe"
+    },
+    {
+      "file": "overlay-geometry.js",
+      "sha256": "8e76de84cb5bc91c5cc1374afb130865919a68fe83b4ee363d50d8aea96903bf"
+    },
+    {
+      "file": "pad-navigation.js",
+      "sha256": "b27cdc7cbb312daf0f0bff7688fcc5c0f190d8dc8c75b0c12b474a76ba1d1f0b"
+    },
+    {
+      "file": "polish.js",
+      "sha256": "dd71e49dec7e26fbb946978bb9d421d0414546be563a3778251bce10085bf7a3"
+    },
+    {
+      "file": "popup-auto.css",
+      "sha256": "841dbf288fe3c35961a526ea2000e3786fa4b4db610363c0bb43ac11c4ace0ad"
+    },
+    {
+      "file": "popup-positions.js",
+      "sha256": "2cddf19e1b239f630d2920451c48828395235e52546b6902ec625502c539fc01"
+    },
+    {
+      "file": "popup-size.js",
+      "sha256": "b1ed514aef0702cbaaa681905a1e6d7c95c0b929d758695727c7c2b2fa98da7b"
+    },
+    {
+      "file": "popup-sizing.js",
+      "sha256": "e5c1c9cb573c04ebb3dc6159947c7e83bcb0fc285f97f475f415af6a6e762ee1"
+    },
+    {
+      "file": "popup-state.js",
+      "sha256": "35f51090c9d5870cbd950f17741e90d821ccd1d096c9ca0c781a7b2fca98f159"
+    },
+    {
+      "file": "popups.css",
+      "sha256": "c3c46e78e4d9def23114796a085f06e8c57637bb0e9069e89754c4ddc015c772"
+    },
+    {
+      "file": "preferences.js",
+      "sha256": "dad47e4914d889e4f28be8d06003b2ef6e59d6ed3df77a32e6d7de7995e06983"
+    },
+    {
+      "file": "range-controls.css",
+      "sha256": "07419e0ebe762f70d72146bff18c5db42d4d8ae22416983d509c93361436a246"
+    },
+    {
+      "file": "readability.css",
+      "sha256": "80a798c1cd1ced24e6e964f0843316f26826cc26e18c10e61db4d701f4cbf43f"
+    },
+    {
+      "file": "recovery.js",
+      "sha256": "b3dc29103866cbdcbd7fe50a2a212c15fc0e113974f90c431e58d08b46dd052b"
+    },
+    {
+      "file": "release-calendar.js",
+      "sha256": "746cd5a2b1c9af511163b7d1123d1bb0b6f191da4b7ab4c0d26439bf7a333e84"
+    },
+    {
+      "file": "roblox.js",
+      "sha256": "943e96f648e29e71df17c8f3a3d5175c123973a79d51cd91a4e78cf210b29dff"
+    },
+    {
+      "file": "search.js",
+      "sha256": "0878b07b31227308cfb107987920fdf63f84835765aa22ee13547d429c60c791"
+    },
+    {
+      "file": "settings-layout.css",
+      "sha256": "25e6984bc316ad6913f1cf0a27c9a690a4790c7d016d4dd44a3022b31aa33b1b"
+    },
+    {
+      "file": "settings-layout.js",
+      "sha256": "b808cc32e41981cd24041b9074de1d14725e399d9ffcba71907e18fd315f74ff"
+    },
+    {
+      "file": "settings-navigation.js",
+      "sha256": "a8c73f61e95128e2af2b97552b6fc232f17d791cb651c9b40b6528f9f18a878b"
+    },
+    {
+      "file": "settings-polish.css",
+      "sha256": "66a7eedacb05f8fcd37844d842a4b4567b10916391dd8e806f491f6cb8faaacb"
+    },
+    {
+      "file": "setup.css",
+      "sha256": "44e07ad02a5f6c8813c43972277450c0189640336ec0d30f807b6a9abe8b1ed3"
+    },
+    {
+      "file": "setup.js",
+      "sha256": "b6c991fe6f0da9bdef476bfa94535008c9b7b64790fd470de1d5584a9fba142d"
+    },
+    {
+      "file": "sidebar.js",
+      "sha256": "d88551f929d814c07ee6d706373d50e81198992a9d437d5b3827c35e49072a93"
+    },
+    {
+      "file": "simple-controls.js",
+      "sha256": "4cf028c7417c4ab581221ba2e145e1095bb6c5c0ca4c772ded545d7a4fcf17df"
+    },
+    {
+      "file": "smart-collections.js",
+      "sha256": "b48981ceb2ff8ccbb968a7ca142cd33fa767a6e19dd47848ec59efa4d83cad85"
+    },
+    {
+      "file": "startup-afterglow.css",
+      "sha256": "5855c18e2366ea0c43569214305d40af9daaa606684e9532f0a734739bed9e71"
+    },
+    {
+      "file": "startup-afterglow.js",
+      "sha256": "b96827555e1f19ee0e413b057943fbd0acc04e1c2ce4f79aa43bf1dcce32ec83"
+    },
+    {
+      "file": "startup-astral.css",
+      "sha256": "52529d54c81a93ef702a0b86857103c89f0bacc8e641b578a6df6ef5b6b44371"
+    },
+    {
+      "file": "startup-astral.js",
+      "sha256": "c65db04655fce342d43cf3b8d687a72c3be3ce691f6303bef7877cfe93d107e9"
+    },
+    {
+      "file": "startup-audio.js",
+      "sha256": "386a216e9aa0cc23c066d482f9ef052bc0b0fccd8fea546b403037451b591c3f"
+    },
+    {
+      "file": "startup-aurora.css",
+      "sha256": "9ca37d2c702f75c9bd825f1d89800623ca8ea94a6835fc6334ce2509fbee4202"
+    },
+    {
+      "file": "startup-aurora.js",
+      "sha256": "d0fb24427bd22b4fc6348b355df23d6aef43d4fdc3792f804c5956bb96353324"
+    },
+    {
+      "file": "startup-cosmos.js",
+      "sha256": "bfdb3aa3c080bbce1e49ed70b9224773000858a4283aa0d5d3ce4c750790a459"
+    },
+    {
+      "file": "startup-encore.css",
+      "sha256": "1398257e7a0d3ba62d7575a2b92fd3e7be7fd2258786e11b16994d6491d25c84"
+    },
+    {
+      "file": "startup-encore.js",
+      "sha256": "83f2a85e0ded7034be0867563d1a5bd27934558f879110cd9688f86669b5daa7"
+    },
+    {
+      "file": "startup-goatkero.css",
+      "sha256": "9a02275dc59a881c6039956ea316af77188ae89c7ce7d987e56e9f70c56d6dc4"
+    },
+    {
+      "file": "startup-goatkero.js",
+      "sha256": "af008076eb0fd873a593ea3a45c1f1251b361ae64ea34fa7fe70157cff2d3124"
+    },
+    {
+      "file": "startup-nebula.js",
+      "sha256": "27d5daffa7fa179c623194de90d1624bfbce894bc19242fdb8d1e634422bdc56"
+    },
+    {
+      "file": "startup-overdrive.css",
+      "sha256": "3d6feb60e9e5b40f93c175f0a9bc6c675ce83912db64ab90945631d67abe13b2"
+    },
+    {
+      "file": "startup-overdrive.js",
+      "sha256": "76a2eb66d7fa0b7ba5ae4ab1b013755a738731af6bec08409ba89a19047ee24f"
+    },
+    {
+      "file": "startup-photon.css",
+      "sha256": "2681fadcea643d808a6f07478181aac6c44e33029bc35a5eb290a844b3987508"
+    },
+    {
+      "file": "startup-photon.js",
+      "sha256": "713a461d445c9206588d7287b2fb8e99edab40d31994231b9a9d3bdb6c302faf"
+    },
+    {
+      "file": "startup-prism.css",
+      "sha256": "477c4ddc282c0b3e81fb40c17c103d07976db44040cd2e38b8f6b534781f7dca"
+    },
+    {
+      "file": "startup-prism.js",
+      "sha256": "9747ed4bba1d810f362518883b8fca0fcded84a33392fb04cf147104e5fc545f"
+    },
+    {
+      "file": "startup-reverie.css",
+      "sha256": "1524b4bdec65d8f61f023c1b390bd76bbdcedf9eafbb0b042429d027cb8b8503"
+    },
+    {
+      "file": "startup-reverie.js",
+      "sha256": "2c625a92e8a969cee13c21758edb8c9e1aa44e4b2b9b70ec8315ca785edd6abe"
+    },
+    {
+      "file": "startup-scenes.js",
+      "sha256": "e41d0b44b8f4d639cc5fcc79d396be06d3ff39275f1cea27bd63ea648683b60f"
+    },
+    {
+      "file": "startup-secrets.js",
+      "sha256": "a34bf244a8d648cefabd0f10de98550beaf0b462921ebd0355a62633e7c0e80b"
+    },
+    {
+      "file": "startup-settings.js",
+      "sha256": "8cee84fa3dfb990df95a45edb67d9cc3eaffaac3964235540de134b793f050f3"
+    },
+    {
+      "file": "startup-solstice.css",
+      "sha256": "47a94eb03043015f1c08d6e0106cadde30270b7572728c0b4400115cb7a5b4ef"
+    },
+    {
+      "file": "startup-solstice.js",
+      "sha256": "fa8ab2a111eb3143d129075a6afbbb0b536d2f1631981a306bae0b2332a585f1"
+    },
+    {
+      "file": "startup-starfall.css",
+      "sha256": "e80103e9558d0cad35feb9de37cdf885507e65db6d3839afaee95c639d561767"
+    },
+    {
+      "file": "startup-starfall.js",
+      "sha256": "8a930731367681dbc894b34fe3c1f6e6fe2c736dae7bfa80490dbae6ea0b0797"
+    },
+    {
+      "file": "startup-tempest.css",
+      "sha256": "24fcb8accb40169dc5df061285b4d06169b96b7d8e7643746f555493e53f45a2"
+    },
+    {
+      "file": "startup-tempest.js",
+      "sha256": "02138b1f245011a496ab6d2b25d125e117d8a49b3b0af0c76d658552eb4967b4"
+    },
+    {
+      "file": "startup-void.css",
+      "sha256": "400758c8f862d447e79ce5013fc9e6d2c2ec89fd34038bfcf53531e44ee00e7d"
+    },
+    {
+      "file": "startup-void.js",
+      "sha256": "bcd33439c99a92c26d16c405dae7defe64fd25de94b42f0aa993c6946955dc63"
+    },
+    {
+      "file": "steam-controls.js",
+      "sha256": "1cd0009b88dd52284e3d6c026255a01308e9f624a7ae1daaa6c52648aa068296"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "c96c7a2a18a06423186fde075a12055e14d8ed9f4e9396d285d765a15099ba7c"
+    },
+    {
+      "file": "themes.js",
+      "sha256": "dc1d3ff182bf6f255d25fe32142f73c730aade973398441e162f4cfd67cecb76"
+    },
+    {
+      "file": "tour.css",
+      "sha256": "49b81cbc00769fedec30efca01d34bd79bfd93469f795814b871cdd434b33c04"
+    },
+    {
+      "file": "tour.js",
+      "sha256": "c70a9ccea22bb864c7551785d7d3fe166ee57778c4afc7dd44c5295127c9c6ec"
+    },
+    {
+      "file": "tray-actions.js",
+      "sha256": "523c78fb716cd6a07f04bca293192f336319295c128623c96a94b3cc0d7813cc"
+    },
+    {
+      "file": "tray-menu.css",
+      "sha256": "6c26c2f912c4b204945c5d4f007cf689743d2f619b8406dd1273226898a82011"
+    },
+    {
+      "file": "tray-menu.html",
+      "sha256": "4e56d2cc220175f3ec1cfe30cd18714bd92da6063cedb1f585d317bd2b03ac79"
+    },
+    {
+      "file": "tray-menu.js",
+      "sha256": "dcda730717f6eaf744b87f5b642e4ae73033594d9b5a33f4a874487c593a8b2d"
+    },
+    {
+      "file": "update-notice.js",
+      "sha256": "383daaa5a9690c72cc50867ef4a9fe20cc5a2bc4bdaf944540885aa9c9a97750"
+    },
+    {
+      "file": "utilities.js",
+      "sha256": "a98797bd1b92d423349a0498b330e962549ff880a955818c5a2104c9663f7e90"
+    },
+    {
+      "file": "vr-capture.css",
+      "sha256": "c3cdd6754272f11ee234327670488d69440db5d5bd5dac9b12718658157166e4"
+    },
+    {
+      "file": "vr-capture.html",
+      "sha256": "ee0252720c6ac285d15e79e161bd500830603b43aabc9d5ce775458e12489199"
+    },
+    {
+      "file": "vr-capture.js",
+      "sha256": "0c8274a578f689eede3382b19616c6532072790b855c5a6915df8b8a0fe41945"
+    },
+    {
+      "file": "vr-panel.css",
+      "sha256": "c44c35aa182952ae6f7239933ad559a6a09b42ce5c2813ba59eb55d7577f246f"
+    },
+    {
+      "file": "vr-panel.html",
+      "sha256": "d96cebe1b3f2d9d6e8e55e30967ec9b463c7cc9edd7bd1610061ba0212a2703d"
+    },
+    {
+      "file": "vr-panel.js",
+      "sha256": "f903b1a3bead96413daca1724d85eb7e8f0632a89a740bfc83dedc8410bea968"
+    },
+    {
+      "file": "vr-tools.js",
+      "sha256": "72d854e03d68f4cd5c38380c9e063cff88e5c48a6313193bd8e5f724b77ec602"
+    },
+    {
+      "file": "vr-watch.css",
+      "sha256": "270a2152089688eb27674460a8228622799988b0a9cc4e42c70d01ac86429c77"
+    },
+    {
+      "file": "vr-watch.html",
+      "sha256": "ebe0f14f50dace655efa45191e96d2df0c09499e0204db95105504804d323769"
+    },
+    {
+      "file": "vr-watch.js",
+      "sha256": "3ff95cf1f87bb60c36d4a844f54fc2afd7bc0ca4f8e7326630f953cf674041dd"
+    },
+    {
+      "file": "workspace-display-settings.js",
+      "sha256": "d9c15bb593a7d328da263e7420f41c8a07935efceee3cada61375436a0168905"
+    },
+    {
+      "file": "workspace-interface.js",
+      "sha256": "ab15e226b45cdbbd67255ebda31c80781398715c286581917d075cb743ee58bf"
+    },
+    {
+      "file": "workspace-layout.js",
+      "sha256": "e9ba26018b8b8178760d394310a878127b8ce60606d06ac8da9b3cea6769a890"
+    },
+    {
+      "file": "workspace-model.js",
+      "sha256": "1d7046753a0bbfb95264082203f4667e375131ef1f0a1844cc35bb9d5cca1e91"
+    },
+    {
+      "file": "workspace-pages.js",
+      "sha256": "59d95fb6d67f316b200c8d595a02acb49c465aca8f14c0aa44370868ef962710"
+    },
+    {
+      "file": "workspace-resume.js",
+      "sha256": "22c25cbafc02ac8031aefdec680ae14d4470b3381b27080c3ba051cdbcc99d4a"
+    },
+    {
+      "file": "workspace-ui.js",
+      "sha256": "ba522897b9c8b765e3589621f2fe4461424031f26e11ac4e5d56c71e166735b7"
+    },
+    {
+      "file": "workspace.css",
+      "sha256": "417214930c79b15580cdc95383b77d56adcf20a743d037b20c35852e45fd5c44"
+    },
+    {
+      "file": "workspaces.js",
+      "sha256": "ddc473ab8271d473b5a7f4a1656477690b813bdb18e0cf8c6bdbb9a1aa3c89e9"
+    }
+  ]
+}

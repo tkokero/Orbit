@@ -1,0 +1,1406 @@
+[
+  {
+    "name": "identity DOOM™ Eternal",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM™ Eternal",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "e4f38db39e85955b9b59",
+        "title": "DOOM™ Eternal",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM™ Eternal",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity ＤＯＯＭ　Ｅｔｅｒｎａｌ",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "ＤＯＯＭ　Ｅｔｅｒｎａｌ",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "e4f38db39e85955b9b59",
+        "title": "ＤＯＯＭ　Ｅｔｅｒｎａｌ",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "ＤＯＯＭ　Ｅｔｅｒｎａｌ",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity A & B®",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "A & B®",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "303c5e7ff1a6197d304c",
+        "title": "A & B®",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "A & B®",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity 世界：２",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "世界：２",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "86358bed4756a561d12e",
+        "title": "世界：２",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "世界：２",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity Café",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "Café",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "850f7dc43910ff890f88",
+        "title": "Café",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "Café",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity Café",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "Café",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "850f7dc43910ff890f88",
+        "title": "Café",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "Café",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity Risk of Rain 2",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "Risk of Rain 2",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "4cababe842adcb3a1fd3",
+        "title": "Risk of Rain 2",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "Risk of Rain 2",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "identity Risk of Rain 2: Survivors of the Void",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "Risk of Rain 2: Survivors of the Void",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "03902b8454efcc2fc1ab",
+        "title": "Risk of Rain 2: Survivors of the Void",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "Risk of Rain 2: Survivors of the Void",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "edition separation",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      },
+      {
+        "id": "steam:2",
+        "title": "DOOM Eternal",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "2"
+      },
+      {
+        "id": "steam:3",
+        "title": "DOOM Remastered",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "3"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      },
+      {
+        "id": "e4f38db39e85955b9b59",
+        "title": "DOOM Eternal",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:2",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:2",
+            "recordId": null,
+            "title": "DOOM Eternal",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      },
+      {
+        "id": "bf9912c1e1bf7bf0bd8b",
+        "title": "DOOM Remastered",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:3",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:3",
+            "recordId": null,
+            "title": "DOOM Remastered",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "stats merge and duplicate copies",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "C:\\Games\\Doom",
+        "executable": "C:\\Games\\Doom\\Doom.exe",
+        "playtime": 12,
+        "playtimeKnown": true,
+        "statsUpdatedAt": 1
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "D:\\Games\\Doom",
+        "launch": "steam://rungameid/1",
+        "playtime": 7
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "playtime": 20,
+        "playtimeKnown": true,
+        "statsUpdatedAt": 2,
+        "achievements": {
+          "unlocked": 3,
+          "total": 5
+        }
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": true,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 20,
+        "playtimeKnown": true,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "game",
+          "label": "Game-specific launch"
+        },
+        "achievements": {
+          "unlocked": 3,
+          "total": 5
+        },
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": 20,
+            "lastPlayed": 0,
+            "cover": null,
+            "achievements": {
+              "unlocked": 3,
+              "total": 5
+            }
+          },
+          {
+            "id": "steam:1@a6a9c0b38d",
+            "recordId": "steam:1",
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": 7,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Windows location identity c:/Games//./Doom",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "C:\\Games\\Doom"
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "c:/Games//./Doom"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": true,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "missing",
+          "label": "Choose an executable once"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": 0,
+            "lastPlayed": 0,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Windows location identity C:\\..\\Games\\Doom",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "C:\\Games\\Doom"
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "C:\\..\\Games\\Doom"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": true,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "missing",
+          "label": "Choose an executable once"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": 0,
+            "lastPlayed": 0,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Windows location identity \\\\server\\share\\..\\Games\\Doom",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "\\\\server\\share\\Games\\Doom"
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "\\\\server\\share\\..\\Games\\Doom"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": true,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "missing",
+          "label": "Choose an executable once"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": 0,
+            "lastPlayed": 0,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Windows location identity C:\\Games\\Doom\\",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "C:\\Games\\Doom"
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "location": "C:\\Games\\Doom\\"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": true,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "missing",
+          "label": "Choose an executable once"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          },
+          {
+            "id": "steam:1@afc4d5557f",
+            "recordId": "steam:1",
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "false ownership excluded",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "Old game",
+        "source": "Steam",
+        "origin": "local-history",
+        "appId": "1",
+        "installed": false
+      },
+      {
+        "id": "steam:2",
+        "title": "Minecraft",
+        "source": "Steam",
+        "origin": "registry",
+        "appId": "2"
+      },
+      {
+        "id": "steam:3",
+        "title": "Unowned",
+        "source": "Steam",
+        "origin": "local-catalog",
+        "appId": "3",
+        "installed": false
+      }
+    ],
+    "preferences": {},
+    "expected": []
+  },
+  {
+    "name": "supported history merges",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "playtime": 1
+      },
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "local-history",
+        "appId": "1",
+        "playtime": 4,
+        "playtimeKnown": true
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "DOOM",
+        "kind": "game",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 4,
+        "playtimeKnown": true,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": 4,
+            "lastPlayed": 0,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tools",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "SteamVR",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1"
+      },
+      {
+        "id": "steam:2",
+        "title": "Wallpaper Engine",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "2"
+      },
+      {
+        "id": "steam:3",
+        "title": "Actual Game",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "3",
+        "appType": "software"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "fb3e046d1726b43c9dfe",
+        "title": "Actual Game",
+        "kind": "tool",
+        "installed": false,
+        "selected": "steam:3",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:3",
+            "recordId": null,
+            "title": "Actual Game",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      },
+      {
+        "id": "adda70b1122296b451a5",
+        "title": "SteamVR",
+        "kind": "tool",
+        "installed": false,
+        "selected": "steam:1",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "SteamVR",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      },
+      {
+        "id": "443b951bb650282edc4b",
+        "title": "Wallpaper Engine",
+        "kind": "tool",
+        "installed": false,
+        "selected": "steam:2",
+        "sources": [
+          "Steam"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "steam:2",
+            "recordId": null,
+            "title": "Wallpaper Engine",
+            "source": "Steam",
+            "installed": null,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "roblox experiences remain distinct",
+    "records": [
+      {
+        "id": "roblox:1",
+        "title": "Experience",
+        "source": "Roblox",
+        "robloxPlaceId": "1",
+        "origin": "roblox-experience"
+      },
+      {
+        "id": "roblox:2",
+        "title": "Experience",
+        "source": "Roblox",
+        "robloxPlaceId": "2",
+        "origin": "roblox-experience"
+      }
+    ],
+    "preferences": {},
+    "expected": [
+      {
+        "id": "f7980f1f2d0740e24726",
+        "title": "Experience",
+        "kind": "game",
+        "installed": false,
+        "selected": "roblox:1",
+        "sources": [
+          "Roblox"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "added",
+          "label": "Added by you"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "roblox:1",
+            "recordId": null,
+            "title": "Experience",
+            "source": "Roblox",
+            "installed": null,
+            "ownershipVerified": false,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      },
+      {
+        "id": "f931263a90634dd34bc3",
+        "title": "Experience",
+        "kind": "game",
+        "installed": false,
+        "selected": "roblox:2",
+        "sources": [
+          "Roblox"
+        ],
+        "favorite": false,
+        "hidden": false,
+        "collections": [],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "added",
+          "label": "Added by you"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "roblox:2",
+            "recordId": null,
+            "title": "Experience",
+            "source": "Roblox",
+            "installed": null,
+            "ownershipVerified": false,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "preferred version and user organization",
+    "records": [
+      {
+        "id": "steam:1",
+        "title": "DOOM",
+        "source": "Steam",
+        "origin": "steam-account",
+        "appId": "1",
+        "installed": true,
+        "launch": "steam://rungameid/1"
+      },
+      {
+        "id": "epic:doom",
+        "title": "Doom",
+        "source": "Epic Games",
+        "origin": "import"
+      }
+    ],
+    "preferences": {
+      "910ecd3e43c7d241425a": {
+        "preferred": "epic:doom",
+        "favorite": true,
+        "hidden": true,
+        "collections": [
+          "Weekend"
+        ],
+        "kind": "tool"
+      }
+    },
+    "expected": [
+      {
+        "id": "910ecd3e43c7d241425a",
+        "title": "Doom",
+        "kind": "tool",
+        "installed": true,
+        "selected": "epic:doom",
+        "sources": [
+          "Epic Games",
+          "Steam"
+        ],
+        "favorite": true,
+        "hidden": true,
+        "collections": [
+          "Weekend"
+        ],
+        "playtime": 0,
+        "playtimeKnown": false,
+        "lastPlayed": 0,
+        "sizeBytes": 0,
+        "ownership": {
+          "state": "account",
+          "label": "Account library"
+        },
+        "launchRoute": {
+          "mode": "install",
+          "label": "Install through the original store"
+        },
+        "achievements": null,
+        "versions": [
+          {
+            "id": "epic:doom",
+            "recordId": null,
+            "title": "Doom",
+            "source": "Epic Games",
+            "installed": null,
+            "ownershipVerified": false,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          },
+          {
+            "id": "steam:1",
+            "recordId": null,
+            "title": "DOOM",
+            "source": "Steam",
+            "installed": true,
+            "ownershipVerified": true,
+            "playtime": null,
+            "lastPlayed": null,
+            "cover": null,
+            "achievements": null
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+const fs=require('node:fs'),path=require('node:path'),{parse,eligible}=require('../src/announcements.cjs');
+try{const file=process.argv[2]||path.join(__dirname,'../announcements.json'),items=parse(JSON.parse(fs.readFileSync(file,'utf8'))),version=require('../package.json').version;console.log(JSON.stringify({valid:true,announcements:items.length,eligibleForVersion:version,eligible:eligible(items,version).length}));}catch(error){console.error(error.message);process.exitCode=1;}

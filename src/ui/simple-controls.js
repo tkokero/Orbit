@@ -45,7 +45,7 @@
   else if(event.key==='Tab'){closeMenus();more.button.focus();}
  });
  more.panel.querySelector('[data-simple-shortcuts]').onclick=()=>window.orbitPolish?.shortcuts();
- const view=menu('library-view','View',filters);
+ const view=menu('library-view','Layout',filters);
  view.panel.innerHTML='<span class="control-menu-label">Layout</span><div data-view-layout></div>';
  const toggle=filters.querySelector('.view-toggle');if(toggle)view.panel.querySelector('[data-view-layout]').append(toggle);
  const collection=document.getElementById('collection-filter'),manage=document.getElementById('manage-collections'),collectionHost=document.createElement('div');
@@ -53,8 +53,8 @@
 
  function sync(){view.button.title='Library layout';collectionHost.classList.toggle('has-selection',Boolean(collection?.value));}
  if(collection){collectionHost.append(collection);collection.addEventListener('change',()=>{sync();closeMenus();});sync();}
- if(manage){manage.textContent='Manage';manage.setAttribute('aria-label','Manage collections');collectionHost.append(manage);}
- if(collection||manage)document.querySelector('.library-controls').before(collectionHost);
+ if(manage){manage.textContent='Manage';manage.title='Manage collections';manage.setAttribute('aria-label','Manage collections');collectionHost.append(manage);}
+ if(collection||manage)filters.before(collectionHost);
  document.getElementById('search').title='Search library · Ctrl+F to focus · Esc to clear';
  document.addEventListener('scroll',event=>{if(!menus.some(({panel})=>panel.contains(event.target)))closeMenus();},true);
  window.addEventListener('resize',closeMenus);

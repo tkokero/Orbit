@@ -34,3 +34,8 @@ ui-preferences.json
 /rust/web/
 /rust/crates/orbit-desktop/gen/
 /native/**/build/
+
+# Native build outputs and private validation receipts
+/rust/dist/
+/rust/crates/*/gen/
+/docs/validation/2026-12-07-fix-audit/

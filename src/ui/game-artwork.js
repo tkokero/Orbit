@@ -10,14 +10,6 @@
   if(!root)return;
   const heading=root.querySelector('.detail-heading');
   if(heading&&!document.documentElement.classList.contains('couch-mode')){
-   const actions=root.querySelector(':scope>.detail-actions');
-   if(actions){
-    root.prepend(actions);
-    const updatePadding=entry=>{if(!root.isConnected||!actions.isConnected||!root.closest('dialog')?.open)return;const height=entry?.borderBoxSize?.[0]?.blockSize||actions.getBoundingClientRect().height;root.style.scrollPaddingBlockStart=Math.ceil(height+(parseFloat(getComputedStyle(actions).marginBottom)||0))+'px';};
-    actionObserver=new ResizeObserver(entries=>updatePadding(entries[0]));
-    actionObserver.observe(actions);
-    queueMicrotask(()=>updatePadding());
-   }
    if(!heading.querySelector('img,.console-artwork,.detail-placeholder'))heading.insertAdjacentHTML('afterbegin','<span class="detail-placeholder" aria-hidden="true">'+OrbitControllerArt.icon('home')+'</span>');
    return;
   }

@@ -68,3 +68,17 @@ See [Contributing](CONTRIBUTING.md) for architecture details and testing guidanc
 ## License
 
 Orbit is licensed under the [MIT License](LICENSE).
+
+## Native Windows build
+
+The Windows app is built from the Rust and Tauri workspace in `rust/`. Install Rust 1.99.1 with the MSVC toolchain, Microsoft C++ Build Tools, and Node.js. From the repository root:
+
+```powershell
+npm ci --ignore-scripts
+node rust/scripts/prepare-ui.cjs
+node rust/scripts/prepare-newer.cjs
+cargo test --manifest-path rust/Cargo.toml --workspace --release --locked
+cargo build --manifest-path rust/Cargo.toml --release --locked -p orbit-rust-preview
+```
+
+`prepare-newer.cjs` supplies fixtures for the separate development prototype in the workspace. The released app uses the shared Desktop and Controller renderer. See [native build details](rust/README.md) for helper and installer inputs.
